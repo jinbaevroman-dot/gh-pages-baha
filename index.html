@@ -1,56 +1,49 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Olov Ustoz – the angry English teacher</title>
-<meta name="claude:search" content="Voice-interactive English tutor with an animated angry fire mascot. Practice daily conversation, IELTS speaking, grammar, vocabulary, pronunciation and listening; mistakes are explained in Uzbek with corrected sentences. Similar to an IELTS speaking coach or Duolingo-style tutor.">
+<title>IELTS FREE</title>
+<meta name="claude:search" content="IELTS FREE is a voice-interactive English coach with an animated mascot. Practise IELTS speaking, grammar, vocabulary, listening and free conversation; mistakes are explained in Uzbek.">
 <style>
-:root{--bg:#fff5ee;--card:#fff;--tx:#2a1210;--mut:#7d5f5a;--ln:#f0d6cc;--red:#e8281e;--or:#ff8a00;--ye:#ffc400;--ok:#0f9f6e;--bad:#d6264a;--bub:#fde8df;--uz:#fff0b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120a10;--card:#1e1219;--tx:#fbece6;--mut:#b99b95;--ln:#3a2229;--bub:#2b1a22;--uz:#3d3212;--ok:#3ddc97;--bad:#ff6b8b}}
-:root[data-theme="dark"]{--bg:#120a10;--card:#1e1219;--tx:#fbece6;--mut:#b99b95;--ln:#3a2229;--bub:#2b1a22;--uz:#3d3212;--ok:#3ddc97;--bad:#ff6b8b}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:100vh}
-button,select,input{font:inherit;color:inherit}
-#start{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;padding:20px;text-align:center}
-#start h1{font:900 clamp(2rem,6vw,3.4rem)/1.05 Impact,"Arial Black",sans-serif;margin:.3em 0}
-#start p{max-width:460px;margin:.4em auto;color:var(--mut)}
-.go{background:linear-gradient(135deg,var(--red),var(--or));color:#fff;border:0;border-radius:99px;padding:14px 32px;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 28px #e8281e66;transition:transform .15s}.go:hover{transform:scale(1.05)}
-.app{max-width:1150px;margin:auto;padding:14px}
-header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-header h1{margin:0;font:900 1.5rem Impact,"Arial Black",sans-serif;letter-spacing:.5px}
-.tg{display:flex;gap:6px;flex-wrap:wrap}
-.tg button,.tg select,.chip,.mini{background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:6px 13px;cursor:pointer;transition:.2s}
-.tg .on{background:var(--ok);color:#fff;border-color:var(--ok)}
-#modes{display:flex;gap:7px;overflow-x:auto;padding:12px 0 6px}
-.chip{white-space:nowrap}.chip.on{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 16px #e8281e55}
-main{display:grid;grid-template-columns:minmax(300px,1fr) 1.15fr;gap:16px;margin-top:8px}
-@media(max-width:820px){main{grid-template-columns:1fr}}
-.stage{background:var(--card);border:1px solid var(--ln);border-radius:28px;padding:10px;text-align:center;position:relative;overflow:hidden}
-#m{width:min(100%,380px);height:auto;overflow:visible}
-#pill{display:inline-block;padding:4px 14px;border-radius:99px;background:var(--bub);font-weight:700;font-size:.9rem}
-.ctl{display:flex;gap:10px;justify-content:center;align-items:center;margin:12px 0 6px;flex-wrap:wrap}
-#mic{width:70px;height:70px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--red),var(--or));color:#fff;font-size:28px;cursor:pointer;position:relative;box-shadow:0 6px 22px #e8281e77}
-body[data-st=listening] #mic{animation:ring 1.1s infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 #e8281eaa}100%{box-shadow:0 0 0 26px #e8281e00}}
-#wave{display:flex;gap:4px;height:34px;align-items:center}#wave i{width:5px;height:6px;border-radius:3px;background:var(--red);transition:height .2s}
-body[data-st=listening] #wave i{animation:wv .6s infinite ease-in-out alternate}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 80% at 50% 28%,#3d86ff 0%,#135ef2 55%,#0c41b8 100%);color:#fff;font:16px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif;transition:background .6s;overflow:hidden}
+body[data-emo=angry]{background:radial-gradient(120% 80% at 50% 28%,#3b100b 0%,#160706 55%,#070303 100%)}
+button,select,input{font:inherit}
+#start{position:fixed;inset:0;z-index:9;background:radial-gradient(120% 80% at 50% 28%,#3d86ff 0%,#135ef2 55%,#0c41b8 100%);display:grid;place-items:center;padding:20px;text-align:center}
+#start h1{font:900 clamp(2.4rem,9vw,3.8rem)/1 Impact,"Arial Black",sans-serif;letter-spacing:2px;margin:.35em 0}
+#start p{max-width:420px;margin:.4em auto;opacity:.9}
+.go{background:#ffcf33;color:#3b2a00;border:0;border-radius:99px;padding:14px 40px;font-weight:900;font-size:1.15rem;cursor:pointer;box-shadow:0 8px 0 #c99a00;transition:transform .12s,box-shadow .12s}.go:active{transform:translateY(5px);box-shadow:0 3px 0 #c99a00}
+.screen{position:relative;height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;height:48px;flex:none}
+.top h1{margin:0;font:900 1.3rem Impact,"Arial Black",sans-serif;letter-spacing:2px;position:absolute;left:50%;transform:translateX(-50%)}
+#dots{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);display:flex;gap:4px;align-items:center;justify-content:center;cursor:pointer}
+#dots i{width:6px;height:6px;border-radius:50%;background:#fff}
+#sc{font-size:.78rem;background:rgba(255,255,255,.16);border-radius:99px;padding:5px 10px;white-space:pre}
+#menu{position:absolute;top:54px;left:0;z-index:6;width:min(290px,88vw);background:#fff;color:#0b1a3d;border-radius:18px;padding:8px;box-shadow:0 16px 40px #0007;display:none}#menu.open{display:block}
+.chip{display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:11px 13px;font-weight:800;cursor:pointer;color:inherit}.chip:hover{background:#eaf1ff}.chip.on{background:#135ef2;color:#fff}
+.set{border-top:1px solid #e3e9f7;margin-top:6px;padding-top:8px;display:grid;gap:6px}.set button,.set select{background:#f1f5ff;border:0;border-radius:10px;padding:9px 11px;color:#0b1a3d;cursor:pointer;text-align:left}.set .on{background:#0f9f6e;color:#fff}
+.mw{position:relative;flex:1 1 0;min-height:110px;display:flex;justify-content:center}
+#m{width:100%;height:100%;max-height:360px;overflow:visible}
+.mid{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
+#pill{padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.18);font-weight:800;font-size:.88rem}
+#wave{display:flex;gap:4px;height:0;overflow:hidden;align-items:center;transition:height .25s}#wave i{width:5px;height:6px;border-radius:3px;background:#ffcf33}
+body[data-st=listening] #wave{height:28px}body[data-st=listening] #wave i{animation:wv .6s infinite ease-in-out alternate}
 #wave i:nth-child(2){animation-delay:.1s!important}#wave i:nth-child(3){animation-delay:.2s!important}#wave i:nth-child(4){animation-delay:.3s!important}#wave i:nth-child(5){animation-delay:.15s!important}
-@keyframes wv{to{height:32px}}
-#flash{position:absolute;top:14px;right:16px;font-size:2.6rem;opacity:0;pointer-events:none}
-#flash.pop{animation:pop 1s}@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1) translateY(-20px)}}
-.side{display:flex;flex-direction:column;gap:10px;min-width:0}
-#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:10px;text-align:center}
-#stats b{display:block;font-size:1.3rem}#stats span{font-size:.72rem;color:var(--mut)}
-#bar{grid-column:1/-1;height:7px;border-radius:9px;background:var(--bad);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .5s}
-#log{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:12px;height:min(52vh,470px);overflow-y:auto;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
-.msg{max-width:88%;padding:9px 13px;border-radius:16px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.msg p{margin:0 0 4px}.msg.bot{background:var(--bub);border-bottom-left-radius:4px}.msg.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
-.msg .uz{background:var(--uz);border-radius:8px;padding:2px 7px}
-.card{margin-top:6px;border-left:4px solid var(--bad);background:var(--card);border-radius:8px;padding:7px 10px;font-size:.92rem}
-.card.g{border-color:var(--ok)}.w{color:var(--bad);text-decoration:line-through}.g2{color:var(--ok);font-weight:700}
-.bd{display:grid;grid-template-columns:90px 1fr 34px;gap:6px;align-items:center;font-size:.85rem}.bd i{height:8px;border-radius:5px;background:var(--ln)}.bd i u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--or),var(--ok))}
-form{display:flex;gap:8px}#in{flex:1;min-width:0;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:11px 16px}
-#send{background:var(--red);color:#fff;border:0;border-radius:99px;padding:0 20px;font-weight:800;cursor:pointer}
-#banner{display:none;margin-top:10px;background:var(--uz);border-radius:12px;padding:9px 14px}
+@keyframes wv{to{height:26px}}
+#flash{position:absolute;top:6px;right:6px;font-size:2.4rem;opacity:0;pointer-events:none;z-index:2}#flash.pop{animation:pop 1s}@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1) translateY(-20px)}}
+#you{align-self:flex-end;max-width:90%;background:rgba(255,255,255,.2);border-radius:14px 14px 4px 14px;padding:6px 12px;font-size:.92rem;margin-top:6px;flex:none}#you:empty{display:none}
+#cap{flex:none;max-height:27vh;overflow-y:auto;background:#fff;color:#0b1a3d;border-radius:18px;padding:10px 13px;margin-top:6px;scroll-behavior:smooth;box-shadow:0 8px 24px #0004}#cap:empty{display:none}
+.msg{animation:in .3s;margin-bottom:6px}.msg:last-child{margin-bottom:0}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.msg p{margin:0 0 4px}.msg .uz{background:#fff1b8;border-radius:8px;padding:2px 7px}
+.card{margin-top:6px;border-left:4px solid #e11d48;background:#f1f5ff;border-radius:8px;padding:7px 10px;font-size:.92rem}.card.g{border-color:#0f9f6e}.w{color:#e11d48;text-decoration:line-through}.g2{color:#0f9f6e;font-weight:800}
+.bd{display:grid;grid-template-columns:90px 1fr 34px;gap:6px;align-items:center;font-size:.85rem}.bd i{height:8px;border-radius:5px;background:#dbe4f7}.bd i u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff9a1f,#0f9f6e)}
+.ctl{flex:none;display:flex;gap:14px;justify-content:center;align-items:center;margin:10px 0 8px}
+.mini{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:9px 16px;cursor:pointer;font-weight:700}
+#mic{width:72px;height:72px;border-radius:50%;border:0;background:#ffcf33;color:#3b2a00;font-size:30px;cursor:pointer;box-shadow:0 6px 0 #c99a00}
+body[data-st=listening] #mic{animation:ring 1.1s infinite;background:#ff4d3d;color:#fff;box-shadow:0 6px 0 #a8241a}
+@keyframes ring{0%{box-shadow:0 0 0 0 #ffcf33aa,0 6px 0 #a8241a}100%{box-shadow:0 0 0 26px #ffcf3300,0 6px 0 #a8241a}}
+form{flex:none;display:flex;gap:8px}#in{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;background:rgba(255,255,255,.95);color:#0b1a3d}
+#send{background:#ffcf33;color:#3b2a00;border:0;border-radius:99px;padding:0 22px;font-weight:900;cursor:pointer}
+#banner{display:none;position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(520px,92vw);background:#fff1b8;color:#3b2a00;border-radius:12px;padding:9px 14px;z-index:8;box-shadow:0 8px 24px #0005}
 /* mascot */
 #head{transform-origin:150px 200px;transition:transform .3s}
 svg[data-emo=angry] #head{animation:trem .09s infinite}svg[data-emo=confused] #head{transform:rotate(-6deg)}
@@ -65,54 +58,54 @@ svg[data-emo=angry] .f{--s:.35s}body[data-st=speaking] .f{--s:.5s}
 @keyframes fl{0%{transform:scale(1,.82) skewX(-6deg)}50%{transform:scale(.94,1.1) skewX(5deg)}100%{transform:scale(1.06,.9) skewX(-3deg)}}
 #aura{animation:au 1.6s infinite ease-in-out alternate;transform-origin:150px 190px}@keyframes au{to{transform:scale(1.12);opacity:.7}}
 .br{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s}
-#bL,#bR{stroke:#3b0a0a;stroke-width:11;stroke-linecap:round}
+
 svg[data-emo=angry] #bL{transform:rotate(24deg) translateY(10px)}svg[data-emo=angry] #bR{transform:rotate(-24deg) translateY(10px)}
 svg[data-emo=happy] #bL{transform:rotate(-9deg) translateY(-12px)}svg[data-emo=happy] #bR{transform:rotate(9deg) translateY(-12px)}
 svg[data-emo=confused] #bL{transform:rotate(-14deg) translateY(-10px)}svg[data-emo=confused] #bR{transform:rotate(12deg) translateY(4px)}
 svg[data-emo=think] #bR{transform:translateY(-10px) rotate(-6deg)}svg[data-emo=idle] #bL{transform:rotate(10deg)}svg[data-emo=idle] #bR{transform:rotate(-10deg)}
 #chk{opacity:0;transition:.3s}svg[data-emo=happy] #chk{opacity:.7}
+.es{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s}
+svg[data-emo=angry] .es{transform:scale(1.14) rotate(7deg)}svg[data-emo=happy] .es{transform:scale(1.1,.85)}
+svg[data-emo=confused] .es.l{transform:rotate(-16deg) scale(1.1)}svg[data-emo=confused] .es.r{transform:rotate(10deg) scale(.85,.65)}
+svg[data-emo=think] .es.r{transform:scale(1.15)}svg[data-emo=think] .es.l{transform:scale(.9) rotate(-5deg)}
+body[data-st=listening] .es{transform:scale(1.12,1.3)}
+#hb{fill:#0b4fcc;transition:fill .35s}svg[data-emo=angry] #hb{fill:#f23a0b}
+.gs{stop-color:#8dbaff;transition:stop-color .4s}svg[data-emo=angry] .gs{stop-color:#ff3b10}
+#flames{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.15);opacity:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}svg[data-emo=angry] #flames{transform:scaleY(1);opacity:1}
+.ea{opacity:0}.ea,.ec{transition:opacity .25s}svg[data-emo=angry] .ea{opacity:1}svg[data-emo=angry] .ec{opacity:0}
+
+#chk{opacity:0}svg[data-emo=happy] #chk{opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style></head><body data-st="idle">
-<div id="start"><div>
-<svg viewBox="0 0 60 60" width="90"><path d="M30 4c8 10 14 14 14 26a14 14 0 0 1-28 0c0-6 3-9 6-13 0 5 3 7 5 8-2-9 0-15 3-21z" fill="#ff8a00"/><path d="M30 22c4 5 7 7 7 13a7 7 0 0 1-14 0c0-4 3-6 4-9 1 3 2 3 3 4z" fill="#ffd60a"/></svg>
-<h1>Olov Ustoz</h1><p>An angry, funny English teacher who listens to your voice, speaks Uzbek and English, and explains every mistake. Never insulting – just strict.</p>
-<p id="sup"></p><button class="go" id="go">Wake up the teacher</button></div></div>
-<div class="app">
-<header><h1>🔥 Olov Ustoz</h1><div class="tg"><button id="vb" class="on">🔊 Voice on</button><button id="hf">🎙 Hands-free off</button><select id="rl" aria-label="Recognition language"><option value="en-US">I speak: English</option><option value="uz-UZ">I speak: Uzbek</option></select><select id="vg" aria-label="Teacher voice"><option value="f">Ustoz ovozi: ayol</option><option value="m">Ustoz ovozi: erkak</option></select><button id="th">🌓 Theme</button></div></header>
-<nav id="modes"></nav>
-<main>
-<section class="stage"><div id="flash"></div>
-<svg id="m" viewBox="0 0 300 340" data-emo="idle" role="img" aria-label="Angry fire mascot">
-<defs><radialGradient id="rg" cx="50%" cy="38%" r="68%"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".6" stop-color="#ff2d20"/><stop offset="1" stop-color="#a80c14"/></radialGradient>
-<radialGradient id="gl"><stop offset="0" stop-color="#ff3b30" stop-opacity=".6"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient>
-<path id="fl" d="M0 0C-26-14-30-46-6-92C-4-66 7-60 9-76C28-46 28-14 0 0Z"/>
-<clipPath id="cL"><ellipse cx="108" cy="178" rx="23" ry="27"/></clipPath><clipPath id="cR"><ellipse cx="192" cy="178" rx="23" ry="27"/></clipPath></defs>
-<g id="aura"><circle cx="150" cy="190" r="165" fill="url(#gl)"/></g>
-<g id="body"><ellipse cx="150" cy="318" rx="62" ry="14" fill="#0003"/><path d="M96 262Q150 330 204 262Z" fill="#c8101a"/>
-<g id="head">
+<div id="start"><div><svg viewBox="0 0 120 70" width="150" aria-hidden="true"><rect x="4" y="6" width="112" height="58" rx="29" fill="#0b4fcc"/><rect x="11" y="13" width="98" height="44" rx="22" fill="#fff"/><ellipse cx="45" cy="35" rx="6" ry="8.5" fill="#030a19"/><ellipse cx="76" cy="35" rx="6" ry="8.5" fill="#030a19"/><path d="M54 39h14q-7 10-14 0z" fill="#030a19"/></svg><h1>IELTS FREE</h1><p>A strict, funny English coach that listens to your voice, speaks Uzbek and English, and explains every mistake.</p><p id="sup"></p><button class="go" id="go">Start</button></div></div>
+<div class="screen">
+<div class="top"><button id="dots" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><h1>IELTS FREE</h1><div id="sc"></div>
+<div id="menu"><div id="mlist"></div><div class="set"><button id="vb" class="on">🔊 Voice on</button><button id="hf">🎙 Hands-free off</button><select id="rl" aria-label="Listening language"><option value="en-US">I speak: English</option><option value="uz-UZ">I speak: Uzbek</option></select><select id="vg" aria-label="Teacher voice"><option value="f">Teacher voice: female</option><option value="m">Teacher voice: male</option></select></div></div></div>
+<div class="mw"><div id="flash"></div><svg id="m" viewBox="0 10 300 310" data-emo="idle" role="img" aria-label="Angry fire mascot">
+<defs><radialGradient id="gl"><stop class="gs" offset="0" stop-opacity=".55"/><stop class="gs" offset="1" stop-opacity="0"/></radialGradient>
+<path id="fl" d="M0 0C-26-14-30-46-6-92C-4-66 7-60 9-76C28-46 28-14 0 0Z"/></defs>
+<g id="aura"><circle cx="150" cy="210" r="165" fill="url(#gl)"/></g>
+<g id="body"><ellipse cx="150" cy="298" rx="92" ry="9" fill="#000" opacity=".5"/>
+<g transform="rotate(-8 150 213)"><g id="head">
 <g id="flames"></g>
-<circle cx="150" cy="195" r="106" fill="url(#rg)" stroke="#8d0a10" stroke-width="3"/>
-<ellipse cx="112" cy="150" rx="40" ry="20" fill="#fff" opacity=".13"/>
-<g id="chk"><ellipse cx="78" cy="222" rx="16" ry="9" fill="#ff9aa0"/><ellipse cx="222" cy="222" rx="16" ry="9" fill="#ff9aa0"/></g>
-<g><ellipse cx="108" cy="178" rx="23" ry="27" fill="#fff"/><g class="pp"><circle cx="108" cy="180" r="11" fill="#2a0606"/><circle cx="104" cy="175" r="3.5" fill="#fff"/></g><g clip-path="url(#cL)"><rect class="lid" x="80" y="148" width="60" height="58" fill="#ff2d20" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.15)"/></g></g>
-<g><ellipse cx="192" cy="178" rx="23" ry="27" fill="#fff"/><g class="pp"><circle cx="192" cy="180" r="11" fill="#2a0606"/><circle cx="188" cy="175" r="3.5" fill="#fff"/></g><g clip-path="url(#cR)"><rect class="lid" x="164" y="148" width="60" height="58" fill="#ff2d20" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.15)"/></g></g>
-<path id="bL" class="br" d="M78 140L134 140" fill="none"/><path id="bR" class="br" d="M166 140L222 140" fill="none"/>
-<ellipse cx="150" cy="212" rx="6" ry="4" fill="#c8101a" opacity=".6"/>
-<path id="mouth" d="" fill="#4a0505" stroke="#3b0a0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><ellipse id="tongue" cx="150" cy="262" rx="15" ry="0" fill="#ff7a8a"/>
-</g></g></svg>
-<div><span id="pill">😴 Idle</span></div>
-<div class="ctl"><button class="mini" id="rp">🔁 Replay</button><button id="mic" aria-label="Microphone">🎤</button><div id="wave"><i></i><i></i><i></i><i></i><i></i></div><button class="mini" id="sk">⏭ Next</button></div>
-</section>
-<section class="side">
-<div id="stats"><div><b id="sOk">0</b><span>✔ correct</span></div><div><b id="sBad">0</b><span>✘ mistakes</span></div><div><b id="sSt">0</b><span>🔥 streak</span></div><div><b id="sLv">1</b><span>level</span></div><div><b id="sWd">0</b><span>words</span></div><div id="bar"><i></i></div></div>
-<div id="log" aria-live="polite"></div>
+<rect id="hb" x="20" y="150" width="260" height="126" rx="63"/>
+<rect x="34" y="164" width="232" height="98" rx="49" fill="#fff"/>
+<g id="chk"><ellipse cx="66" cy="236" rx="13" ry="7" fill="#ffb3bd"/><ellipse cx="234" cy="236" rx="13" ry="7" fill="#ffb3bd"/></g>
+<g class="pp"><g transform="translate(104 207)"><g class="es l"><ellipse class="ec" rx="14" ry="19" fill="#030a19"/><path class="ea" d="M-17 -11L18 4C18 14 8 19 -3 18C-13 17 -18 8 -17 -11Z" fill="#030a19"/></g></g></g>
+<g class="pp"><g transform="translate(196 207) scale(-1 1)"><g class="es r"><ellipse class="ec" rx="14" ry="19" fill="#030a19"/><path class="ea" d="M-17 -11L18 4C18 14 8 19 -3 18C-13 17 -18 8 -17 -11Z" fill="#030a19"/></g></g></g>
+<rect class="lid" x="74" y="184" width="60" height="46" fill="#fff" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)"/><rect class="lid" x="166" y="184" width="60" height="46" fill="#fff" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)"/>
+<path id="mouth" d="" fill="#030a19" stroke="#030a19" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse id="tongue" cx="150" cy="236" rx="9" ry="0" fill="#ff6a7c"/>
+</g></g></g></svg></div>
+<div class="mid"><span id="pill">😴 Idle</span><div id="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="you"></div><div id="cap" aria-live="polite"></div>
+<div class="ctl"><button class="mini" id="rp">🔁 Replay</button><button id="mic" aria-label="Microphone">🎤</button><button class="mini" id="sk">⏭ Next</button></div>
 <form id="f"><input id="in" placeholder="Type in English (or tap the mic)…" autocomplete="off"><button id="send">Send</button></form>
-</section></main><div id="banner"></div></div>
+</div><div id="banner"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis' in window;
-const MODES={daily:'💬 Daily chat',ielts:'🎓 IELTS Speaking',grammar:'📘 Grammar',vocab:'🔤 Vocabulary',pron:'🗣 Pronunciation',listen:'🎧 Listening',free:'🌍 Free talk'};
-const S={mode:'daily',lvl:1,ok:0,bad:0,st:0,miss:0,words:0,asked:{},cur:null,last:[],rep:null,ie:null,voice:TTS,hf:false,go:false};
+const MODES={ielts:'Speaking',grammar:'Grammar',vocab:'Vocabulary',listen:'Listening',free:'Free talk'};
+const S={mode:'ielts',lvl:1,ok:0,bad:0,st:0,miss:0,words:0,asked:{},cur:null,last:[],rep:null,ie:null,voice:TTS,hf:false,go:false};
 /* ---------- banks (by level) ---------- */
 const B={daily:[["How are you today? Answer in a full sentence.","What did you do yesterday?","What do you usually eat for breakfast?"],["Tell me about your daily routine.","What are you going to do this weekend?","Describe your best friend."],["If you could change one thing in your life, what would it be and why?","How has technology changed the way you study?","What would you do if you won a million dollars?"]],
 grammar:[[["She ___ to school every day. (go / goes)","goes","He/she/it bilan hozirgi zamonda fe'lga -s qo'shiladi."],["I ___ a student. (am / is)","am","I bilan faqat 'am' ishlatiladi."],["They ___ football yesterday. (play / played)","played","Yesterday – o'tgan zamon, fe'lga -ed qo'shiladi."]],[["I have lived here ___ 2015. (for / since)","since","Since – aniq boshlanish nuqtasi, for – davomiylik."],["There aren't ___ chairs. (much / many)","many","Sanaladigan otlar bilan many ishlatiladi."],["If it rains, we ___ at home. (stay / will stay)","will stay","1-shartli gap: if + hozirgi zamon, asosiy qism will + fe'l."]],[["She suggested ___ early. (to leave / leaving)","leaving","suggest fe'lidan keyin -ing shakli keladi."],["I wish I ___ more time. (have / had)","had","wish + o'tgan zamon – hozirgi tilakni bildiradi."],["He said he ___ tired. (is / was)","was","Reported speech: zamon bir pog'ona orqaga suriladi."]]],
@@ -148,23 +141,40 @@ const R=[
 [/\b(is|am|are) (student|teacher|engineer|doctor|manager|nurse)\b/gi,'$1 a $2',"Kasb nomi oldida 'a/an' artikli kerak.","He is a teacher."],
 [/\bgo to home\b/gi,'go home',"home dan oldin 'to' ishlatilmaydi.","I go home at six."],
 [/\bI want (go|eat|buy|learn|speak|study|travel|be)\b/gi,'I want to $1',"want dan keyin 'to + fe'l' keladi.","I want to learn English."],
+[/\b(we|they|you) was\b/gi,'$1 were',"we/they/you bilan 'were' ishlatiladi.","They were late."],
+[/\bI (can|must|should|will) to\b/gi,'I $1',"can/must/should/will dan keyin 'to' kerak emas.","I can swim."],
+[/\binteresting in\b/gi,'interested in',"Qiziqish: 'interested in'; interesting – 'qiziqarli' degani.","I am interested in music."],
+[/\bin (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi,'on $1',"Hafta kunlari oldidan 'on' ishlatiladi.","See you on Monday."],
+[/\bat (morning|evening|afternoon)\b/gi,'in the $1',"'Ertalab/kechqurun' – 'in the morning/evening'.","I study in the evening."],
+[/\blisten (music|radio|songs)\b/gi,'listen to $1',"listen fe'lidan keyin 'to' kerak.","I listen to music."],
+[/\bhow many time\b/gi,'how many times',"many dan keyin ot ko'plikda: times.","How many times?"],
 [/\ba ([aeiou]\w*)/gi,(m,w)=>/^(uni|use|eu|one|ur)/i.test(w)?m:'an '+w,"Unli tovush bilan boshlanadigan so'z oldida 'an' ishlatiladi.","an apple, an hour."],
 [/\bi\b/g,'I',"Ingliz tilida 'I' har doim bosh harf bilan yoziladi.","I think so."]];
 function analyze(t){let c=t.trim(),is=[];for(const [re,fx,uz,alt] of R){const b=c;c=c.replace(re,fx);if(b!==c)is.push({uz,alt})}return{c:c.charAt(0).toUpperCase()+c.slice(1),is}}
+
+const UZT={misspelling:"Imlo xatosi: so'z noto'g'ri yozilgan.",grammar:"Grammatik xato: gap tuzilishi yoki so'z shakli noto'g'ri.",duplication:"Bir so'z ortiqcha takrorlangan.",uncategorized:"So'z yoki ibora noto'g'ri ishlatilgan."};
+const SKIP=/^(UPPERCASE_SENTENCE_START|COMMA|EN_QUOTES|PUNCTUATION|SENTENCE_WHITESPACE|WHITESPACE|ENGLISH_WORD_REPEAT_BEGINNING|DOUBLE_PUNCTUATION|I_LOWERCASE)/;let ltWarned=false;
+async function check(t){const r=analyze(t);let c=r.c;const is=r.is.slice(),add=[];
+ try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);
+  const res=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text:c,language:'en-US'}),signal:ac.signal});clearTimeout(to);
+  const j=await res.json(),ms=(j.matches||[]).filter(m=>m.replacements.length&&m.rule.issueType!=='style'&&!['PUNCTUATION','TYPOGRAPHY','STYLE','CASING'].includes(m.rule.category.id)&&!SKIP.test(m.rule.id)).sort((a,b)=>b.offset-a.offset);
+  for(const m of ms){const w=c.substr(m.offset,m.length),f=m.replacements[0].value;c=c.slice(0,m.offset)+f+c.slice(m.offset+m.length);add.unshift({uz:'«'+w+'» → «'+f+'». '+(UZT[m.rule.issueType]||UZT.uncategorized),lt:1})}
+ }catch(e){if(!ltWarned){ltWarned=true;banner("Online grammar checker is unreachable (check internet) – using offline rules only.")}}
+ c=c.charAt(0).toUpperCase()+c.slice(1);add.forEach(a=>a.alt=c);return{c,is:is.concat(add)}}
 /* ---------- mascot ---------- */
 const svg=$('#m'),mouth=$('#mouth'),tongue=$('#tongue'),lids=[...document.querySelectorAll('.lid')],pps=[...document.querySelectorAll('.pp')];
-[[104,92,.9,-34,0],[128,86,1.15,-14,.2],[150,80,1.45,0,.4],[172,86,1.15,14,.1],[196,92,.9,34,.3],[118,100,.7,-22,.5],[182,100,.7,22,.6]].forEach(([x,y,s,r,d],i)=>{$('#flames').insertAdjacentHTML('beforeend',`<g transform="translate(${x} ${y+14}) rotate(${r}) scale(${s})"><g class="f" style="--d:${d}s"><use href="#fl" fill="${i%2?'#ffb300':'#ff6a00'}"/><use href="#fl" fill="#ffe14d" transform="scale(.5) translate(0 4)"/></g></g>`)});
-const EM={idle:{c:-6,o:0,l:.2},angry:{c:-16,o:5,l:.38},happy:{c:24,o:12,l:.16},confused:{c:-3,o:3,l:.22},think:{c:-2,o:0,l:.25},listen:{c:0,o:3,l:0}};
+[[48,.62,-28],[76,.82,-14],[104,.72,-5],[132,.95,-2],[160,.78,3],[188,.95,9],[216,.72,16],[244,.62,26]].forEach(([x,sc,r],i)=>{$('#flames').insertAdjacentHTML('beforeend',`<g transform="translate(${x} 170) rotate(${r}) scale(${sc})"><g class="f" style="--d:${(i*.17)%.7}s"><use href="#fl" fill="${i%2?'#ff5a14':'#f23a0b'}"/><use href="#fl" fill="#ff8a1f" transform="scale(.64) translate(0 3)"/><use href="#fl" fill="#ffc61f" transform="scale(.34) translate(0 6)"/></g></g>`)});
+const EM={idle:{c:-6,o:0,l:0},angry:{c:-16,o:5,l:0},happy:{c:24,o:12,l:0},confused:{c:-3,o:3,l:0},think:{c:-2,o:0,l:0},listen:{c:0,o:3,l:0}};
 let emo='idle',mo=0,tgt=0,nextSyl=0,pulse=0,gx=0,gy=0,tx=0,ty=0,nextLook=0,eyeT=0;
-function setEmo(e,shake){emo=e;svg.dataset.emo=e==='listen'?'idle':e;if(shake){svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake');setTimeout(()=>svg.classList.remove('shake'),800)}}
-function drawMouth(o,c){const y=250,cx=150+(emo==='confused'?14:0),top=`M108 ${y} Q${cx} ${y+c} 192 ${y}`;mouth.setAttribute('d',o<1.5?top:`${top} Q${cx} ${y+c+o*1.7} 108 ${y}Z`);tongue.setAttribute('cy',y+c*.5+o*.95);tongue.setAttribute('ry',o>10?Math.min(7,o*.25):0)}
+function setEmo(e,shake){emo=e;svg.dataset.emo=e==='listen'?'idle':e;document.body.dataset.emo=svg.dataset.emo;if(shake){svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake');setTimeout(()=>svg.classList.remove('shake'),800)}}
+function drawMouth(o,c){const y=221,cx=150+(emo==='confused'?6:0),d=Math.min(20,Math.max(1.5,11+c*.6))+o*.62;mouth.setAttribute('d',`M134 ${y} L166 ${y} Q${cx} ${y+d*2} 134 ${y}Z`);tongue.setAttribute('cy',y+d*.72);tongue.setAttribute('ry',o>14?Math.min(4,o*.12):0)}
 let bl=false;function blink(){bl=true;lids.forEach(l=>l.style.transform='scaleY(1)');setTimeout(()=>bl=false,130);setTimeout(blink,1800+Math.random()*3200)}setTimeout(blink,1500);
 function loop(ts){const E=EM[emo];
  if(speaking){if(ts>nextSyl){tgt=5+Math.random()*28;nextSyl=ts+70+Math.random()*90}if(pulse){tgt=36;pulse=0;nextSyl=ts+130}}else tgt=E.o;
  mo+=(tgt-mo)*.35;drawMouth(mo,E.c+(speaking&&emo==='happy'?-6:0));
  if(ts>nextLook){const st=document.body.dataset.st;if(st==='thinking'){tx=(Math.random()<.5?-1:1)*9;ty=-8-Math.random()*3;nextLook=ts+380}else if(st==='listening'){tx=Math.sin(ts/900)*3;ty=0;nextLook=ts+250}else{tx=(Math.random()-.5)*14;ty=(Math.random()-.5)*8;nextLook=ts+900+Math.random()*1800}}
  gx+=(tx-gx)*.2;gy+=(ty-gy)*.2;const sc=document.body.dataset.st==='listening'?1.18:1;
- pps.forEach(p=>p.style.transform=`translate(${gx}px,${gy}px)`);
+ pps.forEach(p=>p.style.transform=`translate(${gx*.55}px,${gy*.55}px)`);
  if(!bl)lids.forEach(l=>l.style.transform=`scaleY(${document.body.dataset.st==='listening'?0:E.l})`);
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
@@ -195,17 +205,16 @@ async function startListen(){if(!SR||listening||speaking||starting)return;starti
  try{rec.start();tm=setTimeout(end,9000)}catch(e){banner('Mikrofonni ishga tushirib bo\'lmadi.')}}
 $('#mic').onclick=()=>{S.go=true;if(!SR)return banner('Voice recognition is not supported in this browser. Use Chrome, Edge or Safari – or type your answers below.');if(listening)return rec.stop();if(speaking)stopAll();startListen()};
 /* ---------- chat + stats ---------- */
-const log=$('#log');
-function add(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight}
+function add(cls,html){const c=$('#cap');if(cls==='me'){c.innerHTML='';$('#you').innerHTML=html}else{const d=document.createElement('div');d.className='msg';d.innerHTML=html;c.append(d);c.scrollTop=c.scrollHeight}}
 function bot(parts,emo,card,noSpeak){add('bot',parts.map(p=>`<p class="${p[1]}">${esc(p[0])}</p>`).join('')+(card||''));S.last=parts;holdEmo=emo||null;if(!noSpeak)parts.forEach(p=>say(p[0],p[1]))}
-function renderStats(){$('#sOk').textContent=S.ok;$('#sBad').textContent=S.bad;$('#sSt').textContent=S.st;$('#sLv').textContent=S.lvl;$('#sWd').textContent=S.words;$('#bar i').style.width=(S.ok+S.bad?S.ok/(S.ok+S.bad)*100:0)+'%'}
+function renderStats(){$('#sc').textContent='✔ '+S.ok+'  ✘ '+S.bad+'  🔥 '+S.st+'  Lv '+S.lvl}
 function mark(ok){const f=$('#flash');f.textContent=ok?'✅':'❌';f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');let note='';
  if(ok){S.ok++;S.st++;S.miss=0;if(S.st>=3&&S.lvl<3){S.lvl++;S.st=0;note='Level up! 🔥 Endi qiyinroq savollar bo\'ladi.'}}else{S.bad++;S.st=0;S.miss++;if(S.miss>=2&&S.lvl>1){S.lvl--;S.miss=0;note='Darajani biroz pasaytirdim, sekin-asta.'}}renderStats();return note}
 function pick(bank){const k=S.mode;S.asked[k]=S.asked[k]||new Set();let pool=(bank[S.lvl-1]||[]).filter(x=>!S.asked[k].has(JSON.stringify(x)));if(!pool.length)pool=bank.flat().filter(x=>!S.asked[k].has(JSON.stringify(x)));if(!pool.length){S.asked[k].clear();pool=bank[S.lvl-1]}const x=pool[Math.random()*pool.length|0];S.asked[k].add(JSON.stringify(x));return x}
 function card(r,t,ok){if(!r.is.length)return `<div class="card g">✔ <span class="g2">${esc(r.c)}</span></div>`;return `<div class="card"><div>You said: <span class="w">${esc(t)}</span></div><div>Corrected: <span class="g2">${esc(r.c)}</span></div>`+r.is.map(i=>`<div>🇺🇿 ${esc(i.uz)}<br>✨ Better: <i>${esc(i.alt)}</i></div>`).join('')+'</div>'}
 const think=fn=>{setState('thinking');setTimeout(()=>{setState('idle');fn()},650+Math.random()*400)};
 /* ---------- modes ---------- */
-function setMode(m){stopAll();S.mode=m;S.cur=null;S.ie=null;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
+function setMode(m){stopAll();$('#cap').innerHTML='';$('#you').innerHTML='';S.mode=m;S.cur=null;S.ie=null;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
  const I={daily:"Salom! Men Olov Ustoz – qattiqqo'l ingliz tili o'qituvchingizman! 😤 Keling, kundalik ingliz tilida gaplashamiz. Full sentences only!",ielts:"IELTS Speaking: 3 qism – Interview, Long Turn, Discussion. Oxirida taxminiy band beraman (rasmiy natija emas!).",grammar:"Grammatika mashqi! To'g'ri so'zni tanlang va men tushuntiraman.",vocab:"Yangi so'zlar! Men so'z va ma'nosini aytaman, siz u bilan gap tuzasiz.",pron:"Talaffuz mashqi! Men aytaman, siz takrorlaysiz. Mikrofon kerak bo'ladi.",listen:"Diqqat bilan eshiting! Men gap aytaman, siz eshitganingizni yozing yoki ayting.",free:"Erkin suhbat! Xohlagan mavzuda, faqat ingliz tilida. Think in English!"};
  bot([[I[m],'uz']],'idle');ask()}
 function ask(){const m=S.mode;
@@ -236,33 +245,34 @@ function handle(t,meta={}){stopAll();add('me',esc(t));const l=t.toLowerCase(),wc
  if(/^(skip|next|keyingi)\b/.test(l))return think(ask);
  if(/^(repeat|again|qayta)\b/.test(l))return replay();
  if((l.match(UZW)||[]).length>=2&&m!=='grammar')return think(()=>{setEmo('angry',true);bot([["Hey! Ingliz tilida gapir! 😡 Think in English! Try again in English.",'en']],'angry')});
- S.words+=wc;think(()=>{
+ S.words+=wc;think(async()=>{
  if(m==='grammar'){const g=S.cur,ok=g&&l.replace(/[^a-z' ]/g,'').trim()===g[1];const n=mark(ok);if(ok)bot([["Finally! 😤 Good job! That's correct!",'en'],[n||"Keyingisiga o'tamiz.",'uz']],'happy');else bot([["NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!",'uz'],[g[2],'uz']],'angry');return ok?setTimeout(ask,2600):null}
  if(m==='pron'||m==='listen'){const r=sim(t,S.cur),ok=r.p>=.8,pc=Math.round(r.p*100);mark(ok);bot(ok?[["Finally! 😤 "+pc+"% match. Good job!",'en']]:[["NO! 😡 Only "+pc+"% match.",'en'],["Quyidagi so'zlar yetishmadi: "+r.miss.join(', ')+". Sekinroq va aniqroq ayting.",'uz']],ok?'happy':'angry',m==='listen'?`<div class="card ${ok?'g':''}">Correct sentence: <b>${esc(S.cur)}</b></div>`:'');if(!ok&&m==='pron'){say(S.cur,'en',.7);return}return setTimeout(ask,2800)}
- const r=analyze(t),short=wc<4&&m!=='vocab';
+ setState('thinking');const r=await check(t);setState('idle');const short=wc<4&&m!=='vocab';
  if(short&&meta.voice!==undefined)return bot([["Come on! Think in English! Full sentence, please!",'en'],["Kamida 4–5 ta so'zdan iborat gap ayting.",'uz']],'angry');
  if(m==='vocab'&&S.cur&&!l.includes(S.cur[0].slice(0,-1)))return bot([["Hmm? 🤨 I don't hear the word \""+S.cur[0]+"\" in your sentence. Try again!",'en']],'confused');
  const slow=meta.voice&&wc>=4&&meta.secs>1.5&&wc/(meta.secs/60)<70;
  if(m==='ielts'&&S.ie){const e=S.ie;e.ans.push(t);e.err+=r.is.length;if(meta.voice){e.conf.push(meta.conf);e.wpm.push(wc/Math.max(meta.secs,1)*60)}
   if(e.st===2&&wc<25&&!e.more){e.more=true;return bot([["Come on! That's too short for Part 2. Speak longer – give me more details!",'en']],'angry')}
-  const ok=!r.is.length,n=mark(ok);bot([[ok?"Good! Noted.":"Noted – but watch the grammar!",'en']].concat(ok?[]:[["Imtihon tugagach umumiy tahlil beraman, hozircha tuzatish:",'uz']]),ok?'happy':'confused',ok?'':card(r,t));e.i++;if(e.st===2){e.st=3;e.i=0;e.more=false}return setTimeout(ieltsNext,ok?1800:3800)}
+  const ok=!r.is.length,n=mark(ok);bot([[ok?"Good! Noted.":"Noted – but watch the grammar!",'en']].concat(ok?[]:[["Imtihon tugagach umumiy tahlil beraman, hozircha tuzatish:",'uz']]),ok?'happy':'angry',ok?'':card(r,t));e.i++;if(e.st===2){e.st=3;e.i=0;e.more=false}return setTimeout(ieltsNext,ok?1800:3800)}
  const ok=!r.is.length,n=mark(ok),p=[];
  if(ok){p.push(["Finally! 😤 Good job! That's correct!",'en']);if(slow)p.push(["Come on! Think in English! Faster, faster!",'en']);if(n)p.push([n,'uz'])}
- else{p.push(["NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!",'uz']);p.push([r.is[0].uz,'uz']);p.push(["Better: "+r.c,'en'])}
+ else{p.push(["NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!",'uz']);p.push([r.is[0].uz.split(' (')[0],'uz']);p.push(["Better: "+r.c,'en'])}
  bot(p,ok?'happy':'angry',card(r,t,ok));
  let nq=null;if(m==='free'||m==='daily'){const f=FU.find(x=>x[0].test(l));nq=f&&Math.random()<.7?f[1]:null}
  setTimeout(()=>{if(nq&&!(S.mode==='ielts')){S.cur=nq;bot([[nq,'en']],'idle')}else ask()},ok?2400:4200)})}
 function replay(){if(S.rep&&S.mode==='listen')return say(S.rep,'en',.75);stopAll();S.last.forEach(p=>say(p[0],p[1]))}
 /* ---------- wiring ---------- */
-Object.entries(MODES).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.dataset.m=k;b.textContent=v;b.onclick=()=>{S.go=true;setMode(k)};$('#modes').append(b)});
+Object.entries(MODES).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.dataset.m=k;b.textContent=v;b.onclick=()=>{S.go=true;$('#menu').classList.remove('open');setMode(k)};$('#mlist').append(b)});
+$('#dots').onclick=e=>{e.stopPropagation();const o=$('#menu').classList.toggle('open');$('#dots').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').classList.remove('open')});
 $('#f').onsubmit=e=>{e.preventDefault();const t=$('#in').value.trim();if(!t)return;$('#in').value='';handle(t,{})};
 $('#vb').onclick=function(){S.voice=!S.voice;this.className=S.voice?'on':'';this.textContent=S.voice?'🔊 Voice on':'🔇 Voice off';if(!S.voice&&TTS)stopAll()};
 $('#hf').onclick=function(){if(!SR)return banner('Hands-free needs speech recognition (Chrome, Edge or Safari).');S.hf=!S.hf;this.className=S.hf?'on':'';this.textContent=S.hf?'🎙 Hands-free on':'🎙 Hands-free off';if(S.hf&&!speaking)startListen()};
 $('#rp').onclick=replay;$('#sk').onclick=()=>{stopAll();think(ask)};
-$('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#120a10';r.dataset.theme=d?'light':'dark'};
 $('#rl').onchange=()=>stopListen(true);
 $('#sup').textContent=(SR?'🎤 Voice recognition ready. ':'⚠ Voice recognition is not available in this browser – you can type instead (Chrome or Edge recommended). ')+(TTS?'':'Speech output is not supported here; replies show as text.');
 $('#go').onclick=()=>{$('#start').style.display='none';S.go=true;if(TTS)speechSynthesis.getVoices();
- setMode('daily')};
+ setMode(S.mode)};
 renderStats();
 </script></body></html>
