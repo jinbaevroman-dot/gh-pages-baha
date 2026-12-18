@@ -1,3 +1,6 @@
+
+Ielts free
+ · HTML
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,7 +64,7 @@ svg[data-emo=angry] .f{--s:.35s}body[data-st=speaking] .f{--s:.5s}
 @keyframes fl{0%{transform:scale(1,.82) skewX(-6deg)}50%{transform:scale(.94,1.1) skewX(5deg)}100%{transform:scale(1.06,.9) skewX(-3deg)}}
 #aura{animation:au 1.6s infinite ease-in-out alternate;transform-origin:150px 190px}@keyframes au{to{transform:scale(1.12);opacity:.7}}
 .br{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s}
-
+ 
 svg[data-emo=angry] #bL{transform:rotate(24deg) translateY(10px)}svg[data-emo=angry] #bR{transform:rotate(-24deg) translateY(10px)}
 svg[data-emo=happy] #bL{transform:rotate(-9deg) translateY(-12px)}svg[data-emo=happy] #bR{transform:rotate(9deg) translateY(-12px)}
 svg[data-emo=confused] #bL{transform:rotate(-14deg) translateY(-10px)}svg[data-emo=confused] #bR{transform:rotate(12deg) translateY(4px)}
@@ -76,7 +79,7 @@ body[data-st=listening] .es{transform:scale(1.12,1.3)}
 .gs{stop-color:#8dbaff;transition:stop-color .4s}svg[data-emo=angry] .gs{stop-color:#ff3b10}
 #flames{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.15);opacity:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}svg[data-emo=angry] #flames{transform:scaleY(1);opacity:1}
 .ea{opacity:0}.ea,.ec{transition:opacity .25s}svg[data-emo=angry] .ea{opacity:1}svg[data-emo=angry] .ec{opacity:0}
-
+ 
 #chk{opacity:0}svg[data-emo=happy] #chk{opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style></head><body data-st="idle">
@@ -155,7 +158,7 @@ const R=[
 [/\ba ([aeiou]\w*)/gi,(m,w)=>/^(uni|use|eu|one|ur)/i.test(w)?m:'an '+w,"Unli tovush bilan boshlanadigan so'z oldida 'an' ishlatiladi.","an apple, an hour."],
 [/\bi\b/g,'I',"Ingliz tilida 'I' har doim bosh harf bilan yoziladi.","I think so."]];
 function analyze(t){let c=t.trim(),is=[];for(const [re,fx,uz,alt] of R){const b=c;c=c.replace(re,fx);if(b!==c)is.push({uz,alt})}return{c:c.charAt(0).toUpperCase()+c.slice(1),is}}
-
+ 
 const UZT={misspelling:"Imlo xatosi: so'z noto'g'ri yozilgan.",grammar:"Grammatik xato: gap tuzilishi yoki so'z shakli noto'g'ri.",duplication:"Bir so'z ortiqcha takrorlangan.",uncategorized:"So'z yoki ibora noto'g'ri ishlatilgan."};
 const SKIP=/^(UPPERCASE_SENTENCE_START|COMMA|EN_QUOTES|PUNCTUATION|SENTENCE_WHITESPACE|WHITESPACE|ENGLISH_WORD_REPEAT_BEGINNING|DOUBLE_PUNCTUATION|I_LOWERCASE)/;let ltWarned=false;
 async function check(t){const r=analyze(t);let c=r.c;const is=r.is.slice(),add=[];
@@ -267,7 +270,7 @@ function handle(t,meta={}){stopAll();add('me',esc(t));const l=t.toLowerCase(),wc
  let nq=null;if(m==='free'||m==='daily'){const f=FU.find(x=>x[0].test(l));nq=f&&Math.random()<.7?f[1]:null}
  setTimeout(()=>{if(nq&&!(S.mode==='ielts')){S.cur=nq;bot([[nq,'en']],'idle')}else ask()},ok?2400:4200)})}
 function replay(){if(S.rep&&S.mode==='listen')return say(S.rep,'en',.75);stopAll();S.last.forEach(p=>say(p[0],p[1]))}
-
+ 
 /* ---------- AI brain (real LLM, optional) ---------- */
 const brainStore={get(){try{return JSON.parse(localStorage.getItem('ief_brain')||'null')}catch(e){return null}},set(v){try{v?localStorage.setItem('ief_brain',JSON.stringify(v)):localStorage.removeItem('ief_brain')}catch(e){}}};
 let brainCfg=brainStore.get();const brainOn=()=>!!(brainCfg&&brainCfg.key);
