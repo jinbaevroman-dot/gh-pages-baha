@@ -1,6 +1,3 @@
-
-Ielts free
- · HTML
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +31,7 @@ body[data-st=listening] #wave{height:28px}body[data-st=listening] #wave i{animat
 @keyframes wv{to{height:26px}}
 #flash{position:absolute;top:6px;right:6px;font-size:2.4rem;opacity:0;pointer-events:none;z-index:2}#flash.pop{animation:pop 1s}@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1) translateY(-20px)}}
 #you{align-self:flex-end;max-width:90%;background:rgba(255,255,255,.2);border-radius:14px 14px 4px 14px;padding:6px 12px;font-size:.92rem;margin-top:6px;flex:none}#you:empty{display:none}
-#cap{flex:none;max-height:27vh;overflow-y:auto;background:#fff;color:#0b1a3d;border-radius:18px;padding:10px 13px;margin-top:6px;scroll-behavior:smooth;box-shadow:0 8px 24px #0004}#cap:empty{display:none}
+#cap{display:none;flex:none;max-height:27vh;overflow-y:auto;background:#fff;color:#0b1a3d;border-radius:18px;padding:10px 13px;margin-top:6px;scroll-behavior:smooth;box-shadow:0 8px 24px #0004}body.txt #cap{display:block}#cap:empty{display:none!important}
 .msg{animation:in .3s;margin-bottom:6px}.msg:last-child{margin-bottom:0}@keyframes in{from{opacity:0;transform:translateY(6px)}}
 .msg p{margin:0 0 4px}.msg .uz{background:#fff1b8;border-radius:8px;padding:2px 7px}
 .card{margin-top:6px;border-left:4px solid #e11d48;background:#f1f5ff;border-radius:8px;padding:7px 10px;font-size:.92rem}.card.g{border-color:#0f9f6e}.w{color:#e11d48;text-decoration:line-through}.g2{color:#0f9f6e;font-weight:800}
@@ -46,6 +43,9 @@ body[data-st=listening] #mic{animation:ring 1.1s infinite;background:#ff4d3d;col
 @keyframes ring{0%{box-shadow:0 0 0 0 #ffcf33aa,0 6px 0 #a8241a}100%{box-shadow:0 0 0 26px #ffcf3300,0 6px 0 #a8241a}}
 form{flex:none;display:flex;gap:8px}#in{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;background:rgba(255,255,255,.95);color:#0b1a3d}
 #send{background:#ffcf33;color:#3b2a00;border:0;border-radius:99px;padding:0 22px;font-weight:900;cursor:pointer}
+@keyframes z{}.ov{display:none;position:fixed;inset:0;z-index:12;background:#000a;place-items:center;padding:16px}.ov.open{display:grid}
+.bx{background:#fff;color:#0b1a3d;border-radius:20px;padding:18px;width:min(440px,100%);display:grid;gap:10px}.bx h2{margin:0}.bx p{margin:0;font-size:.92rem}.bx select,.bx input{border:1px solid #cfd9f0;border-radius:10px;padding:10px;font:inherit;color:#0b1a3d;background:#f7f9ff}
+.bx .row{display:flex;gap:8px;flex-wrap:wrap}.bx button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:#e6edff;color:#0b1a3d}.bx button#bs{background:#135ef2;color:#fff}.bx small{color:#5a6a8a}
 #banner{display:none;position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(520px,92vw);background:#fff1b8;color:#3b2a00;border-radius:12px;padding:9px 14px;z-index:8;box-shadow:0 8px 24px #0005}
 /* mascot */
 #head{transform-origin:150px 200px;transition:transform .3s}
@@ -61,7 +61,7 @@ svg[data-emo=angry] .f{--s:.35s}body[data-st=speaking] .f{--s:.5s}
 @keyframes fl{0%{transform:scale(1,.82) skewX(-6deg)}50%{transform:scale(.94,1.1) skewX(5deg)}100%{transform:scale(1.06,.9) skewX(-3deg)}}
 #aura{animation:au 1.6s infinite ease-in-out alternate;transform-origin:150px 190px}@keyframes au{to{transform:scale(1.12);opacity:.7}}
 .br{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s}
- 
+
 svg[data-emo=angry] #bL{transform:rotate(24deg) translateY(10px)}svg[data-emo=angry] #bR{transform:rotate(-24deg) translateY(10px)}
 svg[data-emo=happy] #bL{transform:rotate(-9deg) translateY(-12px)}svg[data-emo=happy] #bR{transform:rotate(9deg) translateY(-12px)}
 svg[data-emo=confused] #bL{transform:rotate(-14deg) translateY(-10px)}svg[data-emo=confused] #bR{transform:rotate(12deg) translateY(4px)}
@@ -76,14 +76,14 @@ body[data-st=listening] .es{transform:scale(1.12,1.3)}
 .gs{stop-color:#8dbaff;transition:stop-color .4s}svg[data-emo=angry] .gs{stop-color:#ff3b10}
 #flames{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.15);opacity:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}svg[data-emo=angry] #flames{transform:scaleY(1);opacity:1}
 .ea{opacity:0}.ea,.ec{transition:opacity .25s}svg[data-emo=angry] .ea{opacity:1}svg[data-emo=angry] .ec{opacity:0}
- 
+
 #chk{opacity:0}svg[data-emo=happy] #chk{opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style></head><body data-st="idle">
 <div id="start"><div><svg viewBox="0 0 120 70" width="150" aria-hidden="true"><rect x="4" y="6" width="112" height="58" rx="29" fill="#0b4fcc"/><rect x="11" y="13" width="98" height="44" rx="22" fill="#fff"/><ellipse cx="45" cy="35" rx="6" ry="8.5" fill="#030a19"/><ellipse cx="76" cy="35" rx="6" ry="8.5" fill="#030a19"/><path d="M54 39h14q-7 10-14 0z" fill="#030a19"/></svg><h1>IELTS FREE</h1><p>A strict, funny English coach that listens to your voice, speaks Uzbek and English, and explains every mistake.</p><p id="sup"></p><button class="go" id="go">Start</button></div></div>
 <div class="screen">
 <div class="top"><button id="dots" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><h1>IELTS FREE</h1><div id="sc"></div>
-<div id="menu"><div id="mlist"></div><div class="set"><button id="vb" class="on">🔊 Voice on</button><button id="hf">🎙 Hands-free off</button><select id="rl" aria-label="Listening language"><option value="en-US">I speak: English</option><option value="uz-UZ">I speak: Uzbek</option></select><select id="vg" aria-label="Teacher voice"><option value="f">Teacher voice: female</option><option value="m">Teacher voice: male</option></select></div></div></div>
+<div id="menu"><div id="mlist"></div><div class="set"><button id="vb" class="on">🔊 Voice on</button><button id="br">🧠 AI brain</button><button id="tx">📝 Show text: off</button><button id="hf">🎙 Hands-free off</button><select id="rl" aria-label="Listening language"><option value="en-US">I speak: English</option><option value="uz-UZ">I speak: Uzbek</option></select><select id="vg" aria-label="Teacher voice"><option value="f">Teacher voice: female</option><option value="m">Teacher voice: male</option></select></div></div></div>
 <div class="mw"><div id="flash"></div><svg id="m" viewBox="0 10 300 310" data-emo="idle" role="img" aria-label="Angry fire mascot">
 <defs><radialGradient id="gl"><stop class="gs" offset="0" stop-opacity=".55"/><stop class="gs" offset="1" stop-opacity="0"/></radialGradient>
 <path id="fl" d="M0 0C-26-14-30-46-6-92C-4-66 7-60 9-76C28-46 28-14 0 0Z"/></defs>
@@ -103,12 +103,13 @@ body[data-st=listening] .es{transform:scale(1.12,1.3)}
 <div id="you"></div><div id="cap" aria-live="polite"></div>
 <div class="ctl"><button class="mini" id="rp">🔁 Replay</button><button id="mic" aria-label="Microphone">🎤</button><button class="mini" id="sk">⏭ Next</button></div>
 <form id="f"><input id="in" placeholder="Type in English (or tap the mic)…" autocomplete="off"><button id="send">Send</button></form>
-</div><div id="banner"></div>
+</div><div id="bb" class="ov"><div class="bx"><h2>🧠 AI brain</h2><p>Connect a real AI model so the teacher understands anything you say, finds every mistake and remembers the whole session.</p><select id="bp"><option value="gemini">Google Gemini (free API key)</option><option value="claude">Anthropic Claude</option></select><input id="bk" type="password" placeholder="API key" autocomplete="off"><input id="bm" placeholder="Model"><div class="row"><button id="bs">Save &amp; start</button><button id="bc">Remove</button><button id="bx2">Close</button></div><small>Your key is stored only in this browser. What you say is sent to the provider you choose. Use a key with a spending limit and don't use it on shared computers.</small></div></div>
+<div id="banner"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis' in window;
 const MODES={ielts:'Speaking',grammar:'Grammar',vocab:'Vocabulary',listen:'Listening',free:'Free talk'};
-const S={mode:'ielts',lvl:1,ok:0,bad:0,st:0,miss:0,words:0,asked:{},cur:null,last:[],rep:null,ie:null,voice:TTS,hf:false,go:false};
+const S={mode:'ielts',msgs:[],lvl:1,ok:0,bad:0,st:0,miss:0,words:0,asked:{},cur:null,last:[],rep:null,ie:null,voice:TTS,hf:false,go:false};
 /* ---------- banks (by level) ---------- */
 const B={daily:[["How are you today? Answer in a full sentence.","What did you do yesterday?","What do you usually eat for breakfast?"],["Tell me about your daily routine.","What are you going to do this weekend?","Describe your best friend."],["If you could change one thing in your life, what would it be and why?","How has technology changed the way you study?","What would you do if you won a million dollars?"]],
 grammar:[[["She ___ to school every day. (go / goes)","goes","He/she/it bilan hozirgi zamonda fe'lga -s qo'shiladi."],["I ___ a student. (am / is)","am","I bilan faqat 'am' ishlatiladi."],["They ___ football yesterday. (play / played)","played","Yesterday – o'tgan zamon, fe'lga -ed qo'shiladi."]],[["I have lived here ___ 2015. (for / since)","since","Since – aniq boshlanish nuqtasi, for – davomiylik."],["There aren't ___ chairs. (much / many)","many","Sanaladigan otlar bilan many ishlatiladi."],["If it rains, we ___ at home. (stay / will stay)","will stay","1-shartli gap: if + hozirgi zamon, asosiy qism will + fe'l."]],[["She suggested ___ early. (to leave / leaving)","leaving","suggest fe'lidan keyin -ing shakli keladi."],["I wish I ___ more time. (have / had)","had","wish + o'tgan zamon – hozirgi tilakni bildiradi."],["He said he ___ tired. (is / was)","was","Reported speech: zamon bir pog'ona orqaga suriladi."]]],
@@ -154,7 +155,7 @@ const R=[
 [/\ba ([aeiou]\w*)/gi,(m,w)=>/^(uni|use|eu|one|ur)/i.test(w)?m:'an '+w,"Unli tovush bilan boshlanadigan so'z oldida 'an' ishlatiladi.","an apple, an hour."],
 [/\bi\b/g,'I',"Ingliz tilida 'I' har doim bosh harf bilan yoziladi.","I think so."]];
 function analyze(t){let c=t.trim(),is=[];for(const [re,fx,uz,alt] of R){const b=c;c=c.replace(re,fx);if(b!==c)is.push({uz,alt})}return{c:c.charAt(0).toUpperCase()+c.slice(1),is}}
- 
+
 const UZT={misspelling:"Imlo xatosi: so'z noto'g'ri yozilgan.",grammar:"Grammatik xato: gap tuzilishi yoki so'z shakli noto'g'ri.",duplication:"Bir so'z ortiqcha takrorlangan.",uncategorized:"So'z yoki ibora noto'g'ri ishlatilgan."};
 const SKIP=/^(UPPERCASE_SENTENCE_START|COMMA|EN_QUOTES|PUNCTUATION|SENTENCE_WHITESPACE|WHITESPACE|ENGLISH_WORD_REPEAT_BEGINNING|DOUBLE_PUNCTUATION|I_LOWERCASE)/;let ltWarned=false;
 async function check(t){const r=analyze(t);let c=r.c;const is=r.is.slice(),add=[];
@@ -217,10 +218,10 @@ function pick(bank){const k=S.mode;S.asked[k]=S.asked[k]||new Set();let pool=(ba
 function card(r,t,ok){if(!r.is.length)return `<div class="card g">✔ <span class="g2">${esc(r.c)}</span></div>`;return `<div class="card"><div>You said: <span class="w">${esc(t)}</span></div><div>Corrected: <span class="g2">${esc(r.c)}</span></div>`+r.is.map(i=>`<div>🇺🇿 ${esc(i.uz)}<br>✨ Better: <i>${esc(i.alt)}</i></div>`).join('')+'</div>'}
 const think=fn=>{setState('thinking');setTimeout(()=>{setState('idle');fn()},650+Math.random()*400)};
 /* ---------- modes ---------- */
-function setMode(m){stopAll();$('#cap').innerHTML='';$('#you').innerHTML='';S.mode=m;S.cur=null;S.ie=null;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
+function setMode(m){stopAll();S.msgs=[];$('#cap').innerHTML='';$('#you').innerHTML='';S.mode=m;S.cur=null;S.ie=null;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
  const I={daily:"Salom! Men Olov Ustoz – qattiqqo'l ingliz tili o'qituvchingizman! 😤 Keling, kundalik ingliz tilida gaplashamiz. Full sentences only!",ielts:"IELTS Speaking: 3 qism – Interview, Long Turn, Discussion. Oxirida taxminiy band beraman (rasmiy natija emas!).",grammar:"Grammatika mashqi! To'g'ri so'zni tanlang va men tushuntiraman.",vocab:"Yangi so'zlar! Men so'z va ma'nosini aytaman, siz u bilan gap tuzasiz.",pron:"Talaffuz mashqi! Men aytaman, siz takrorlaysiz. Mikrofon kerak bo'ladi.",listen:"Diqqat bilan eshiting! Men gap aytaman, siz eshitganingizni yozing yoki ayting.",free:"Erkin suhbat! Xohlagan mavzuda, faqat ingliz tilida. Think in English!"};
  bot([[I[m],'uz']],'idle');ask()}
-function ask(){const m=S.mode;
+function ask(){if(brainOn()&&!ask.local){brainReply(null).catch(e=>{banner('AI brain error: '+e.message+' – using offline rules.');ask.local=1;ask();ask.local=0});return}const m=S.mode;
  if(m==='daily'||m==='free'){const q=pick(B.daily);S.cur=q;return bot([[q,'en']],'idle')}
  if(m==='grammar'){const g=pick(B.grammar);S.cur=g;return bot([["Choose the correct word:",'en'],[g[0],'en']],'idle')}
  if(m==='vocab'){const v=pick(B.vocab);S.cur=v;return bot([["New word: "+v[0]+".",'en'],["Ma'nosi: "+v[1]+".",'uz'],["Example: "+v[2],'en'],["Now make your own sentence with "+v[0]+".",'en']],'idle')}
@@ -249,6 +250,7 @@ function handle(t,meta={}){stopAll();add('me',esc(t));const l=t.toLowerCase(),wc
  if(/^(repeat|again|qayta)\b/.test(l))return replay();
  if((l.match(UZW)||[]).length>=2&&m!=='grammar')return think(()=>{setEmo('angry',true);bot([["Hey! Ingliz tilida gapir! 😡 Think in English! Try again in English.",'en']],'angry')});
  S.words+=wc;think(async()=>{
+ if(brainOn()){try{await brainReply(t,meta);return}catch(e){setState('idle');banner('AI brain error: '+e.message+' – using offline rules.')}}
  if(m==='grammar'){const g=S.cur,ok=g&&l.replace(/[^a-z' ]/g,'').trim()===g[1];const n=mark(ok);if(ok)bot([["Finally! 😤 Good job! That's correct!",'en'],[n||"Keyingisiga o'tamiz.",'uz']],'happy');else bot([["NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!",'uz'],[g[2],'uz']],'angry');return ok?setTimeout(ask,2600):null}
  if(m==='pron'||m==='listen'){const r=sim(t,S.cur),ok=r.p>=.8,pc=Math.round(r.p*100);mark(ok);bot(ok?[["Finally! 😤 "+pc+"% match. Good job!",'en']]:[["NO! 😡 Only "+pc+"% match.",'en'],["Quyidagi so'zlar yetishmadi: "+r.miss.join(', ')+". Sekinroq va aniqroq ayting.",'uz']],ok?'happy':'angry',m==='listen'?`<div class="card ${ok?'g':''}">Correct sentence: <b>${esc(S.cur)}</b></div>`:'');if(!ok&&m==='pron'){say(S.cur,'en',.7);return}return setTimeout(ask,2800)}
  setState('thinking');const r=await check(t);setState('idle');const short=wc<4&&m!=='vocab';
@@ -265,9 +267,37 @@ function handle(t,meta={}){stopAll();add('me',esc(t));const l=t.toLowerCase(),wc
  let nq=null;if(m==='free'||m==='daily'){const f=FU.find(x=>x[0].test(l));nq=f&&Math.random()<.7?f[1]:null}
  setTimeout(()=>{if(nq&&!(S.mode==='ielts')){S.cur=nq;bot([[nq,'en']],'idle')}else ask()},ok?2400:4200)})}
 function replay(){if(S.rep&&S.mode==='listen')return say(S.rep,'en',.75);stopAll();S.last.forEach(p=>say(p[0],p[1]))}
+
+/* ---------- AI brain (real LLM, optional) ---------- */
+const brainStore={get(){try{return JSON.parse(localStorage.getItem('ief_brain')||'null')}catch(e){return null}},set(v){try{v?localStorage.setItem('ief_brain',JSON.stringify(v)):localStorage.removeItem('ief_brain')}catch(e){}}};
+let brainCfg=brainStore.get();const brainOn=()=>!!(brainCfg&&brainCfg.key);
+const SYS=`You are the AI brain of IELTS FREE, a voice English tutor for Uzbek-speaking students. Persona: a strict, funny, slightly angry IELTS teacher – never genuinely insulting or humiliating. Style examples: mistake -> "NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!"; correct -> "Finally! 😤 Good job! That's correct!"; too short/slow -> "Come on! Think in English!"; confusion -> "Voy, buni ham tushuntirishim kerakmi? 😂 Mayli, diqqat bilan eshit!".
+Language: questions, examples and model sentences in English; explanations of mistakes in Uzbek (Latin script). Each spoken part is 1-2 short sentences, at most 5 parts.
+Analyse EVERY student answer for grammar, word choice, tenses, missing words, sentence structure and vocabulary. List each real mistake in "corrections" (said = the wrong fragment or sentence, fixed = corrected version, uz = Uzbek explanation of the rule, better = a more natural/advanced English alternative). Never just say "wrong". Ignore missing punctuation/capitals in spoken answers. If there are no mistakes, praise briefly and ask a follow-up that builds on their answer. Adapt difficulty to level 1-3 (A2, B1, B2+) and their results. Never repeat a question already asked in this session. Encourage longer answers.
+Modes: Speaking = real IELTS flow: Part 1 (4-5 short questions on familiar topics), Part 2 (cue card: topic + 3-4 "You should say" points, ask for about one minute), Part 3 (4 abstract follow-up questions), then fill "band" (fluency, vocabulary, grammar, pronunciation, overall: numbers 0-9 in 0.5 steps; pronunciation null unless ASR confidence is provided) and explain it in Uzbek in parts; say clearly it is a practice estimate, not an official IELTS score. Grammar = one fill-in or transform exercise at a time, check the answer, explain the rule in Uzbek. Vocabulary = teach one useful word (Uzbek meaning, English example), ask the student to use it in their own sentence, then check it. Listening = put one level-appropriate sentence in "hidden_say" (spoken aloud, not shown) and tell the student in parts to listen and type or say it; on the next turn compare with the previous hidden_say, show differences, then give a new one. Free talk = natural conversation, follow up on what they say, gently correct.
+Emotion: angry for a real mistake or a lazy/Uzbek answer, happy for a good answer, confused if you cannot understand, otherwise idle. If the student does not understand, explain simply in Uzbek with an English example and repeat the task.
+Reply with ONLY one JSON object: {"emotion":"angry|happy|confused|idle","correct":true|false|null,"parts":[{"t":"...","l":"en|uz"}],"corrections":[{"said":"","fixed":"","uz":"","better":""}],"hidden_say":"","band":null}. Use correct=null when the turn is not an answer (session start/next task).`;
+async function callLLM(msgs){const c=brainCfg,ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);let r,j;
+ try{if(c.p==='gemini'){r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(c.m)+':generateContent?key='+encodeURIComponent(c.key),{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{responseMimeType:'application/json',temperature:.8}})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return(j.candidates[0].content.parts||[]).map(p=>p.text||'').join('')}
+ r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},signal:ac.signal,body:JSON.stringify({model:c.m,max_tokens:1000,system:SYS,messages:msgs})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.content.map(p=>p.text||'').join('')}
+ catch(e){throw e.name==='AbortError'?new Error('timeout'):e}finally{clearTimeout(to)}}
+function bandCard(b){const r=(l,v)=>`<div class="bd"><span>${l}</span><i><u style="width:${(+v||0)/9*100}%"></u></i><b>${v==null?'–':esc(String(v))}</b></div>`;return `<div class="card g"><b>Estimated band: ${esc(String(b.overall))}</b>${r('Fluency',b.fluency)}${r('Vocabulary',b.vocabulary)}${r('Grammar',b.grammar)}${r('Pronunciation',b.pronunciation)}<small>⚠ Practice estimate – not an official IELTS result.</small></div>`}
+async function brainReply(t,meta={}){setState('thinking');
+ const st=`[mode=${MODES[S.mode]} level=${S.lvl}/3 correct=${S.ok} mistakes=${S.bad} streak=${S.st}]`,wc=t?t.split(/\s+/).length:0;
+ S.msgs.push({role:'user',content:t==null?st+' Start the session or give the next task. Do not repeat earlier ones.':st+(meta.voice?` (spoken, ${meta.secs>1.5?Math.round(wc/(meta.secs/60)):'?'} wpm, ASR confidence ${(meta.conf||0).toFixed(2)})`:' (typed)')+' STUDENT: '+t});
+ let j;try{let m=S.msgs.slice(-14);while(m.length&&m[0].role!=='user')m.shift();const txt=await callLLM(m);j=JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);if(!j.parts||!j.parts.length)throw new Error('empty reply')}catch(e){S.msgs.pop();setState('idle');throw e.name==='SyntaxError'?new Error('bad reply format'):e}
+ S.msgs.push({role:'assistant',content:JSON.stringify(j)});setState('idle');
+ const parts=j.parts.filter(p=>p&&p.t).map(p=>[String(p.t),p.l==='uz'?'uz':'en']),cor=(j.corrections||[]).filter(c=>c&&c.fixed);let html='';
+ if(t!=null&&typeof j.correct==='boolean'){const n=mark(j.correct);if(n)parts.push([n,'uz'])}
+ if(t!=null)html=cor.length?cor.map(c=>`<div class="card"><div>You said: <span class="w">${esc(c.said||t)}</span></div><div>Corrected: <span class="g2">${esc(c.fixed)}</span></div>${c.uz?`<div>🇺🇿 ${esc(c.uz)}</div>`:''}${c.better?`<div>✨ Better: <i>${esc(c.better)}</i></div>`:''}</div>`).join(''):(j.correct?`<div class="card g">✔ <span class="g2">${esc(t)}</span></div>`:'');
+ if(j.band&&j.band.overall!=null)html+=bandCard(j.band);
+ bot(parts,['angry','happy','confused','idle'].includes(j.emotion)?j.emotion:'idle',html);
+ if(j.hidden_say){S.rep=String(j.hidden_say);say(S.rep,'en',.8)}else S.rep=null}
+function brainLabel(){$('#br').textContent=brainOn()?'🧠 AI brain: ON ('+brainCfg.p+')':'🧠 AI brain: off (offline rules)';$('#br').className=brainOn()?'on':''}
 /* ---------- wiring ---------- */
 Object.entries(MODES).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.dataset.m=k;b.textContent=v;b.onclick=()=>{S.go=true;$('#menu').classList.remove('open');setMode(k)};$('#mlist').append(b)});
 $('#dots').onclick=e=>{e.stopPropagation();const o=$('#menu').classList.toggle('open');$('#dots').setAttribute('aria-expanded',o)};
+$('#tx').onclick=function(){const o=document.body.classList.toggle('txt');this.className=o?'on':'';this.textContent=o?'📝 Show text: on':'📝 Show text: off'};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').classList.remove('open')});
 $('#f').onsubmit=e=>{e.preventDefault();const t=$('#in').value.trim();if(!t)return;$('#in').value='';handle(t,{})};
 $('#vb').onclick=function(){S.voice=!S.voice;this.className=S.voice?'on':'';this.textContent=S.voice?'🔊 Voice on':'🔇 Voice off';if(!S.voice&&TTS)stopAll()};
@@ -278,5 +308,11 @@ $('#sup').textContent=(SR?'🎤 Voice recognition ready. ':'⚠ Voice recognitio
 $('#go').onclick=()=>{$('#start').style.display='none';S.go=true;if(TTS)speechSynthesis.getVoices();
  setMode(S.mode)};
 renderStats();
+const BM={gemini:'gemini-flash-latest',claude:'claude-haiku-5-5'};
+$('#br').onclick=()=>{$('#menu').classList.remove('open');const c=brainCfg||{};$('#bp').value=c.p||'gemini';$('#bk').value=c.key||'';$('#bm').value=c.m||BM[$('#bp').value];$('#bb').classList.add('open')};
+$('#bp').onchange=()=>{$('#bm').value=BM[$('#bp').value]};
+$('#bx2').onclick=()=>$('#bb').classList.remove('open');
+$('#bc').onclick=()=>{brainCfg=null;brainStore.set(null);$('#bk').value='';brainLabel();$('#bb').classList.remove('open');S.go&&setMode(S.mode)};
+$('#bs').onclick=()=>{const k=$('#bk').value.trim();if(!k)return banner('Paste an API key first.');brainCfg={p:$('#bp').value,key:k,m:$('#bm').value.trim()||BM[$('#bp').value]};brainStore.set(brainCfg);brainLabel();$('#bb').classList.remove('open');S.go=true;setMode(S.mode)};
+brainLabel();
 </script></body></html>
- 
