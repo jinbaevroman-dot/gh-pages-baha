@@ -1,615 +1,535 @@
-
-Ielts free
- · HTML
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IELTS FREE</title>
-<meta name="claude:search" content="IELTS FREE is a voice-interactive English coach with an animated mascot. Practise IELTS speaking, grammar, vocabulary, listening and free conversation; mistakes are explained in Uzbek.">
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProfAI — IELTS & English Coach</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(120% 80% at 50% 28%,#3d86ff 0%,#135ef2 55%,#0c41b8 100%);color:#fff;font:16px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif;transition:background .6s;overflow:hidden}
-body[data-emo=angry]{background:radial-gradient(120% 80% at 50% 28%,#3b100b 0%,#160706 55%,#070303 100%)}
-button,select,input{font:inherit}
-#start{position:fixed;inset:0;z-index:9;background:radial-gradient(120% 80% at 50% 28%,#3d86ff 0%,#135ef2 55%,#0c41b8 100%);display:grid;place-items:center;padding:20px;text-align:center}
-#start h1{font:900 clamp(2.4rem,9vw,3.8rem)/1 Impact,"Arial Black",sans-serif;letter-spacing:2px;margin:.35em 0}
-#start p{max-width:420px;margin:.4em auto;opacity:.9}
-.go{background:#ffcf33;color:#3b2a00;border:0;border-radius:99px;padding:14px 40px;font-weight:900;font-size:1.15rem;cursor:pointer;box-shadow:0 8px 0 #c99a00;transition:transform .12s,box-shadow .12s}.go:active{transform:translateY(5px);box-shadow:0 3px 0 #c99a00}
-.screen{position:relative;height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
-.top{position:relative;display:flex;align-items:center;justify-content:space-between;height:48px;flex:none}
-.top h1{margin:0;font:900 1.3rem Impact,"Arial Black",sans-serif;letter-spacing:2px;position:absolute;left:50%;transform:translateX(-50%)}
-#dots{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);display:flex;gap:4px;align-items:center;justify-content:center;cursor:pointer}
-#dots i{width:6px;height:6px;border-radius:50%;background:#fff}
-#sc{font-size:.7rem;line-height:1.25;background:rgba(255,255,255,.16);border-radius:14px;padding:5px 10px;white-space:pre;text-align:right}
-#menu{position:absolute;top:54px;left:0;z-index:6;width:min(290px,88vw);background:#fff;color:#0b1a3d;border-radius:18px;padding:8px;box-shadow:0 16px 40px #0007;display:none}#menu.open{display:block}
-.chip{display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:11px 13px;font-weight:800;cursor:pointer;color:inherit}.chip:hover{background:#eaf1ff}.chip.on{background:var(--ac,#135ef2);color:#fff}
-.set{border-top:1px solid #e3e9f7;margin-top:6px;padding-top:8px;display:grid;gap:6px}.set button,.set select{background:#f1f5ff;border:0;border-radius:10px;padding:9px 11px;color:#0b1a3d;cursor:pointer;text-align:left}.set .on{background:#0f9f6e;color:#fff}
-.mw{position:relative;flex:1 1 0;min-height:110px;display:flex;justify-content:center}
-#m{width:100%;height:100%;max-height:360px;overflow:visible}
-.mid{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
-#pill{padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.18);font-weight:800;font-size:.88rem}
-#wave{display:flex;gap:4px;height:0;overflow:hidden;align-items:center;transition:height .25s}#wave i{width:5px;height:6px;border-radius:3px;background:#ffcf33}
-body[data-st=listening] #wave{height:28px}body[data-st=listening] #wave i{animation:wv .6s infinite ease-in-out alternate}
-#wave i:nth-child(2){animation-delay:.1s!important}#wave i:nth-child(3){animation-delay:.2s!important}#wave i:nth-child(4){animation-delay:.3s!important}#wave i:nth-child(5){animation-delay:.15s!important}
-@keyframes wv{to{height:26px}}
-#flash{position:absolute;top:6px;right:6px;font-size:3.4rem;opacity:0;pointer-events:none;z-index:2}#flash.pop{animation:pop 1.6s}@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-15deg)}18%{opacity:1;transform:scale(1.3) rotate(8deg)}30%{transform:scale(1) rotate(0)}75%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-18px)}}
-#you{align-self:flex-end;max-width:90%;background:rgba(255,255,255,.2);border-radius:14px 14px 4px 14px;padding:6px 12px;font-size:.92rem;margin-top:6px;flex:none}#you:empty{display:none}
-#cap{display:none;flex:none;max-height:27vh;overflow-y:auto;background:#fff;color:#0b1a3d;border-radius:18px;padding:10px 13px;margin-top:6px;scroll-behavior:smooth;box-shadow:0 8px 24px #0004}body.txt #cap{display:block}#cap:empty{display:none!important}
-.msg{animation:in .3s;margin-bottom:6px}.msg:last-child{margin-bottom:0}@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.msg p{margin:0 0 4px}.msg .uz{background:#fff1b8;border-radius:8px;padding:2px 7px}
-.card{margin-top:6px;border-left:4px solid #e11d48;background:#f1f5ff;border-radius:8px;padding:7px 10px;font-size:.92rem}.card.g{border-color:#0f9f6e}.w{color:#e11d48;text-decoration:line-through}.g2{color:#0f9f6e;font-weight:800}
-.bd{display:grid;grid-template-columns:90px 1fr 34px;gap:6px;align-items:center;font-size:.85rem}.bd i{height:8px;border-radius:5px;background:#dbe4f7}.bd i u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff9a1f,#0f9f6e)}
-.ctl{flex:none;display:flex;gap:14px;justify-content:center;align-items:center;margin:10px 0 8px}
-.mini small{display:block;font-size:.62rem;font-weight:600;opacity:.85}.why{background:#fff1b8;border-radius:8px;padding:3px 8px;margin:4px 0}.pl{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pl span{font-size:.74rem;font-weight:800;border-radius:99px;padding:2px 9px;background:#e6edff;color:#1a3a8f}.pl .g{background:#d6f5e6;color:#0a7a52}.pl .b{background:#ffe3e0;color:#b42318}
-svg[data-emo=squint] .es{transform:scale(1.1,.45)}svg[data-emo=squint] #chk{opacity:.7}
-.mini{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:9px 16px;cursor:pointer;font-weight:700}
-#mic{width:72px;height:72px;border-radius:50%;border:0;background:#ffcf33;color:#3b2a00;font-size:30px;cursor:pointer;box-shadow:0 6px 0 #c99a00}
-body[data-st=listening] #mic{animation:ring 1.1s infinite;background:#ff4d3d;color:#fff;box-shadow:0 6px 0 #a8241a}
-@keyframes ring{0%{box-shadow:0 0 0 0 #ffcf33aa,0 6px 0 #a8241a}100%{box-shadow:0 0 0 26px #ffcf3300,0 6px 0 #a8241a}}
-form{flex:none;display:flex;gap:8px}#in{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;background:rgba(255,255,255,.95);color:#0b1a3d}
-#send{background:#ffcf33;color:#3b2a00;border:0;border-radius:99px;padding:0 22px;font-weight:900;cursor:pointer}
-@keyframes z{}.ov{display:none;position:fixed;inset:0;z-index:12;background:#000a;place-items:center;padding:16px}.ov.open{display:grid}
-.bx{background:#fff;color:#0b1a3d;border-radius:20px;padding:18px;width:min(440px,100%);display:grid;gap:10px}.bx h2{margin:0}.bx p{margin:0;font-size:.92rem}.bx select,.bx input{border:1px solid #cfd9f0;border-radius:10px;padding:10px;font:inherit;color:#0b1a3d;background:#f7f9ff}
-.bx .row{display:flex;gap:8px;flex-wrap:wrap}.bx button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;background:#e6edff;color:#0b1a3d}.bx button#bs{background:#135ef2;color:#fff}.bx small{color:#5a6a8a}
-#banner{display:none;position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(520px,92vw);background:#fff1b8;color:#3b2a00;border-radius:12px;padding:9px 14px;z-index:8;box-shadow:0 8px 24px #0005}
-/* mascot */
-#head{transform-origin:150px 200px;transition:transform .3s}
-svg[data-emo=angry] #head{animation:trem .09s infinite}svg[data-emo=confused] #head{transform:rotate(-6deg)}
-svg.shake #head{animation:shk .12s 6}
-@keyframes trem{0%{transform:translate(-1px,0)}50%{transform:translate(1px,-1px)}100%{transform:translate(0,1px)}}
-@keyframes shk{0%{transform:translateX(-7px) rotate(-2deg)}50%{transform:translateX(7px) rotate(2deg)}100%{transform:translateX(-4px)}}
-#body{transform-origin:150px 300px;animation:brth 3s infinite ease-in-out}
-body[data-st=speaking] #body{animation:bnc .42s infinite ease-in-out}
-@keyframes brth{50%{transform:scale(1.015) translateY(-2px)}}@keyframes bnc{50%{transform:translateY(-9px) scale(1.03,.98)}}
-.f{transform-box:fill-box;transform-origin:50% 100%;animation:fl var(--s,.9s) var(--d,0s) infinite ease-in-out alternate}
-svg[data-emo=angry] .f{--s:.35s}body[data-st=speaking] .f{--s:.5s}
-@keyframes fl{0%{transform:scale(1,.82) skewX(-6deg)}50%{transform:scale(.94,1.1) skewX(5deg)}100%{transform:scale(1.06,.9) skewX(-3deg)}}
-#aura{animation:au 1.6s infinite ease-in-out alternate;transform-origin:150px 190px}@keyframes au{to{transform:scale(1.12);opacity:.7}}
-.br{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s}
- 
-svg[data-emo=angry] #bL{transform:rotate(24deg) translateY(10px)}svg[data-emo=angry] #bR{transform:rotate(-24deg) translateY(10px)}
-svg[data-emo=happy] #bL{transform:rotate(-9deg) translateY(-12px)}svg[data-emo=happy] #bR{transform:rotate(9deg) translateY(-12px)}
-svg[data-emo=confused] #bL{transform:rotate(-14deg) translateY(-10px)}svg[data-emo=confused] #bR{transform:rotate(12deg) translateY(4px)}
-svg[data-emo=think] #bR{transform:translateY(-10px) rotate(-6deg)}svg[data-emo=idle] #bL{transform:rotate(10deg)}svg[data-emo=idle] #bR{transform:rotate(-10deg)}
-#chk{opacity:0;transition:.3s}svg[data-emo=happy] #chk{opacity:.7}
-.es{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s}
-svg[data-emo=angry] .es{transform:scale(1.14) rotate(7deg)}svg[data-emo=happy] .es{transform:scale(1.1,.85)}
-svg[data-emo=confused] .es.l{transform:rotate(-16deg) scale(1.1)}svg[data-emo=confused] .es.r{transform:rotate(10deg) scale(.85,.65)}
-svg[data-emo=think] .es.r{transform:scale(1.15)}svg[data-emo=think] .es.l{transform:scale(.9) rotate(-5deg)}
-body[data-st=listening] .es{transform:scale(1.12,1.3)}
-#hb{fill:var(--bd,#0b4fcc);transition:fill .35s}svg[data-emo=angry] #hb{fill:#f23a0b}
-.gs{stop-color:var(--gl,#8dbaff);transition:stop-color .4s}svg[data-emo=angry] .gs{stop-color:#ff3b10}
-#flames{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.15);opacity:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}svg[data-emo=angry] #flames{transform:scaleY(1);opacity:1}
-.ea{opacity:0}.ea,.ec{transition:opacity .25s}svg[data-emo=angry] .ea{opacity:1}svg[data-emo=angry] .ec{opacity:0}
- 
-#chk{opacity:0}svg[data-emo=happy] #chk{opacity:.8}
-#heart{opacity:0;transform-box:fill-box;transform-origin:50% 60%;transform:scale(.2);pointer-events:none}
-svg[data-emo=love] #heart{animation:hin .55s .5s both cubic-bezier(.3,1.7,.5,1)}svg[data-emo=love] .hb2{transform-box:fill-box;transform-origin:50% 60%;animation:beat .7s 1.1s infinite ease-in-out}
-@keyframes hin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}@keyframes beat{50%{transform:scale(1.07)}}
-svg[data-emo=love] #head{animation:pout 1s both}svg[data-emo=love] #hb{fill:#d62bdc}svg[data-emo=love] .gs{stop-color:#ff7ad9}
-@keyframes pout{0%{transform:scale(1)}15%{transform:scale(1.06,.9)}30%{transform:scale(.94,1.08)}45%{transform:scale(1.05,.95)}60%{transform:scale(1);opacity:1}100%{transform:scale(.6);opacity:0}}
-.sm{opacity:0;fill:#c3ccd8;transition:opacity .4s}.sm .so{fill:#6f7f95}svg[data-emo=sad] .sm{opacity:1;animation:smk 2.4s infinite ease-in-out}@keyframes smk{50%{transform:translateY(-9px) scale(1.08)}}
-.td{opacity:0;fill:#2f9bff;stroke:#0b4fcc;stroke-width:2}svg[data-emo=sad] .td{animation:tear 1.6s infinite ease-in}@keyframes tear{0%{opacity:0;transform:translateY(-4px)}20%{opacity:1}100%{opacity:0;transform:translateY(24px)}}
-svg[data-emo=sad] .es{transform:scaleX(-1)}svg[data-emo=sad] .ea{opacity:1}svg[data-emo=sad] .ec{opacity:0}svg[data-emo=sad] #flames{transform:scaleY(.6);opacity:1}
-body[data-emo=sad]{background:radial-gradient(120% 80% at 50% 28%,#7186b0 0%,#3b4f7a 55%,#222f4d 100%)}
-#flash{display:flex;flex-direction:column;align-items:center;line-height:1;gap:4px}#flash b{font-size:.9rem;background:#ffcf33;color:#3b2a00;border-radius:99px;padding:2px 10px}
- 
-.screen{max-width:540px}.top{justify-content:flex-start}
-.mw{flex:0 0 30vh;min-height:130px;max-height:250px}.mid{margin:0 0 4px}
-#pill{background:transparent;font-weight:700;font-size:.8rem;opacity:.85;padding:0}
-#sc{white-space:pre;text-align:left;font-size:.78rem;line-height:1.35;background:#eef3ff;color:#0b1a3d;border-radius:12px;padding:8px 12px;margin:2px 2px 6px;background-image:none}
-#cap{display:flex!important;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;flex-direction:column;gap:6px;background:transparent;box-shadow:none;border-radius:0;padding:10px 2px 6px;margin:0;color:#fff;-webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px)}
-#cap:empty{display:none!important}
-.msg{max-width:86%;margin:0;padding:7px 12px 4px;border-radius:17px;font-size:.98rem;line-height:1.38;box-shadow:0 1px 2px rgba(0,0,0,.2);animation:in .25s}
-.msg.bot{align-self:flex-start;background:#fff;color:#0b1a3d;border-bottom-left-radius:5px}
-.msg.me{align-self:flex-end;background:#e7fbd3;color:#12260b;border-bottom-right-radius:5px}
-.msg.live{opacity:.72}.msg .tm{display:block;text-align:right;font-size:.62rem;opacity:.5;margin-top:1px}.msg p{margin:0 0 3px}.msg .uz{background:none;padding:0}
-.msg.bot{cursor:pointer}.day{align-self:center;background:rgba(0,0,0,.22);color:#fff;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 12px}
-.dts{display:inline-flex;gap:4px;padding:6px 2px}.dts i{width:7px;height:7px;border-radius:50%;background:#8a97b8;animation:dt 1s infinite ease-in-out}.dts i:nth-child(2){animation-delay:.15s}.dts i:nth-child(3){animation-delay:.3s}@keyframes dt{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
-.ctl{flex:none;display:flex;justify-content:center;padding:6px 0 4px;margin:0}
-#mic{width:78px;height:78px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:0;transition:transform .15s,background .3s;box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 18px rgba(255,255,255,.12)}
-#mic:hover{background:rgba(255,255,255,.2)}#mic:active{transform:scale(.94)}#mic svg{width:32px;height:32px}
-body[data-st=listening] #mic{background:rgba(255,90,70,.3);border-color:#ffc2ba;color:#fff;animation:ring 1.2s infinite;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 28px rgba(255,255,255,0)}}
-#f{display:none}#f.fb{display:flex;gap:8px}
- 
-.mw{flex:0 1 42vh;min-height:170px;max-height:380px}#m{max-height:100%}
-.top{height:60px}.top h1{font-size:2.1rem;letter-spacing:3px;text-shadow:0 2px 0 rgba(0,0,0,.18)}#dots{width:48px;height:48px}
-#mic{width:min(300px,80%);height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.05rem;font-weight:800;letter-spacing:.3px}
-#mic svg{width:28px;height:28px;flex:none}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
-#cap{min-height:110px}
- 
-#start{background:#f6f7fb;color:#0b1a3d;overflow:auto;place-items:start center}
-.st{width:min(440px,100%);padding:26px 4px 30px}.sh{font:900 2.5rem/1.1 Impact,"Arial Black",sans-serif;letter-spacing:3px;margin:6px 0 18px;text-align:center;color:#0b1a3d}
-.card{position:relative;border-radius:26px;padding:22px 20px 20px;margin:0 0 16px;color:#fff;cursor:pointer;text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.12);transition:transform .15s;overflow:visible}.card:hover{transform:translateY(-3px)}.card:active{transform:scale(.985)}
-.cr{background:#ff4a3d}.cbl{background:#135ef2}.card small{font-weight:800;letter-spacing:2px;font-size:.72rem;opacity:.9}.card b{display:block;font:900 2rem/1.15 "Trebuchet MS",system-ui,sans-serif;margin:6px 0 6px}.card p{margin:0 0 16px;max-width:62%;font-size:1rem;opacity:.95;line-height:1.35}
-.cbt{display:inline-block;background:#fff;color:#0b1a3d;font-weight:800;border-radius:99px;padding:11px 20px}.cr .cbt{color:#e63a2b}.cbl .cbt{color:#135ef2}
-.mc{position:absolute;right:10px;top:-22px;display:flex;flex-direction:column;align-items:center;gap:2px}.mc .bub{background:#fff;color:#0b1a3d;font-weight:800;font-size:.82rem;border-radius:12px;padding:5px 10px;margin-top:-4px;box-shadow:0 3px 8px rgba(0,0,0,.15)}.m2{top:-30px}
-.eye{transform-box:fill-box;transform-origin:center;animation:bl 4.2s infinite}.m2 .eye{animation-delay:1.4s}@keyframes bl{0%,88%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
-body[data-track=en]{--bd:#a8281d;--gl:#ffb3a8;--ac:#e63a2b}
-body[data-track=en]:not([data-emo=angry]):not([data-emo=sad]){background:radial-gradient(120% 80% at 50% 28%,#ff8676 0%,#ff4a3d 55%,#c92a1f 100%)}
-body[data-track=en][data-emo=sad]{background:radial-gradient(120% 80% at 50% 28%,#b57d7a 0%,#6e3b3a 55%,#3a1f1f 100%)}
-.top h1{font-size:1.9rem}
-.msg{font-size:.88rem;line-height:1.35;padding:6px 11px 3px}.msg.bot{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.msg.me{background:rgba(231,251,211,.88)}.msg .tm{font-size:.58rem}
-body[data-track=chat]{--bd:#0f7a4a;--gl:#a8f0c8;--ac:#1fae6b}
-body[data-track=chat]:not([data-emo=angry]):not([data-emo=sad]){background:radial-gradient(120% 80% at 50% 28%,#8be8b4 0%,#1fae6b 55%,#0f6e44 100%)}
-body[data-track=games]{--bd:#4a2bb8;--gl:#d2c2ff;--ac:#7c4dff}
-body[data-track=games]:not([data-emo=angry]):not([data-emo=sad]){background:radial-gradient(120% 80% at 50% 28%,#b9a2ff 0%,#7c4dff 55%,#3b1f94 100%)}
-body[data-outfit]:not([data-emo=angry]):not([data-emo=sad]){background:var(--ob)}
-.card.cg{background:#1fae6b}.card.cp{background:#7c4dff}.cg .cbt{color:#12935a}.cp .cbt{color:#6a3df0}
-#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.fxi{position:absolute;top:-40px;opacity:.75;animation:fall linear infinite}@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
-#outfit{transition:transform .35s,opacity .3s}svg[data-emo=love] #outfit{transform:translateY(-34px)}svg[data-emo=love] #outfit .ew{opacity:0}
-svg.mj #body{animation:mj .7s}svg.ms #body{transform-origin:150px 230px;animation:ms .8s}svg.mw #body{animation:mw .6s}
-@keyframes mj{40%{transform:translateY(-34px) scale(1.07)}}@keyframes ms{to{transform:rotate(360deg)}}@keyframes mw{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-#m{cursor:pointer}
-#wd{position:absolute;right:2px;top:62px;width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:3}#wd svg{width:24px;height:24px}
-#wp{position:fixed;right:10px;top:150px;width:min(310px,88vw);max-height:62vh;overflow:auto;background:rgba(255,255,255,.96);border-radius:18px;padding:10px;display:none;grid-template-columns:repeat(3,1fr);gap:8px;z-index:7;box-shadow:0 16px 40px #0006}#wp.open{display:grid}
-.wt{border:1px solid #dbe4f7;background:#f6f8ff;border-radius:14px;padding:4px 2px 6px;cursor:pointer;color:#0b1a3d;display:flex;flex-direction:column;align-items:center;gap:2px}.wt svg{width:100%;height:60px}.wt i{font-size:2rem;font-style:normal;height:60px;display:grid;place-items:center}.wt span{font-size:.64rem;font-weight:700;line-height:1.1;text-align:center}
-#cvw{position:fixed;left:12px;bottom:112px;width:84px;height:84px;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.6);background:#0004;display:none;z-index:4;opacity:.88}#cvw.on{display:block}#cv{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#gm{display:none;flex:1 1 0;min-height:0;flex-direction:column;gap:8px;padding-top:6px;overflow:auto}body[data-track=games] #gm{display:flex}body[data-track=games] #cap,body[data-track=games] .ctl{display:none!important}
-#gmsg{background:rgba(255,255,255,.9);color:#0b1a3d;border-radius:16px;padding:8px 13px;font-size:.9rem;font-weight:700;align-self:center;max-width:94%;text-align:center}#gmsg:empty{display:none}
-.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gc{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.gc i{font-size:1.8rem;font-style:normal}.gc b{font-size:1rem}.gc small{font-size:.7rem;opacity:.9;text-align:center}
-.gx{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800}.gb{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;font-weight:700}
-.gt{color:#fff;text-align:center;font-weight:800;font-size:1.05rem}.big{font-size:2rem}.ans{min-height:48px;background:rgba(255,255,255,.9);color:#0b1a3d;border-radius:14px;display:grid;place-items:center;font:800 1.5rem "Trebuchet MS",sans-serif;letter-spacing:3px;padding:4px 10px;text-align:center}
-.tl,.op{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tl button,.op button,.mg button{background:rgba(255,255,255,.92);color:#0b1a3d;border:0;border-radius:12px;padding:10px 14px;font:800 1.05rem "Trebuchet MS",sans-serif;cursor:pointer;min-width:46px}.tl button:disabled{opacity:.35}.op button{flex:1 1 40%}.op .ok,.mg .ok{background:#34d399!important}.op .no{background:#fb7185!important}
-.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mg button{padding:14px 2px;font-size:.82rem;min-height:56px}.mg .on{background:#fff7c2}
-.bar{height:8px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#ffcf33}
- 
-/* v7: 2x2 entry grid */
-.st{width:min(780px,100%);display:grid;grid-template-columns:1fr 1fr;gap:38px 18px;align-items:stretch}.sh{grid-column:1/-1;margin-bottom:0}#sup{grid-column:1/-1;margin:0}
-.card{margin:0;display:flex;flex-direction:column}.card p{flex:1}.card b{font-size:1.65rem;padding-right:92px}.card small{padding-right:92px}
-@media(max-width:600px){.st{grid-template-columns:1fr;gap:36px}}
-/* v7: modern games */
-#gmsg{background:rgba(11,26,61,.55);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:700;letter-spacing:.2px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.gh{text-align:center;color:#fff;margin:2px 0 6px}.gh h2{margin:0;font:900 1.6rem Impact,"Arial Black",sans-serif;letter-spacing:3px;text-shadow:0 2px 0 rgba(0,0,0,.2)}.gh p{margin:2px 0 0;font-size:.82rem;opacity:.9}
-.gg{gap:12px}.gc{position:relative;overflow:hidden;border-radius:22px;padding:14px 10px 12px;gap:4px;box-shadow:0 10px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .18s,box-shadow .18s}.gc:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.6)}.gc:active{transform:scale(.97)}
-.gc i{width:60px;height:60px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.18);margin-bottom:2px}.gc i svg{width:46px;height:46px}
-.gc b{font:800 1.12rem "Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:.3px}.gc small{font-size:.74rem;line-height:1.25;opacity:.92}
-.gc[data-g=scr]{background:linear-gradient(145deg,rgba(255,216,74,.42),rgba(255,255,255,.1))}.gc[data-g=mem]{background:linear-gradient(145deg,rgba(125,211,252,.42),rgba(255,255,255,.1))}.gc[data-g=blz]{background:linear-gradient(145deg,rgba(255,152,0,.42),rgba(255,255,255,.1))}.gc[data-g=lis]{background:linear-gradient(145deg,rgba(255,94,168,.42),rgba(255,255,255,.1))}.gc[data-g=bld]{background:linear-gradient(145deg,rgba(52,211,153,.42),rgba(255,255,255,.1))}
-.gx{font-family:"Trebuchet MS","Segoe UI",sans-serif;letter-spacing:.3px}.gt{font:800 1.15rem "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:.2px;text-shadow:0 1px 0 rgba(0,0,0,.15)}
-.ans{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;font-size:1.7rem;letter-spacing:4px;min-height:56px}
-.tl button,.op button,.mg button{background:linear-gradient(180deg,#fff,#eaf0ff);border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .12s,box-shadow .12s,background .2s}.tl button:active,.op button:active,.mg button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.mg .on{background:linear-gradient(180deg,#fff7c2,#ffe27a);animation:flp .3s}@keyframes flp{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
-.bar{height:10px;border-radius:8px}.bar i{background:linear-gradient(90deg,#fb7185,#ffcf33,#34d399)}.gb{border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
- 
-/* v8: header + language selector */
-.sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;font:inherit;letter-spacing:0;margin:6px 0 4px}
-.logo{display:inline-flex;align-items:center;gap:10px;filter:drop-shadow(0 6px 0 rgba(11,26,61,.12))}
-.l1{font:900 3.3rem/1 Impact,"Arial Black",sans-serif;letter-spacing:4px;background:linear-gradient(180deg,#3a86ff 0%,#0b3fbf 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.l2{font:900 1.6rem/1 Impact,"Arial Black",sans-serif;letter-spacing:3px;color:#fff;background:linear-gradient(135deg,#ff5a3d,#e11d48);padding:8px 14px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 8px 16px rgba(225,29,72,.35)}
-.eg{display:inline-flex;align-items:center;gap:12px}
-.tg{font:800 .92rem "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:3px;color:#0b1a3d;padding:9px 16px;border-radius:99px;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#135ef2,#e11d48);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 6px 16px rgba(11,26,61,.12)}
-.flag{width:66px;height:auto;transform-origin:left center;animation:sway 3.2s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2.5deg) skewY(2deg)}}
-#lg{position:fixed;top:12px;left:12px;z-index:11}
-#lgb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dbe4f7;border-radius:14px;padding:7px 12px;font:700 .9rem "Trebuchet MS","Segoe UI",sans-serif;color:#0b1a3d;cursor:pointer;box-shadow:0 4px 12px rgba(11,26,61,.1)}#lgb i{font-style:normal;opacity:.6}
-#lgl{display:none;margin-top:6px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(11,26,61,.22);width:min(270px,90vw)}#lgl.open{display:block}
-.lo{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;font:600 .95rem "Trebuchet MS","Segoe UI",sans-serif;color:#0b1a3d;text-align:left}.lo:hover,.lo.on{background:#eaf1ff}
-#lgb svg,.lo svg{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);flex:none}#lgn{font-size:.72rem;color:#5a6a8a;padding:6px 10px 4px;line-height:1.3}
-@media(max-width:520px){.l1{font-size:2.6rem}.flag{width:54px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
-</style></head><body data-st="idle"><div id="fx"></div><div id="cvw"><video id="cv" playsinline muted></video></div>
-<div id="start"><div id="lg"><button id="lgb" aria-label="Language"></button><div id="lgl"></div></div><div class="st"><h1 class="sh"><span class="logo"><span class="l1">IELTS</span><span class="l2">FREE</span></span><span class="eg"><span class="tg">ENGLISH TEACHER</span><svg class="flag" viewBox="0 0 190 110" aria-label="USA flag"><defs><filter id="usw" x="-6%" y="-14%" width="112%" height="128%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" dur="3.6s" values="0.012 0.05;0.018 0.065;0.012 0.05" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="usg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/><animateTransform attributeName="gradientTransform" type="translate" values="-.6 0;.6 0;-.6 0" dur="3s" repeatCount="indefinite"/></linearGradient><pattern id="uss" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="3.2" cy="3" r="1.6" fill="#fff"/><circle cx="9.7" cy="8.5" r="1.6" fill="#fff"/></pattern></defs><rect x="6" y="2" width="4" height="106" rx="2" fill="#8b6b4a"/><g filter="url(#usw)"><rect x="12" y="10" width="170" height="92" fill="#fff"/><rect x="12" y="10.00" width="170" height="7.1" fill="#b22234"/><rect x="12" y="24.15" width="170" height="7.1" fill="#b22234"/><rect x="12" y="38.30" width="170" height="7.1" fill="#b22234"/><rect x="12" y="52.45" width="170" height="7.1" fill="#b22234"/><rect x="12" y="66.60" width="170" height="7.1" fill="#b22234"/><rect x="12" y="80.75" width="170" height="7.1" fill="#b22234"/><rect x="12" y="94.90" width="170" height="7.1" fill="#b22234"/><rect x="12" y="10" width="76" height="49.5" fill="#3c3b6e"/><rect x="12" y="10" width="76" height="49.5" fill="url(#uss)"/><rect x="12" y="10" width="170" height="92" fill="url(#usg)"/></g></svg></span></h1>
-<div class="card cr" id="c-en" role="button" tabindex="0"><small>SO'ZLASHUV</small><b>Ingliz tili</b><p>Ishda, safarda, hayotda erkin gapirasiz</p><span class="cbt">Ingliz tilini o'rganish →</span><div class="mc"><svg viewBox="0 0 120 80" width="118" aria-hidden="true"><g transform="rotate(-14 60 40)"><rect x="6" y="14" width="108" height="52" rx="26" fill="#fff"/><ellipse class="eye" cx="42" cy="38" rx="6" ry="9" fill="#030a19"/><ellipse class="eye" cx="78" cy="38" rx="6" ry="9" fill="#030a19"/><path d="M52 47h16q-8 9-16 0z" fill="#030a19"/></g></svg><span class="bub">Hi! Gaplashamizmi?</span></div></div>
-<div class="card cbl" id="c-ie" role="button" tabindex="0"><small>IMTIHON</small><b>IELTS</b><p>Kerakli ball uchun imtihonga tayyorgarlik</p><span class="cbt">IELTSga tayyorlanish →</span><div class="mc m2"><svg viewBox="0 0 100 100" width="104" aria-hidden="true"><g transform="rotate(14 50 50)"><path d="M50 6 L61 36 L93 38 L68 58 L77 90 L50 72 L23 90 L32 58 L7 38 L39 36Z" fill="#ffc61f" stroke="#ff9a00" stroke-width="4" stroke-linejoin="round"/><g transform="translate(39 47)"><path class="eye" d="M0 -7 L2 -2.2 7.2 -2 3.2 1.2 4.6 6.3 0 3.4 -4.6 6.3 -3.2 1.2 -7.2 -2 -2 -2.2Z" fill="#1a1230"/></g><g transform="translate(62 47)"><path class="eye" d="M0 -7 L2 -2.2 7.2 -2 3.2 1.2 4.6 6.3 0 3.4 -4.6 6.3 -3.2 1.2 -7.2 -2 -2 -2.2Z" fill="#1a1230"/></g><path d="M44 62q6 6 12 0" stroke="#1a1230" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><span class="bub">Band 7.5</span></div></div>
-<div class="card cg" id="c-chat" role="button" tabindex="0"><small>SUHBAT</small><b>ProfAI bilan gurunglashish</b><p>Hol-ahvol so'raydi, g'oya beradi, savolingizga javob beradi</p><span class="cbt">Suhbatlashish →</span><div class="mc"><svg viewBox="0 0 120 80" width="118" aria-hidden="true"><g transform="rotate(-14 60 40)"><rect x="6" y="14" width="108" height="52" rx="26" fill="#fff"/><ellipse class="eye" cx="42" cy="38" rx="6" ry="9" fill="#030a19"/><ellipse class="eye" cx="78" cy="38" rx="6" ry="9" fill="#030a19"/><path d="M52 47h16q-8 9-16 0z" fill="#030a19"/></g></svg><span class="bub">Nima gap?</span></div></div>
-<div class="card cp" id="c-games" role="button" tabindex="0"><small>O'YIN</small><b>Mini o'yinlar</b><p>O'ynab o'rganing, har g'alabaga 👍 olasiz</p><span class="cbt">O'ynash →</span><div class="mc m2"><svg viewBox="0 0 100 100" width="104" aria-hidden="true"><g transform="rotate(14 50 50)"><path d="M50 6 L61 36 L93 38 L68 58 L77 90 L50 72 L23 90 L32 58 L7 38 L39 36Z" fill="#ffc61f" stroke="#ff9a00" stroke-width="4" stroke-linejoin="round"/><g transform="translate(39 47)"><path class="eye" d="M0 -7 L2 -2.2 7.2 -2 3.2 1.2 4.6 6.3 0 3.4 -4.6 6.3 -3.2 1.2 -7.2 -2 -2 -2.2Z" fill="#1a1230"/></g><g transform="translate(62 47)"><path class="eye" d="M0 -7 L2 -2.2 7.2 -2 3.2 1.2 4.6 6.3 0 3.4 -4.6 6.3 -3.2 1.2 -7.2 -2 -2 -2.2Z" fill="#1a1230"/></g><path d="M44 62q6 6 12 0" stroke="#1a1230" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><span class="bub">Barakalla! 👍</span></div></div>
-<p id="sup"></p></div></div>
-<div class="screen">
-<div class="top"><button id="dots" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><h1>ProfAI</h1>
-<div id="menu"><div id="sc"></div><div id="mlist"></div><div class="set"><button id="sw">↩ Bo'limni almashtirish</button><button id="vb" class="on">🔊 Voice on</button><button id="br">🧠 AI brain</button><button id="hf">🎙 Hands-free off</button><button id="cam">📷 Kamera: o'chiq</button><select id="rl" aria-label="I speak"><option value="en-US">I speak: English</option><option value="uz-UZ">I speak: Uzbek</option></select><select id="vg" aria-label="Teacher voice"><option value="f">Teacher voice: female</option><option value="m">Teacher voice: male</option></select><select id="uv" aria-label="Voice engine"><option value="auto">Voice: auto (Gemini if connected)</option><option value="browser">Voice: browser only</option></select></div></div></div>
-<div class="mw"><div id="flash"></div><button id="wd" aria-label="Kiyimlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 .5-2 1-2 2v1"/><path d="M12 11 3.2 17a1.4 1.4 0 0 0 .8 2.6h16a1.4 1.4 0 0 0 .8-2.6L12 11z"/></svg></button><div id="wp"></div><svg id="m" viewBox="0 66 300 250" data-emo="idle" role="img" aria-label="Angry fire mascot">
-<defs><radialGradient id="gl"><stop class="gs" offset="0" stop-opacity=".55"/><stop class="gs" offset="1" stop-opacity="0"/></radialGradient>
-<path id="fl" d="M0 0C-26-14-30-46-6-92C-4-66 7-60 9-76C28-46 28-14 0 0Z"/></defs>
-<g id="aura"><circle cx="150" cy="210" r="165" fill="url(#gl)"/></g>
-<g id="body"><ellipse cx="150" cy="298" rx="92" ry="9" fill="#000" opacity=".5"/>
-<g transform="rotate(-8 150 213)"><g id="head">
-<g transform="translate(26 150)"><g class="sm"><circle class="so" r="23"/><circle class="so" cx="-16" cy="12" r="19"/><circle class="so" cx="16" cy="14" r="19"/><circle class="so" cx="2" cy="-16" r="17"/><circle r="20"/><circle cx="-16" cy="12" r="16"/><circle cx="16" cy="14" r="16"/><circle cx="2" cy="-16" r="14"/></g></g><g transform="translate(274 150)"><g class="sm" style="animation-delay:.6s"><circle class="so" r="23"/><circle class="so" cx="-16" cy="14" r="19"/><circle class="so" cx="16" cy="12" r="19"/><circle class="so" cx="-2" cy="-16" r="17"/><circle r="20"/><circle cx="-16" cy="14" r="16"/><circle cx="16" cy="12" r="16"/><circle cx="-2" cy="-16" r="14"/></g></g>
-<g id="flames"></g>
-<rect id="hb" x="20" y="150" width="260" height="126" rx="63"/>
-<rect x="34" y="164" width="232" height="98" rx="49" fill="#fff"/>
-<g id="chk"><ellipse cx="66" cy="236" rx="13" ry="7" fill="#ffb3bd"/><ellipse cx="234" cy="236" rx="13" ry="7" fill="#ffb3bd"/></g>
-<g class="pp"><g transform="translate(104 207)"><g class="es l"><ellipse class="ec" rx="14" ry="19" fill="#030a19"/><path class="ea" d="M-17 -11L18 4C18 14 8 19 -3 18C-13 17 -18 8 -17 -11Z" fill="#030a19"/></g></g></g>
-<g class="pp"><g transform="translate(196 207) scale(-1 1)"><g class="es r"><ellipse class="ec" rx="14" ry="19" fill="#030a19"/><path class="ea" d="M-17 -11L18 4C18 14 8 19 -3 18C-13 17 -18 8 -17 -11Z" fill="#030a19"/></g></g></g>
-<rect class="lid" x="74" y="184" width="60" height="46" fill="#fff" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)"/><rect class="lid" x="166" y="184" width="60" height="46" fill="#fff" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)"/>
-<path id="mouth" d="" fill="#030a19" stroke="#030a19" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse id="tongue" cx="150" cy="236" rx="9" ry="0" fill="#ff6a7c"/>
-<g transform="translate(88 228)"><path class="td" d="M0 -10C7 -1 10 4 0 11C-10 4 -7 -1 0 -10Z"/></g><g transform="translate(212 228)"><path class="td" style="animation-delay:.8s" d="M0 -10C7 -1 10 4 0 11C-10 4 -7 -1 0 -10Z"/></g>
-</g>
-<g id="heart"><g class="hb2"><path d="M150 292C66 236 38 196 38 160C38 124 66 104 98 104C122 104 142 117 150 138C158 117 178 104 202 104C234 104 262 124 262 160C262 196 234 236 150 292Z" fill="#fff" stroke="#d62bdc" stroke-width="13" stroke-linejoin="round"/>
-<path transform="translate(116 172)" d="M0 9C-15-2-13-15-4-15C-1-15 0-12 0-10C0-12 1-15 4-15C13-15 15-2 0 9Z" fill="#030a19"/><path transform="translate(184 172)" d="M0 9C-15-2-13-15-4-15C-1-15 0-12 0-10C0-12 1-15 4-15C13-15 15-2 0 9Z" fill="#030a19"/>
-<ellipse id="hm" cx="150" cy="206" rx="5" ry="3" fill="#030a19"/><ellipse cx="92" cy="198" rx="12" ry="7" fill="#ffb3d9"/><ellipse cx="208" cy="198" rx="12" ry="7" fill="#ffb3d9"/></g></g>
-<g id="outfit"></g>
-</g></g></svg></div>
-<div class="mid"><span id="pill">😴 Idle</span></div>
-<div id="cap" aria-live="polite"></div>
-<div id="gm"><div id="gmsg"></div><div id="gstage"></div></div>
-<div class="ctl"><button id="mic" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="mt">Gapirish</span></button></div>
-<form id="f"><input id="in" placeholder="Type in English…" autocomplete="off"><button id="send">Send</button></form>
-</div><div id="bb" class="ov"><div class="bx"><h2>🧠 AI brain</h2><p>Connect a real AI model so the teacher understands anything you say, finds every mistake and remembers the whole session.</p><select id="bp"><option value="gemini">Google Gemini (free API key)</option><option value="claude">Anthropic Claude</option></select><input id="bk" type="password" placeholder="API key" autocomplete="off"><input id="bm" placeholder="Model" list="bml"><datalist id="bml"></datalist><div id="bmsg" style="color:#b42318;font-size:.88rem;word-break:break-word"></div><div class="row"><button id="bs">Test &amp; save</button><button id="bc">Remove</button><button id="bx2">Close</button></div><small>Your key is stored only in this browser. What you say is sent to the provider you choose. Use a key with a spending limit and don't use it on shared computers.</small></div></div>
-<div id="cd" class="ov"><div class="bx"><h2>📷 Kamera</h2><p>ProfAI sizni ko'rib turadi va nima qilayotganingizga qarab gapiradi. Har ~20 soniyada bitta kichik kadr tanlagan AI xizmatiga (Gemini yoki Claude) yuboriladi. Video saqlanmaydi. Xohlagan payt uch nuqtadan o'chirasiz.</p><div class="row"><button id="cy">Yoqish</button><button id="cn">Bekor</button></div></div></div>
+:root{--bg1:#cfe3fa;--bg2:#a4d0ff;--bg3:#63a4f5;--ink:#080f1f;--mut:#51658c;--pri:#1d6ef5;--ok:#16a34a;--bad:#e5232d;--acc:#7c3aed;--line:#d7e5fb;--sh:0 20px 48px rgba(8,15,31,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);overflow:hidden;background:radial-gradient(ellipse 65% 58% at 50% 62%,#dfeeff 0%,#a9d3ff 52%,#69aaf7 100%)}
+button,input,select{font:inherit;color:inherit}
+
+/* === INTRO === */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(48px,8vh,96px) 16px 2vh;background:radial-gradient(ellipse 48% 50% at 50% 69%,#cfe3fa 0%,#b8d8fc 34%,#a4d0ff 64%,#95c6ff 100%),linear-gradient(180deg,#b4d9ff 0%,#a2ceff 55%,#96c7ff 100%);transition:opacity .45s ease,transform .45s ease;overflow:hidden}
+#intro.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+#snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sf{position:absolute;top:-32px;color:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.65));animation:snowFall linear infinite}
+@keyframes snowFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,52vh,0) rotate(180deg)}100%{transform:translate3d(0,112vh,0) rotate(360deg)}}
+
+.pi-mark{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;user-select:none}
+.pi-wordmark{display:inline-flex;align-items:baseline;font-weight:900;font-size:clamp(54px,7.5vw,108px);line-height:.95;letter-spacing:-.045em;filter:drop-shadow(0 10px 26px rgba(13,44,96,.12))}
+.pi-prof{color:#080f1f}
+.pi-ai-wrap{position:relative;display:inline-block;margin-left:.02em}
+.pi-ai{display:inline-block;background:linear-gradient(155deg,#ff3b45 0%,#e5232d 48%,#b91620 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pi-sp{position:absolute;top:-.16em;right:-.26em;width:.34em;height:.34em;filter:drop-shadow(0 0 8px rgba(255,255,255,.95));animation:sp 3.2s ease-in-out infinite}
+.pi-sp2{top:.09em;right:-.42em;width:.15em;height:.15em;filter:none;animation-delay:-1.4s}
+@keyframes sp{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.8) rotate(18deg);opacity:.72}}
+.pi-rule{width:clamp(60px,7vw,98px);height:5px;border-radius:999px;background:linear-gradient(90deg,#080f1f 0%,#080f1f 48%,#e5232d 48%,#ff444d 100%);transition:width .3s ease}
+.pi-mark:hover .pi-rule{width:clamp(80px,9vw,126px)}
+
+.mascot-stage{position:relative;z-index:2;height:min(62vh,44vw);max-width:96vw;aspect-ratio:555/370;cursor:pointer;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.mascot-stage:hover{transform:scale(1.03) translateY(-4px)}
+.mascot-stage:active{transform:scale(.99)}
+.mascot-stage svg{width:100%;height:100%;display:block;overflow:visible}
+#borderHit{cursor:pointer}
+
+/* === APP SHELL === */
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:980px;margin:0 auto;padding:12px 14px 14px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:30}
+.tb-left{display:flex;align-items:center;gap:10px}
+#dots{width:42px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 8px 20px rgba(8,15,31,.14);display:grid;place-items:center;cursor:pointer}
+#dots span{display:flex;gap:4px}
+#dots i{width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.brand{font-weight:900;font-size:1.3rem;letter-spacing:-.03em}
+.brand b{color:var(--bad)}
+
+.lang-wrap{position:relative}
+#lgBtn{display:flex;align-items:center;gap:7px;padding:8px 13px;border:0;border-radius:14px;background:rgba(255,255,255,.94);font-weight:800;font-size:.88rem;cursor:pointer;box-shadow:0 8px 20px rgba(8,15,31,.14)}
+#lgList{display:none;position:absolute;top:48px;inset-inline-end:0;width:190px;background:#fff;border-radius:18px;padding:8px;box-shadow:var(--sh);z-index:45}
+#lgList.open{display:grid;gap:4px}
+.lo{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:9px 11px;border-radius:11px;font-weight:700;cursor:pointer;text-align:start}
+.lo:hover,.lo.on{background:#eaf2ff;color:var(--pri)}
+
+/* === POPOVER MENU === */
+#menu{display:none;position:absolute;top:52px;inset-inline-start:0;width:min(320px,92vw);max-height:76vh;overflow-y:auto;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border:1px solid #d9e6fc;border-radius:22px;padding:12px;box-shadow:var(--sh);z-index:50}
+#menu.open{display:block;animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.stat-box{background:linear-gradient(135deg,#eef5ff,#e0ecff);border:1px solid #cfe0fb;border-radius:16px;padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.86rem}
+.sp{padding:3px 9px;border-radius:999px;background:#fff;font-size:.78rem}
+.sp.ok{color:var(--ok)}.sp.bad{color:var(--bad)}.sp.lv{color:var(--pri)}
+.msec{font-size:.69rem;font-weight:900;letter-spacing:.08em;color:#6c81a6;margin:10px 4px 6px;text-transform:uppercase}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.qbtn{border:1px solid var(--line);background:#f5f9ff;border-radius:14px;padding:9px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:700;font-size:.82rem}
+.qbtn.on{background:linear-gradient(135deg,#1d6ef5,#2b8cff);color:#fff;border-color:transparent}
+.qbtn small{font-size:.72rem;opacity:.82}
+.mlist{display:grid;gap:5px}
+.mchip{border:0;background:#f3f7fe;border-radius:12px;padding:9px 12px;font-weight:700;font-size:.88rem;cursor:pointer;text-align:start}
+.mchip.on{background:var(--bad);color:#fff}
+.lchips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.lchip{border:1px solid var(--line);background:#f7faff;border-radius:10px;padding:6px 4px;font-weight:800;font-size:.76rem;cursor:pointer}
+.lchip.on{background:var(--pri);color:#fff;border-color:transparent}
+.msel{width:100%;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:#f7faff;font-weight:700;font-size:.82rem;margin-top:6px}
+.swbtn{width:100%;margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
+
+/* === START CARDS === */
+#start{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:center;padding:8px 0}
+@media(max-width:620px){#start{grid-template-columns:1fr;align-content:start}}
+.tcard{border:0;border-radius:26px;padding:22px;text-align:start;cursor:pointer;background:rgba(255,255,255,.95);box-shadow:0 16px 34px rgba(8,15,31,.13);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--c,var(--pri))}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 22px 42px rgba(8,15,31,.18)}
+.tcard small{font-weight:900;letter-spacing:.08em;color:var(--c,var(--pri));font-size:.74rem}
+.tcard b{font-size:1.28rem}
+.tcard p{color:var(--mut);font-size:.9rem;line-height:1.45}
+.tcard .cta{margin-top:auto;font-weight:800;color:var(--c,var(--pri));font-size:.9rem}
+
+/* === WORKSPACE === */
+#work{flex:1;display:none;flex-direction:column;min-height:0;gap:10px}
+#work.on{display:flex}
+.hero{display:flex;align-items:center;justify-content:center;gap:14px;min-height:108px;position:relative}
+#botSvg{width:132px;height:96px;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(8,15,31,.18));transition:transform .2s}
+#botSvg.wave{animation:wave .85s ease}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateY(-6px)}60%{transform:rotate(10deg) translateY(-4px)}}
+#pill{background:rgba(255,255,255,.94);color:var(--ink);font-weight:800;font-size:.82rem;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(8,15,31,.14)}
+#wdBtn{position:absolute;inset-inline-end:0;top:12px;border:0;border-radius:14px;background:rgba(255,255,255,.92);padding:8px 12px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(8,15,31,.12)}
+#wdPop{display:none;position:absolute;inset-inline-end:0;top:54px;background:#fff;border-radius:16px;padding:8px;box-shadow:var(--sh);z-index:35;gap:5px;grid-template-columns:repeat(3,1fr)}
+#wdPop.open{display:grid}
+#wdPop button{border:1px solid var(--line);background:#f7faff;border-radius:10px;padding:7px 9px;font-size:.78rem;font-weight:700;cursor:pointer}
+
+#chat{flex:1;overflow-y:auto;background:rgba(255,255,255,.36);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.65);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px;font-size:.96rem;line-height:1.45;box-shadow:0 6px 16px rgba(8,15,31,.08);white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#1d6ef5,#3b8dff);color:#fff;border-bottom-right-radius:6px}
+.fbcard{margin-top:7px;padding:9px 11px;border-radius:12px;background:#f4f8ff;border:1px solid #d7e5fb;font-size:.86rem}
+.fbcard .w{color:var(--bad);font-weight:700}.fbcard .g{color:var(--ok);font-weight:700}
+
+.comp{display:flex;gap:8px;align-items:center}
+#micBtn{border:0;border-radius:18px;padding:12px 16px;background:linear-gradient(135deg,#e5232d,#ff4d58);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(229,35,45,.28);white-space:nowrap}
+#micBtn.on{background:linear-gradient(135deg,#16a34a,#22c55e)}
+#in{flex:1;border:0;border-radius:18px;padding:12px 16px;background:#fff;box-shadow:0 8px 20px rgba(8,15,31,.12);font-size:.96rem;outline:none}
+#send{border:0;border-radius:18px;padding:12px 18px;background:linear-gradient(135deg,#1d6ef5,#3b8dff);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(29,110,245,.28)}
+
+/* === GAMES === */
+#games{flex:1;display:none;overflow-y:auto;background:rgba(255,255,255,.95);border-radius:24px;padding:18px;box-shadow:var(--sh)}
+#games.on{display:block}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
+.gcard{border:1px solid var(--line);background:#f5f9ff;border-radius:18px;padding:14px;cursor:pointer;text-align:center;display:grid;gap:6px;transition:transform .16s}
+.gcard:hover{background:#e8f1ff;transform:translateY(-2px)}
+.gcard .gi{font-size:1.9rem}
+.gtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.gtiles button,.gopts button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:1rem}
+.gtiles button:disabled{opacity:.35}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gopts button.ok{background:#dcfce7;border-color:#16a34a}.gopts button.no{background:#fee2e2;border-color:#e5232d}
+.gans{min-height:46px;border:2px dashed #9fc0f7;border-radius:14px;padding:10px;font-size:1.25rem;font-weight:900;text-align:center;letter-spacing:.08em}
+.gbar{height:8px;border-radius:99px;background:#e2ecff;overflow:hidden;margin-top:10px}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#facc15,#e5232d);transition:width .1s linear}
+
+/* === CAMERA === */
+#camBox{display:none;position:fixed;bottom:84px;inset-inline-end:16px;width:190px;border-radius:18px;overflow:hidden;background:#080f1f;border:3px solid #fff;box-shadow:var(--sh);z-index:45}
+#camBox.on{display:block}
+#camBox video{width:100%;display:block;transform:scaleX(-1)}
+#camLive{position:absolute;top:7px;left:8px;background:rgba(229,35,45,.92);color:#fff;font-size:.66rem;font-weight:900;padding:2px 8px;border-radius:999px}
+#camClose{position:absolute;top:6px;right:6px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-weight:900;cursor:pointer}
+#banner{display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#080f1f;color:#fff;padding:10px 16px;border-radius:14px;font-size:.86rem;font-weight:700;z-index:120;box-shadow:var(--sh);max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+
 <div id="banner"></div>
+
+<!-- INTRO: ProfAI yozuvi + qalpoqli smaylik (ramkaga bossa rang almashadi, smaylikka bossa kiradi) -->
+<div id="intro">
+  <div id="snow"></div>
+  <div class="pi-mark">
+    <div class="pi-wordmark" aria-label="ProfAI">
+      <span class="pi-prof">Prof</span><span class="pi-ai-wrap"><span class="pi-ai">AI</span>
+        <svg class="pi-sp" viewBox="0 0 28 28" fill="none"><path d="M14 1.5C14.8 8.3 19.7 13.2 26.5 14C19.7 14.8 14.8 19.7 14 26.5C13.2 19.7 8.3 14.8 1.5 14C8.3 13.2 13.2 8.3 14 1.5Z" fill="#fff"/></svg>
+        <svg class="pi-sp pi-sp2" viewBox="0 0 20 20" fill="none"><path d="M10 1C10.6 5.9 14.1 9.4 19 10C14.1 10.6 10.6 14.1 10 19C9.4 14.1 5.9 10.6 1 10C5.9 9.4 9.4 5.9 10 1Z" fill="#e5232d"/></svg>
+      </span>
+    </div>
+    <div class="pi-rule"></div>
+  </div>
+  <div class="mascot-stage" id="enterBtn" role="button" tabindex="0" aria-label="Kirish">
+    <svg viewBox="0 -18 555 370" fill="none">
+      <ellipse cx="290" cy="328" rx="128" ry="12.5" fill="rgba(8,15,31,.24)"/>
+      <path d="M128 158 Q172 34 306 16 Q296 74 402 122 Z" fill="#e5232d"/>
+      <rect x="114" y="128" width="298" height="44" rx="22" transform="rotate(-7.8 263 150)" fill="#fff"/>
+      <circle cx="308" cy="14" r="21" fill="#fff"/>
+      <g transform="rotate(-7.8 290 212)">
+        <rect id="pillBorder" x="116" y="132" width="348" height="162" rx="81" fill="#e5232d"/>
+        <rect x="134" y="150" width="312" height="126" rx="63" fill="#fff"/>
+        <rect id="borderHit" x="116" y="132" width="348" height="162" rx="81" fill="none" stroke="transparent" stroke-width="28"/>
+        <g transform="translate(232 213)">
+          <ellipse cx="0" cy="0" rx="22" ry="29" fill="#f1f5ff"/>
+          <g id="eyeL"><ellipse cx="0" cy="0" rx="18" ry="25" fill="#030a19"/></g>
+        </g>
+        <g transform="translate(348 213)">
+          <ellipse cx="0" cy="0" rx="22" ry="29" fill="#f1f5ff"/>
+          <g id="eyeR"><ellipse cx="0" cy="0" rx="18" ry="25" fill="#030a19"/></g>
+        </g>
+        <path d="M270 242 Q290 264 310 242" stroke="#030a19" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="tb-left">
+      <button id="dots" aria-label="Menu"><span><i></i><i></i><i></i></span></button>
+      <div class="brand">Prof<b>AI</b></div>
+      <div id="menu">
+        <div class="stat-box" id="statBox"></div>
+        <div class="msec" id="lblModes"></div>
+        <div class="mlist" id="modeList"></div>
+        <div class="msec" id="lblCtrl"></div>
+        <div class="qgrid">
+          <button class="qbtn" id="vb"></button>
+          <button class="qbtn" id="br"></button>
+          <button class="qbtn" id="hf"></button>
+          <button class="qbtn" id="cam"></button>
+        </div>
+        <button class="swbtn" id="swBtn"></button>
+        <div class="msec" id="lblLang"></div>
+        <div class="lchips" id="lchips"></div>
+        <div class="msec" id="lblAudio"></div>
+        <select class="msel" id="vg">
+          <option value="f">Ayol ovozi</option>
+          <option value="m">Erkak ovozi</option>
+        </select>
+      </div>
+    </div>
+    <div class="lang-wrap">
+      <button id="lgBtn">🇺🇿 O'zbekcha ▾</button>
+      <div id="lgList"></div>
+    </div>
+  </div>
+
+  <div id="start"></div>
+
+  <div id="work">
+    <div class="hero">
+      <svg id="botSvg" viewBox="0 66 300 240">
+        <ellipse cx="150" cy="292" rx="88" ry="10" fill="rgba(8,15,31,.22)"/>
+        <g transform="rotate(-6 150 206)">
+          <g id="outfit"></g>
+          <rect id="botBorder" x="24" y="148" width="252" height="122" rx="61" fill="#e5232d"/>
+          <rect x="38" y="162" width="224" height="94" rx="47" fill="#fff"/>
+          <ellipse cx="110" cy="208" rx="13" ry="18" fill="#030a19"/>
+          <ellipse cx="190" cy="208" rx="13" ry="18" fill="#030a19"/>
+          <path d="M134 228 Q150 244 166 228" stroke="#030a19" stroke-width="6" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <div id="pill">Tayyor</div>
+      <button id="wdBtn">👕</button>
+      <div id="wdPop"></div>
+    </div>
+    <div id="chat"></div>
+    <div id="games"></div>
+    <form class="comp" id="form">
+      <button type="button" id="micBtn">🎤 Gapirish</button>
+      <input id="in" autocomplete="off" placeholder="Yozing…">
+      <button type="submit" id="send">Yuborish</button>
+    </form>
+  </div>
+</div>
+
+<div id="camBox">
+  <video id="camVid" autoplay playsinline muted></video>
+  <span id="camLive">LIVE</span>
+  <button id="camClose" type="button">×</button>
+</div>
+
 <script>
-const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis' in window;
-const MODES={ielts:'Speaking',grammar:'Grammar',vocab:'Vocabulary',listen:'Listening',free:'Free talk',chat:'Chat companion',games:'Games'};
-const S={mode:'ielts',track:'ielts',badge:'Warm-up',msgs:[],lvl:1,ok:0,bad:0,st:0,miss:0,words:0,asked:{},cur:null,last:[],rep:null,ie:null,voice:TTS,hf:false,go:false};
-/* ---------- banks (by level) ---------- */
-const B={daily:[["How are you today? Answer in a full sentence.","What did you do yesterday?","What do you usually eat for breakfast?"],["Tell me about your daily routine.","What are you going to do this weekend?","Describe your best friend."],["If you could change one thing in your life, what would it be and why?","How has technology changed the way you study?","What would you do if you won a million dollars?"]],
-grammar:[[["She ___ to school every day. (go / goes)","goes","He/she/it bilan hozirgi zamonda fe'lga -s qo'shiladi."],["I ___ a student. (am / is)","am","I bilan faqat 'am' ishlatiladi."],["They ___ football yesterday. (play / played)","played","Yesterday – o'tgan zamon, fe'lga -ed qo'shiladi."]],[["I have lived here ___ 2015. (for / since)","since","Since – aniq boshlanish nuqtasi, for – davomiylik."],["There aren't ___ chairs. (much / many)","many","Sanaladigan otlar bilan many ishlatiladi."],["If it rains, we ___ at home. (stay / will stay)","will stay","1-shartli gap: if + hozirgi zamon, asosiy qism will + fe'l."]],[["She suggested ___ early. (to leave / leaving)","leaving","suggest fe'lidan keyin -ing shakli keladi."],["I wish I ___ more time. (have / had)","had","wish + o'tgan zamon – hozirgi tilakni bildiradi."],["He said he ___ tired. (is / was)","was","Reported speech: zamon bir pog'ona orqaga suriladi."]]],
-vocab:[[["borrow","qarz olmoq","Can I borrow your pen?"],["enough","yetarli","I don't have enough time."]],[["reliable","ishonchli","She is a reliable friend."],["improve","yaxshilamoq","I want to improve my English."]],[["reluctant","istamaydigan","He was reluctant to speak."],["achieve","erishmoq","You can achieve any goal."]]],
-pron:[["I like English.","She sells sea shells."],["Thirty thieves think through thick things.","The weather is rather nice."],["Would you like a glass of water?","Three free birds were flying through."]],
-listen:[["I wake up at seven.","My brother plays football."],["She has been studying for two hours.","We are going to the market tomorrow."],["Despite the rain, they decided to go hiking.","He asked me whether I had finished."]]};
-const FU=[[/food|eat|plov|pizza|cook|breakfast/,"What is your favourite dish, and how is it made?"],[/work|job|office/,"What do you like most about your job?"],[/study|school|university|exam|ielts/,"Why is English important for you?"],[/family|brother|sister|mother|father|friend/,"Tell me more about this person."],[/travel|trip|country|city|weekend/,"Where would you like to travel next, and why?"],[/music|movie|film|game|football|sport/,"Why do you enjoy it so much?"]];
-B.uzr=["Men shu yerdaman, xohlagan narsangni gapirib ber, tinglayman. 😊","Ba'zan shunchaki gaplashib olish ham ingliz tiliga yordam beradi.","Bilasanmi, har kuni 10 daqiqa gapirish ham katta natija beradi. 💪","Xato qilishdan qo'rqma, hamma xato qilib o'rganadi. 🌟","Bugun ham ajoyib kun, o'zingga yaxshi qara! ☀️"];
-const P2="Describe a person who has helped you. You should say: who this person is, how you know them, what they did to help you, and explain why it was important.";
-const P1=["Let's talk about your hometown. Where are you from?","Do you work or study?","What do you like doing in your free time?","Do you enjoy cooking? Why or why not?"],P3=["Why do some people find it hard to ask for help?","How has the way people help each other changed?","Do you think teachers are the most important helpers in society? Why?"];
-/* ---------- grammar checker ---------- */
-const T3={have:'has',go:'goes',do:'does'},PA={go:'went',eat:'ate',see:'saw',buy:'bought',take:'took',make:'made',come:'came',get:'got',meet:'met',write:'wrote',have:'had',do:'did',play:'played',watch:'watched',visit:'visited',study:'studied',work:'worked'},IR={goed:'went',eated:'ate',buyed:'bought',runned:'ran',taked:'took',maked:'made',comed:'came',writed:'wrote',speaked:'spoke',drinked:'drank',seeed:'saw'},PL={peoples:'people',informations:'information',advices:'advice',childs:'children',mans:'men',womans:'women',furnitures:'furniture'},ING={go:'going',come:'coming',eat:'eating',play:'playing',study:'studying',work:'working',like:'liking'};
-const R=[
-[/\bI (is|are)\b/g,'I am',"I bilan faqat 'am' ishlatiladi: I am, you are, he is.","I am ready."],
-[/\b(he|she|it) (are|am)\b/gi,'$1 is',"he/she/it bilan 'is' ishlatiladi.","She is my sister."],
-[/\b(you|we|they) (is|am)\b/gi,'$1 are',"you/we/they bilan 'are' ishlatiladi.","They are students."],
-[/\b(he|she|it) (have|go|do|like|want|work|live|play|study|need|love|eat|watch)\b/gi,(m,p,v)=>p+' '+(T3[v.toLowerCase()]||v+'s'),"he/she/it bilan hozirgi zamonda fe'lga -s/-es qo'shiladi.","She goes to work by bus."],
-[/\b(he|she|it) don't\b/gi,'$1 doesn\'t',"he/she/it bilan inkor: doesn't ishlatiladi.","He doesn't like tea."],
-[/\bdoesn't (likes|goes|has|wants|works|lives|plays|eats)\b/gi,(m,v)=>"doesn't "+(v=='has'?'have':v=='goes'?'go':v.slice(0,-1)),"doesn't dan keyin fe'l oddiy shaklda turadi (-s yo'q).","She doesn't work here."],
-[/\bI(?:'m| am) agree\b/gi,'I agree',"agree o'zi fe'l, 'am' kerak emas.","I totally agree with you."],
-[/\bI have (\d+) years?( old)?\b/gi,'I am $1 years old',"Yosh aytishda 'have' emas, 'be' (am) ishlatiladi.","I am 25 years old."],
-[/\bmore (better|bigger|easier|cheaper|worse)\b/gi,'$1',"Qiyosiy darajada 'more' va -er ikki marta qo'llanmaydi.","This is better than that."],
-[/\b(peoples|informations|advices|furnitures|childs|mans|womans)\b/gi,m=>PL[m.toLowerCase()],"Bu so'z noto'g'ri ko'plik shaklida yozilgan.","Many people need advice."],
-[/\b(goed|eated|buyed|runned|taked|maked|comed|seeed|writed|speaked|drinked)\b/gi,m=>IR[m.toLowerCase()],"Bu fe'l noto'g'ri (irregular) fe'l – o'tgan zamon shakli alohida.","I went home and ate dinner."],
-[/\bdid (\w+)ed\b/gi,'did $1',"did dan keyin fe'l asosiy shaklda keladi (-ed yo'q).","Did you want tea?"],
-[/\b(I|we|they|he|she|you) (go|eat|see|buy|take|make|come|get|meet|write|play|watch|visit|study|work|have|do)\b(?=[^.?!]*\b(?:yesterday|last \w+|ago)\b)/gi,(m,p,v)=>p+' '+PA[v.toLowerCase()],"yesterday/last.../ago – o'tgan zamon, fe'lni o'tgan zamonga o'zgartiring.","Yesterday I went to the park."],
-[/\bI very (like|love) (\w+)/gi,'I $1 $2 very much',"very fe'lning oldidan emas, 'very much' gap oxirida turadi.","I like football very much."],
-[/\bmuch (people|friends|books|students|things|cars)\b/gi,'many $1',"Sanaladigan otlar bilan 'many' ishlatiladi.","Many people agree."],
-[/\bdepends? of\b/gi,'depend on',"depend fe'li 'on' predlogi bilan keladi.","It depends on the weather."],
-[/\bdiscuss about\b/gi,'discuss',"discuss fe'lidan keyin 'about' kerak emas.","Let's discuss the plan."],
-[/\bexplain me\b/gi,'explain to me',"explain + to + kimga.","Please explain it to me."],
-[/\bI am (go|come|eat|play|study|work|like)\b/gi,(m,v)=>'I am '+ING[v.toLowerCase()],"am dan keyin fe'lga -ing qo'shiladi (hozirgi davomiy).","I am going to school."],
-[/\bI (student|teacher|engineer|doctor|manager|from)\b/gi,m=>/from/i.test(m)?'I am from':'I am a'+m.slice(1),"Gapda 'am' (ega-kesim bog'lovchisi) tushib qolgan.","I am a student."],
-[/\b(is|am|are) (student|teacher|engineer|doctor|manager|nurse)\b/gi,'$1 a $2',"Kasb nomi oldida 'a/an' artikli kerak.","He is a teacher."],
-[/\bgo to home\b/gi,'go home',"home dan oldin 'to' ishlatilmaydi.","I go home at six."],
-[/\bI want (go|eat|buy|learn|speak|study|travel|be)\b/gi,'I want to $1',"want dan keyin 'to + fe'l' keladi.","I want to learn English."],
-[/\b(we|they|you) was\b/gi,'$1 were',"we/they/you bilan 'were' ishlatiladi.","They were late."],
-[/\bI (can|must|should|will) to\b/gi,'I $1',"can/must/should/will dan keyin 'to' kerak emas.","I can swim."],
-[/\binteresting in\b/gi,'interested in',"Qiziqish: 'interested in'; interesting – 'qiziqarli' degani.","I am interested in music."],
-[/\bin (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi,'on $1',"Hafta kunlari oldidan 'on' ishlatiladi.","See you on Monday."],
-[/\bat (morning|evening|afternoon)\b/gi,'in the $1',"'Ertalab/kechqurun' – 'in the morning/evening'.","I study in the evening."],
-[/\blisten (music|radio|songs)\b/gi,'listen to $1',"listen fe'lidan keyin 'to' kerak.","I listen to music."],
-[/\bhow many time\b/gi,'how many times',"many dan keyin ot ko'plikda: times.","How many times?"],
-[/\ba ([aeiou]\w*)/gi,(m,w)=>/^(uni|use|eu|one|ur)/i.test(w)?m:'an '+w,"Unli tovush bilan boshlanadigan so'z oldida 'an' ishlatiladi.","an apple, an hour."],
-[/\bi\b/g,'I',"Ingliz tilida 'I' har doim bosh harf bilan yoziladi.","I think so."]];
-function analyze(t){let c=t.trim(),is=[];for(const [re,fx,uz,alt] of R){const b=c;c=c.replace(re,fx);if(b!==c)is.push({uz,alt})}return{c:c.charAt(0).toUpperCase()+c.slice(1),is}}
- 
-const UZT={misspelling:"Imlo xatosi: so'z noto'g'ri yozilgan.",grammar:"Grammatik xato: gap tuzilishi yoki so'z shakli noto'g'ri.",duplication:"Bir so'z ortiqcha takrorlangan.",uncategorized:"So'z yoki ibora noto'g'ri ishlatilgan."};
-const SKIP=/^(UPPERCASE_SENTENCE_START|COMMA|EN_QUOTES|PUNCTUATION|SENTENCE_WHITESPACE|WHITESPACE|ENGLISH_WORD_REPEAT_BEGINNING|DOUBLE_PUNCTUATION|I_LOWERCASE)/;let ltWarned=false;
-async function check(t){const r=analyze(t);let c=r.c;const is=r.is.slice(),add=[];
- try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);
-  const res=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text:c,language:'en-US'}),signal:ac.signal});clearTimeout(to);
-  const j=await res.json(),ms=(j.matches||[]).filter(m=>m.replacements.length&&m.rule.issueType!=='style'&&!['PUNCTUATION','TYPOGRAPHY','STYLE','CASING'].includes(m.rule.category.id)&&!SKIP.test(m.rule.id)).sort((a,b)=>b.offset-a.offset);
-  for(const m of ms){const w=c.substr(m.offset,m.length),f=m.replacements[0].value;c=c.slice(0,m.offset)+f+c.slice(m.offset+m.length);add.unshift({uz:'«'+w+'» → «'+f+'». '+(UZT[m.rule.issueType]||UZT.uncategorized),lt:1})}
- }catch(e){if(!ltWarned){ltWarned=true;banner("Online grammar checker is unreachable (check internet) – using offline rules only.")}}
- c=c.charAt(0).toUpperCase()+c.slice(1);add.forEach(a=>a.alt=c);return{c,is:is.concat(add)}}
-/* ---------- mascot ---------- */
-const hmouth=$('#hm'),svg=$('#m'),mouth=$('#mouth'),tongue=$('#tongue'),lids=[...document.querySelectorAll('.lid')],pps=[...document.querySelectorAll('.pp')];
-[[48,.62,-28],[76,.82,-14],[104,.72,-5],[132,.95,-2],[160,.78,3],[188,.95,9],[216,.72,16],[244,.62,26]].forEach(([x,sc,r],i)=>{$('#flames').insertAdjacentHTML('beforeend',`<g transform="translate(${x} 170) rotate(${r}) scale(${sc})"><g class="f" style="--d:${(i*.17)%.7}s"><use href="#fl" fill="${i%2?'#ff5a14':'#f23a0b'}"/><use href="#fl" fill="#ff8a1f" transform="scale(.64) translate(0 3)"/><use href="#fl" fill="#ffc61f" transform="scale(.34) translate(0 6)"/></g></g>`)});
-const EM={squint:{c:16,o:2,l:0},love:{c:24,o:6,l:0},sad:{c:-22,o:0,l:0},idle:{c:-6,o:0,l:0},angry:{c:-16,o:5,l:0},happy:{c:24,o:12,l:0},confused:{c:-3,o:3,l:0},think:{c:-2,o:0,l:0},listen:{c:0,o:3,l:0}};
-let emo='idle',mo=0,tgt=0,nextSyl=0,pulse=0,gx=0,gy=0,tx=0,ty=0,nextLook=0,eyeT=0;
-function setEmo(e,shake){emo=e;svg.dataset.emo=e==='listen'?'idle':e;document.body.dataset.emo=svg.dataset.emo;if(shake){svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake');setTimeout(()=>svg.classList.remove('shake'),800)}}
-function drawMouth(o,c){const y=221,cx=150+(emo==='confused'?6:0),d=Math.min(20,Math.max(1.5,11+c*.6))+o*.62;mouth.setAttribute('d',`M134 ${y} L166 ${y} Q${cx} ${y+d*2} 134 ${y}Z`);tongue.setAttribute('cy',y+d*.72);tongue.setAttribute('ry',o>14?Math.min(4,o*.12):0)}
-let bl=false;function blink(){bl=true;lids.forEach(l=>l.style.transform='scaleY(1)');setTimeout(()=>bl=false,130);setTimeout(blink,1800+Math.random()*3200)}setTimeout(blink,1500);
-function loop(ts){const E=EM[emo];
- if(speaking){if(ts>nextSyl){tgt=5+Math.random()*28;nextSyl=ts+70+Math.random()*90}if(pulse){tgt=36;pulse=0;nextSyl=ts+130}}else tgt=E.o;
- mo+=(tgt-mo)*.35;drawMouth(mo,E.c+(speaking&&emo==='happy'?-6:0));hmouth.setAttribute('ry',3+mo*.2);
- if(ts>nextLook){const st=document.body.dataset.st;if(st==='thinking'){tx=(Math.random()<.5?-1:1)*9;ty=-8-Math.random()*3;nextLook=ts+380}else if(st==='listening'){tx=Math.sin(ts/900)*3;ty=0;nextLook=ts+250}else{tx=(Math.random()-.5)*14;ty=(Math.random()-.5)*8;nextLook=ts+900+Math.random()*1800}}
- gx+=(tx-gx)*.2;gy+=(ty-gy)*.2;const sc=document.body.dataset.st==='listening'?1.18:1;
- pps.forEach(p=>p.style.transform=`translate(${gx*.55}px,${gy*.55}px)`);
- if(!bl)lids.forEach(l=>l.style.transform=`scaleY(${document.body.dataset.st==='listening'?0:E.l})`);
- requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
-const PILL={idle:'😴 Idle',listening:'👂 Listening...',thinking:'🤔 Thinking...',speaking:'🔊 Speaking'};
-let lastAct=Date.now(),nudges=0;const rnd=a=>a[Math.random()*a.length|0];
-const RT={weird:["Bu gapni inglizcha deb o'yladingmi? Imtihonchi qoshini uchirib yuboradi. 🤨","Tarjima dasturi bilan urushib qoldingmi? Oddiyroq va aniqroq gapir.","Grammatika yo'lda adashib qolibdi — qaytadan yig'ib kel."],short:["'Yes' bilan 5.5 ham tushda ko'riladi. Bitta sabab qo'sh. 😏","Jimlik — imtihonda eng qimmat valyuta. 5 soniya gapir."],idle:["Uxlab qoldim... yo sen o'ylayapsanmi? 😴","Mikrofon tayyor, yurak tayyor — faqat birinchi so'z qolib ketdi."],p1:"Yaxshi boshlandi, lekin yodlangan gap hidi kelyapti — o'zingcha ayt.",p2:"Kartochkadagi 3 ta nuqtani ham bosib o't, vaqt hali bor.",p3:"Endi shaxsiy hikoya bas — sabab, oqibat va bitta solishtirish ber."};
-const TIPS=["Maslahat: bir so'zli javob bermang. Formula: javob + sabab + misol. Masalan: \"I like cooking because it relaxes me. Last week I made plov for my family.\"","Maslahat: 'very good' o'rniga 'excellent' yoki 'fantastic' deng, lug'at balli oshadi.","Maslahat: bog'lovchilar ishlating: because, however, for example, in addition. Nutq silliq chiqadi.","Maslahat: o'ylash uchun vaqt kerak bo'lsa, jim turmang, 'Well, let me think...' deng.","Maslahat: 'I think' o'rniga ba'zan 'In my opinion' yoki 'As far as I'm concerned' deng.","Maslahat: har javobda kamida bitta murakkabroq gap tuzing: 'Although...', 'If I had more time, I would...'.","Maslahat: zamonlarni aralashtirmang. O'tgan voqea bo'lsa, boshidan oxirigacha o'tgan zamonda gapiring.","Maslahat: 'um' va 'uh' o'rniga 'actually' yoki 'you know' deng, lekin me'yorida."];
-const MODEL={"Let's talk about your hometown. Where are you from?":"I'm from Tashkent, the capital of Uzbekistan. It's a lively city with a lot of history, and I've lived there all my life.","Do you work or study?":"I'm currently studying business at university, but I also work part-time, so my days are quite busy.","What do you like doing in your free time?":"In my free time I usually play football with friends or watch documentaries. It helps me switch off after a long day.","Do you enjoy cooking? Why or why not?":"Yes, I do. Cooking relaxes me, and I love seeing my family enjoy a meal that I've prepared myself.",
-"Describe a person who has helped you. You should say: who this person is, how you know them, what they did to help you, and explain why it was important.":"I'd like to talk about my older brother. He's helped me a lot, especially when I started learning English. He gave me books, practised speaking with me every evening, and never lost patience. It was important because without his support I probably would have given up.","Why do some people find it hard to ask for help?":"I think some people feel embarrassed, because they worry others will see them as weak. Also, in some cultures people are taught to solve problems alone.","How has the way people help each other changed?":"Nowadays a lot of help happens online. For example, people can get advice in a group chat within minutes, whereas in the past they had to visit someone in person.","Do you think teachers are the most important helpers in society? Why?":"They're certainly among the most important, because they shape young people's skills and values. However, parents and doctors also play a vital role."};
-const FI=[[/food|eat|plov|pizza|cook|breakfast/,"My own view: food is the quickest way to understand a culture. Useful phrase: \"It tastes rich and a little spicy.\""],[/work|job|office/,"I think a good job isn't only about money, it's about learning something new every month. Handy phrase: \"It's a steep learning curve.\""],[/study|school|university|exam|ielts/,"Here's my honest opinion: twenty minutes of speaking every day beats two hours of grammar once a week."],[/family|brother|sister|mother|father|friend/,"Talking about people is great practice. Try describing someone with: \"He's the kind of person who...\""],[/travel|trip|country|city|weekend/,"I love the idea that travelling is the best English lesson, because you're forced to speak. Phrase: \"I'm planning to...\""],[/music|movie|film|game|football|sport/,"Watching films with English subtitles is secretly one of the best ways to learn. Phrase to steal: \"It really grabbed me.\""]];
-const IDEAS=["Here's something I believe: you learn faster by speaking imperfectly than by waiting to speak perfectly.","A small trick I like: describe what you see around you, out loud, in English for one minute a day.","Fun fact: 1,000 common words cover most of daily conversation, so don't panic about a huge vocabulary.","My view: don't translate in your head. Connect the English word straight to the picture or the feeling."];
-const PH=["Say it like a human, not a textbook...","One clear sentence is enough to start...","Type in English (or tap the mic)..."];
-const MT={idle:'Gapirish',listening:"Tinglayapman…",thinking:"O'ylayapman…",speaking:'Gapirish'};
-function setState(s){document.body.dataset.st=s;$('#mt').textContent=MT[s]||'Gapirish';typing(s==='thinking');$('#pill').textContent=PILL[s];if(s==='thinking')setEmo('think');if(s==='listening')setEmo('listen')}
-/* ---------- speech queue ---------- */
-const Q=[];let speaking=false,epoch=0,voices=[],holdEmo=null;
-if(TTS){const lv=()=>voices=speechSynthesis.getVoices();lv();speechSynthesis.onvoiceschanged=lv}
-const FEM=/female|zira|samantha|aria|jenny|susan|hazel|karen|victoria|google us english|yelda|milena|tessa|serena|moira|ayla|emel/i,MAL=/\bmale\b|david|mark|daniel|alex|guy|george|james|fred|tolga|yuri|pavel|ivan/i;
-const vsc=(v,re)=>(/natural|neural|online|multilingual/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(re.test(v.name)?3:0)+(v.localService?0:1);
-const vfor=l=>{const re=$('#vg').value==='f'?FEM:MAL;for(const p of l==='uz'?[NL().c]:['en-US','en-GB','en']){const c=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(p.toLowerCase()));if(c.length)return c.sort((a,b)=>vsc(b,re)-vsc(a,re))[0]}};
-const hasUz=()=>voices.some(v=>new RegExp('^'+NL().c,'i').test(v.lang));let curA=null;
-const gtts=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+NL().tl+'&q='+encodeURIComponent(t);
-const chunk=t=>{const o=[];let c='';for(const w of t.split(/\s+/)){if((c+' '+w).length>180){o.push(c);c=w}else c=c?c+' '+w:w}if(c)o.push(c);return o};
-const clean=s=>s.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/___/g,'blank').replace(/[ʻʼ’‘`´]/g,"'").replace(/\bIELTS\b/gi,'Eye-elts').replace(/Prof\s?AI/gi,'Prof A I').replace(/[→·•|]/g,', ').replace(/&/g,' and ').replace(/%/g,' percent').replace(/\s{2,}/g,' ').trim();
-function say(text,lang='en',rate=.95){text.split(/(?<=[.!?…])\s+/).forEach(s=>{if(clean(s))Q.push({s,lang,rate})});pump()}
-const TTSM='gemini-3.8-flash-lite-tts',gcache=new Map();let gOff=0;
-const gOK=()=>brainCfg&&brainCfg.p==='gemini'&&brainCfg.key&&Date.now()>gOff&&$('#uv').value!=='browser';
-const STY={en:'natural and clear like a professional IELTS teacher: standard pronunciation, correct word stress, steady moderate pace',uz:"natural and clear like a professional teacher: correct standard Uzbek (Tashkent) pronunciation, careful with the sounds o' and g', steady moderate pace"};
-async function gTTS(text,lang){const ky=$('#vg').value+'|'+(lang||'')+'|'+text;if(gcache.has(ky))return gcache.get(ky);
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':brainCfg.key},body:JSON.stringify({model:TTSM,input:[{type:'user_input',content:[{type:'text',text,annotations:[{type:'speech_metadata',style:(lang==='uz'?uzStyle():STY[lang])||'relaxed, warm and natural, like a real person chatting with a friend'}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice:$('#vg').value==='f'?'Sulafat':'Achird'}]}})});
- const j=await r.json();if(!r.ok){const e=new Error(j.error&&j.error.message||r.status);e.status=r.status;throw e}
- let d=null;(function f(o){if(!o||typeof o!=='object')return;if(o.type==='audio'&&typeof o.data==='string')d=o.data;for(const k in o)f(o[k])})(j);if(!d)throw new Error('no audio');
- const bn=atob(d),u=new Uint8Array(bn.length);for(let i=0;i<bn.length;i++)u[i]=bn.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:'audio/wav'}));gcache.set(ky,url);if(gcache.size>60)gcache.delete(gcache.keys().next().value);return url}
-const prefetch=it=>{if(!it||it.p||!gOK())return;it.p=gTTS(clean(it.s),it.lang);it.p.catch(()=>{})};
-function pump(){if(speaking||!Q.length)return;const it=Q.shift(),my=epoch;speaking=true;stopListen(true);setState('speaking');if(holdEmo)setEmo(holdEmo,holdEmo==='angry');if(S.pl)$('#pill').textContent=S.pl;
- let fin=false,fb=false;const done=()=>{if(fin||my!==epoch)return;fin=true;speaking=false;lastAct=Date.now();if(Q.length)setTimeout(pump,it.s.endsWith('!')?380:260);else{const he=emo;holdEmo=null;setState('idle');if(he==='love'||he==='sad')setTimeout(()=>{if(!speaking&&!Q.length)setEmo('idle')},2200);else setEmo('idle');if(S.hf&&S.go)setTimeout(startListen,350)}};
- if(!S.voice){setTimeout(done,500+it.s.length*52);return}
- const um=$('#uv').value,viaBrowser=()=>{if(fin||my!==epoch)return;if(!TTS)return setTimeout(done,500+it.s.length*52);sb()};
- const viaGT=()=>{if(fin||my!==epoch)return;if(it.lang!=='uz'||um==='browser'||(um==='auto'&&hasUz()))return viaBrowser();const ps=chunk(clean(it.s));let i=0,bad=false;const bk=()=>{if(!bad){bad=true;viaBrowser()}};const nx=()=>{if(fin||my!==epoch)return;if(i>=ps.length)return done();const a=curA=new Audio(gtts(ps[i++]));a.onended=nx;a.onerror=bk;const pr=a.play();if(pr&&pr.catch)pr.catch(bk)};nx()};
- const fallback=()=>{if(fb)return;fb=true;viaGT()};
- prefetch(Q[0]);
- if(gOK()){prefetch(it);it.p.then(url=>{if(fin||my!==epoch)return;const a=curA=new Audio(url);a.onended=done;a.onerror=fallback;const pr=a.play();if(pr&&pr.catch)pr.catch(fallback)}).catch(e=>{if(e&&(e.status===429||e.status===403||e.status===404))gOff=Date.now()+60000;fallback()});return}
- viaGT();
- function sb(){const u=new SpeechSynthesisUtterance(clean(it.s)),v=vfor(it.lang)||(it.lang==='uz'?voices.find(v=>/^(tr|ru)/i.test(v.lang)):null);if(v){u.voice=v;u.lang=v.lang}else u.lang=it.lang==='uz'?NL().rc:'en-US';u.rate=it.lang==='uz'?.92:it.rate;u.pitch=$('#vg').value==='f'?1.1:.8;u.onboundary=()=>{pulse=1};u.onend=u.onerror=done;speechSynthesis.speak(u)}}
-function stopAll(){epoch++;Q.length=0;speaking=false;if(curA){curA.pause();curA=null}if(TTS)speechSynthesis.cancel();setEmo('idle');setState('idle')}
-/* ---------- recognition ---------- */
-let rec=null,listening=false,starting=false;
-function banner(m){const b=$('#banner');b.textContent=m;b.style.display='block';clearTimeout(banner.t);banner.t=setTimeout(()=>b.style.display='none',15000)}
-function stopListen(abort){live('');if(rec&&listening){rec.onend=null;try{abort?rec.abort():rec.stop()}catch(e){}listening=false;if(!speaking&&document.body.dataset.st==='listening')setState('idle')}}
-async function startListen(){if(!SR||listening||speaking||starting)return;starting=true;try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}catch(e){starting=false;return banner(e.name==='NotFoundError'?'Mikrofon topilmadi. Qurilmaga mikrofon ulang.':'Mikrofonga ruxsat berilmadi. Sahifani brauzerning alohida tabida oching, manzil satridagi 🔒 belgisini bosib Microphone → Allow ni tanlang.')}starting=false;rec=new SR();rec.lang=$('#rl').value;rec.interimResults=true;rec.continuous=true;let fin='',conf=[],t0=0,err='',lastIt='',tm=null;const end=()=>{try{rec.stop()}catch(e){}};
- rec.onstart=()=>{listening=true;setState('listening')};
- rec.onresult=e=>{clearTimeout(tm);tm=setTimeout(end,1800);if(!t0)t0=Date.now();let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){fin+=r[0].transcript+' ';conf.push(r[0].confidence)}else it+=r[0].transcript}lastIt=it;live((fin+it).trim())};
- rec.onerror=e=>{err=e.error;const m={'not-allowed':'Mikrofon bloklangan. Sahifani alohida tabda oching va Microphone → Allow qiling. Hozircha pastda yozib javob berishingiz mumkin.','service-not-allowed':'Speech recognition is blocked here. Type below instead.','audio-capture':'No microphone found.','network':'Speech recognition needs an internet connection.','no-speech':'I heard nothing. Come on, speak up!'};banner(m[e.error]||'Mic error: '+e.error);if(/not-allowed/.test(e.error))S.hf=false,$('#hf').className='',$('#hf').textContent='🎙 Hands-free off'};
- rec.onend=()=>{clearTimeout(tm);listening=false;setState('idle');const t=(fin.trim()||lastIt.trim());live('');if(t)handle(t,{voice:true,secs:(Date.now()-t0)/1000,conf:conf.reduce((a,b)=>a+b,0)/(conf.length||1)});else if(err==='no-speech')bot([["Come on! Think in English! Speak up!","en"]],'angry')};
- try{rec.start();tm=setTimeout(end,9000)}catch(e){banner('Mikrofonni ishga tushirib bo\'lmadi.')}}
-$('#mic').onclick=()=>{S.go=true;if(!SR)return banner('Voice recognition is not supported in this browser. Use Chrome, Edge or Safari – or type your answers below.');if(listening)return rec.stop();if(speaking)stopAll();startListen()};
-/* ---------- chat + stats ---------- */
-const hm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-function typing(on){let t=$('#typ');if(!on){t&&t.remove();return}if(t)return;t=document.createElement('div');t.id='typ';t.className='msg bot';t.innerHTML='<span class="dts"><i></i><i></i><i></i></span>';$('#cap').append(t);$('#cap').scrollTop=1e9}
-function live(t){let l=$('#live');if(!t){l&&l.remove();return}if(!l){typing(false);l=document.createElement('div');l.id='live';l.className='msg me live';$('#cap').append(l)}l.textContent=t;$('#cap').scrollTop=1e9}
-function add(cls,html){typing(false);const c=$('#cap'),d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html+'<span class="tm">'+hm()+(cls==='me'?' ✓✓':'')+'</span>';if(cls==='bot')d.onclick=()=>{if(S.go)replay()};c.append(d);c.scrollTop=c.scrollHeight}
-function bot(parts,emo,card,noSpeak){if(S.love){if(emo==='happy'||emo==='idle')emo='love';S.love=false}if(S.sadNext){S.sadNext=0;emo='sad';parts=parts.concat([["Hafa bo'ldim... 😢 Lekin ishonaman, qaytadan urinib ko'ramiz.",'uz']])}if(S.squint){if(emo==='angry')emo='squint';S.squint=false}lastAct=Date.now();S.pl=card&&card.includes('Estimated band')?'📊 Band Check':(emo==='angry'||emo==='squint')?'🔥 Roasting':'';parts.forEach((p,i)=>setTimeout(()=>add('bot',`<p class="${p[1]}" dir="auto">${esc(p[0])}</p>`+(i===parts.length-1?(card||''):'')),i*480));S.last=parts;holdEmo=emo||null;if(!noSpeak)parts.forEach(p=>say(p[0],p[1]))}
-function renderStats(){$('#sc').textContent='✔ '+S.ok+'  ✘ '+S.bad+'  Lv '+S.lvl+'\nStreak x'+S.st+(S.badge?' · '+S.badge:'')}
-function mark(ok){const f=$('#flash');f.innerHTML=ok?'<span>👍</span><b>Zo\'r!</b>':'❌';S.love=ok;S.cb=ok?0:(S.cb||0)+1;S.squint=!ok&&S.cb===2;S.sadNext=!ok&&S.cb>=3;if(S.sadNext)S.cb=0;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');let note='';
- if(ok){S.ok++;S.st++;S.miss=0;if(S.st>=3&&S.lvl<3){S.lvl++;S.st=0;note='Level up! 🔥 Endi qiyinroq savollar bo\'ladi.'}}else{S.bad++;S.st=0;S.miss++;if(S.miss>=2&&S.lvl>1){S.lvl--;S.miss=0;note='Darajani biroz pasaytirdim, sekin-asta.'}}renderStats();return note}
-function pick(bank){const k=S.mode;S.asked[k]=S.asked[k]||new Set();let pool=(bank[S.lvl-1]||[]).filter(x=>!S.asked[k].has(JSON.stringify(x)));if(!pool.length)pool=bank.flat().filter(x=>!S.asked[k].has(JSON.stringify(x)));if(!pool.length){S.asked[k].clear();pool=bank[S.lvl-1]}const x=pool[Math.random()*pool.length|0];S.asked[k].add(JSON.stringify(x));return x}
-const errCard=(said,fixed,whys,better)=>`<div class="card"><div>❌ Nima noto'g'ri: <span class="w">${esc(said)}</span></div><div>✅ Nima deyish kerak edi: <span class="g2">${esc(fixed)}</span></div>${whys.filter(Boolean).map(x=>`<div class="why">💡 Nega muhim: ${esc(x)}</div>`).join('')}${better?`<div>✨ Better: <i>${esc(better)}</i></div>`:''}</div>`;
-function card(r,t,ok){if(!r.is.length)return `<div class="card g">✔ <span class="g2">${esc(r.c)}</span></div>`;return errCard(t,r.c,r.is.map(i=>i.uz.split(' (')[0]),r.is[0].alt)}
-function pills(t,errs){const w=t.split(/\s+/).filter(Boolean),wc=w.length,lg=w.filter(x=>x.replace(/\W/g,'').length>=7).length,fill=/\b(um|uh|er|erm)\b/i.test(t),a=[];
- a.push(errs?['Grammar ⚠️','b']:['Grammar ✔','g']);if(wc>=12)a.push(['Fluency ↑','g']);else if(wc<5)a.push(['Fluency ↓','b']);if(lg>=2)a.push(['Vocabulary ↑','g']);if(!errs&&wc>=12)a.push(['⭐ Sharp Answer','g']);
- S.badge=S.ok+S.bad<3?'Warm-up':(!errs&&wc>=12)?'Sharp Answer':(!errs&&!fill&&wc>=8)?'No Filler':'';renderStats();
- return '<div class="pl">'+a.map(x=>`<span class="${x[1]}">${x[0]}</span>`).join('')+'</div>'}
-const think=fn=>{setState('thinking');setTimeout(()=>{setState('idle');fn()},650+Math.random()*400)};
-/* ---------- modes ---------- */
-function setMode(m){stopAll();S.msgs=[];$('#rl').value=m==='chat'?NL().rc:'en-US';{const dv=document.createElement('div');dv.className='day';dv.textContent=(TRACKS[S.track]||{})[m]||MODES[m];$('#cap').append(dv)}S.mode=m;S.cur=null;S.ie=null;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
- const I={daily:"Salom! Men Olov Ustoz – qattiqqo'l ingliz tili o'qituvchingizman! 😤 Keling, kundalik ingliz tilida gaplashamiz. Full sentences only!",ielts:"Salom! Men ProfAI, sizning IELTS ustozingizman. IELTS Speaking: 3 qism – Interview, Long Turn, Discussion. Oxirida taxminiy band beraman (rasmiy natija emas!).",grammar:"Grammatika mashqi! To'g'ri so'zni tanlang va men tushuntiraman.",vocab:"Yangi so'zlar! Men so'z va ma'nosini aytaman, siz u bilan gap tuzasiz.",pron:"Talaffuz mashqi! Men aytaman, siz takrorlaysiz. Mikrofon kerak bo'ladi.",listen:"Diqqat bilan eshiting! Men gap aytaman, siz eshitganingizni yozing yoki ayting.",free:"Salom! Men ProfAI, sizning ingliz tili ustozingizman. Birga gaplashamiz, yangi so'z va iboralarni o'rganamiz, fikr almashamiz. Xohlagan mavzuda gapiring!",chat:"Salom! Men ProfAI. Qalaysan, nima gap? Bugun qanday o'tdi? Men bilan xohlagan narsani gaplashsang bo'ladi: g'oya so'ra, savol ber yoki shunchaki dardlash. Jim qolsang, o'zim gap topaman! 😄"};
- if(NL().c!=='uz'&&brainOn()){brainReply(null).catch(()=>bot([[I[m],'uz']],'idle'))}else{bot([[I[m],'uz']],'idle');if(m!=='chat')ask()}}
-function ask(){if(brainOn()&&!ask.local){brainReply(null).catch(e=>{banner('AI miya xatosi: '+errUz(e)+' — oflayn qoidalar ishlayapti.');ask.local=1;ask();ask.local=0});return}const m=S.mode;
- if(m==='chat'){return bot([[B.uzr[Math.random()*B.uzr.length|0],'uz']],'happy')}
- if(m==='daily'||m==='free'){const q=pick(B.daily);S.cur=q;return bot([[q,'en']],'idle')}
- if(m==='grammar'){const g=pick(B.grammar);S.cur=g;return bot([["Choose the correct word:",'en'],[g[0],'en']],'idle')}
- if(m==='vocab'){const v=pick(B.vocab);S.cur=v;return bot([["New word: "+v[0]+".",'en'],["Ma'nosi: "+v[1]+".",'uz'],["Example: "+v[2],'en'],["Now make your own sentence with "+v[0]+".",'en']],'idle')}
- if(m==='pron'){const p=pick(B.pron.map(a=>a.map(x=>[x])))[0];S.cur=p;S.rep=null;return bot([["Repeat after me:",'en'],[p,'en']],'idle')}
- if(m==='listen'){const p=pick(B.listen.map(a=>a.map(x=>[x])))[0];S.cur=p;S.rep=p;bot([["🎧 Listen carefully, then type or say what you heard.",'en']],'idle');return say(p,'en',.8)}
- if(m==='ielts')return ieltsNext()}
-function ieltsNext(){const e=S.ie=S.ie||{st:1,i:0,ans:[],err:0,conf:[],wpm:[],more:false};
- if(e.st===1){if(e.i<P1.length){S.cur=P1[e.i];return bot([[(e.i?'':'Part 1 – Interview. ')+P1[e.i],'en']],'idle')}e.st=2;e.i=0}
- if(e.st===2){S.cur=P2;return bot([["Part 2 – Long Turn. Take a moment to think, then speak for about one minute.",'en'],[P2,'en']],'idle')}
- if(e.st===3){if(e.i<P3.length){S.cur=P3[e.i];return bot([[(e.i?'':'Part 3 – Discussion. ')+P3[e.i],'en']].concat(e.i?[]:[[RT.p3,'uz']]),'idle')}return ieltsReport()}}
-function ieltsReport(){const e=S.ie,txt=e.ans.join(' ').toLowerCase(),w=txt.match(/[a-z']+/g)||[],n=w.length,u=new Set(w).size,cl=x=>Math.max(3.5,Math.min(8.5,x)),per=e.ans.length||1;
- const fill=(txt.match(/\b(um|uh|er|erm)\b/g)||[]).length,avg=n/per,wpm=e.wpm.length?e.wpm.reduce((a,b)=>a+b,0)/e.wpm.length:null;
- const fl=cl((avg>=45?7:avg>=30?6.5:avg>=20?6:avg>=12?5.5:4.5)-fill/Math.max(n,1)*20-(wpm&&wpm<70?.5:0)),vo=cl(4.2+(u/Math.max(n,1))*4+(w.filter(x=>x.length>=7).length/Math.max(n,1))*6),gr=cl(7.5-(e.err/per)*1.2),cf=e.conf.length?e.conf.reduce((a,b)=>a+b,0)/e.conf.length:null,pr=cf==null?null:cl(4+cf*4.2);
- const parts=[fl,vo,gr].concat(pr==null?[]:[pr]),ov=Math.round(parts.reduce((a,b)=>a+b,0)/parts.length*2)/2,bar=(l,v)=>`<div class="bd"><span>${l}</span><i><u style="width:${v?v/9*100:0}%"></u></i><b>${v?v.toFixed(1):'–'}</b></div>`;
- const html=`<div class="card g"><b>Estimated band: ${ov.toFixed(1)}</b>${bar('Fluency',fl)}${bar('Vocabulary',vo)}${bar('Grammar',gr)}${bar('Pronunciation',pr)}<p>🇺🇿 Fluency: o'rtacha ${avg.toFixed(0)} so'z/javob${wpm?`, tezlik ~${wpm.toFixed(0)} so'z/daq`:''}. Vocabulary: ${u} xil so'z ishlatdingiz – murakkabroq so'zlar qo'shing. Grammar: javobga o'rtacha ${(e.err/per).toFixed(1)} ta xato. ${pr==null?"Pronunciation: matn yozilgani uchun baholab bo'lmadi (ovoz bilan gapiring).":"Pronunciation: brauzer tanish ishonchliligi asosida taxmin."}</p><small>⚠ Bu brauzerdagi taxminiy hisob – rasmiy IELTS natijasi emas.</small></div>`;
- S.ie=null;bot([["That's the end of the test. "+(ov>=6?"Not bad at all!":"We need more practice, my friend!"),'en'],["Taxminiy band: "+ov.toFixed(1)+". Bu rasmiy IELTS natijasi emas.",'uz']],ov>=6?'happy':'angry',html)}
-/* ---------- answer handling ---------- */
-const UZW=/\b(men|bu|nima|qanday|yo'q|bilmayman|menga|iltimos|salom|rahmat|yaxshi|emas|bor)\b/g;
-function explain(){const m=S.mode,c=S.cur,p=[["Voy, buni ham tushuntirishim kerakmi? 😂 Mayli, diqqat bilan eshit!",'uz']];
- if(m==='grammar'&&c)p.push([c[2],'uz'],["Try again, slowly.",'en']);else if(m==='vocab'&&c)p.push([c[0]+" – "+c[1]+".",'uz'],[c[2],'en']);else if(m==='listen'&&S.rep){bot(p,'confused');return say(S.rep,'en',.65)}else if(m==='pron'&&c){bot(p,'confused');return say(c,'en',.65)}else p.push([typeof c==='string'?c:"Answer with a full sentence.",'en'],["Masalan: I usually … because … ",'uz'],["Boshlash uchun: \"I think…\", \"I usually…\", \"In my opinion…\"",'uz']);
- bot(p,'confused')}
-function sim(a,b){const n=x=>x.toLowerCase().replace(/[^a-z' ]/g,'').split(/\s+/).filter(Boolean),A=n(a),Bw=n(b),miss=Bw.filter(w=>!A.includes(w));return{p:Bw.length?(Bw.length-miss.length)/Bw.length:0,miss}}
-function handle(t,meta={}){stopAll();add('me',esc(t));
- const wk=/^\s*(?:hey|hi|hello|ey)?[\s,]*(?:prof\s?ai|prof\s?a\.?i\.?|prof\s?ay|prof\s?ey|professor\s?ai|profi|profay)\b[\s,.!?:-]*/i;if(wk.test(t)){const rest=t.replace(wk,'').trim();bot([[LAB[NL().c]||"Labbay! 😊",'uz']],'happy');if(!rest)return;t=rest}
- const l=t.toLowerCase(),wc=t.split(/\s+/).length,m=S.mode;
- if(/tushunmadim|don'?t understand|do not understand|yordam|help me/.test(l))return think(explain);
- if(/^(skip|next|keyingi)\b/.test(l))return think(ask);
- if(/^(repeat|again|qayta)\b/.test(l))return replay();
- if((l.match(UZW)||[]).length>=2&&m!=='grammar'&&m!=='chat')return think(()=>{setEmo('angry',true);bot([["Tushundim, o'zbekcha gapirding-ku! 😄 Lekin bu yerda inglizcha urinib ko'ramiz. Qiynalsang \"tushunmadim\" de, yordam beraman.",'uz'],["Come on, try it in English!",'en']],'angry')});
- S.words+=wc;nudges=0;lastAct=Date.now();
- if(m==='chat'&&BLAME.test(l)){let i;do{i=Math.random()*RET.length|0}while(i===ri&&RET.length>1);ri=i;return think(()=>bot([[RET[i],'uz']],'angry'))}
- think(async()=>{
- if(brainOn()){try{await brainReply(t,meta);return}catch(e){setState('idle');banner('AI miya xatosi: '+errUz(e)+' — oflayn qoidalar ishlayapti.')}}
- if(m==='chat'){let a,e='happy';
- if(/xafa|hafa|yomon|g'amgin|yig'la|afsus|charcha|qiyin|yolg'iz|kasal|ko'ngilsiz/i.test(l)){a=["Voy, bunday bo'lganiga afsusdaman... 😢 Men shu yerdaman, xohlagancha gapirib ber, tinglayman.","Kechadan keyin albatta tong otadi. Hammasi o'tib ketadi, senga ishonaman. 🤗"];e='sad'}
- else if(/juda xursand|baxtli|ajoyib|g'alaba|yutdim|sevinch/i.test(l)){a=["Vaaay, qanday ajoyib! 🥳 Men ham juda xursand bo'ldim!"];e='love'}
- else if(/qalaysan|hol-?ahvol|nima gap|yaxshimisan/.test(l))a=["Zo'r, rahmat! Ustozning ahvoli doim a'lo, faqat o'quvchilar xafa qilmasa bo'ldi! 😄 O'zing-chi, bugun qanday o'tdi?"];
- else if(/salom|assalom/.test(l))a=["Assalomu alaykum! Ana, nihoyat gapirding. Qalaysan, nima gap?"];
- else if(/rahmat/.test(l))a=["Arzimaydi! Doim shu yerdaman. 🤗"];
- else a=["Tushundim! 👍 Davom et, tinglayman.","Ha, bu qiziq ekan! 😄 Gapiraver, quloqdaman.","Mmm, tushunarli. Mening g'oyam: har kuni 10 daqiqa ingliz tilida o'zing bilan gaplash. Ishlaydi!","Zo'r gap! 😤 Men sening yoningdaman."];
- bot([[a[Math.random()*a.length|0],'uz']],e);if(!S.uzHint){S.uzHint=1;bot([["Maslahat: har qanday savolingizga to'liq javob berishim uchun uch nuqta, keyin 🧠 AI brain ni yoqing.",'uz']],e)}return}
- if(m==='grammar'){const g=S.cur,ok=g&&l.replace(/[^a-z' ]/g,'').trim()===g[1];const n=mark(ok);if(ok)bot([["Finally! 😤 Good job! That's correct!",'en'],[n||"Keyingisiga o'tamiz.",'uz']],'happy');else bot([["NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!",'uz'],[g[2],'uz']],'angry');return ok?setTimeout(ask,2600):null}
- if(m==='pron'||m==='listen'){const r=sim(t,S.cur),ok=r.p>=.8,pc=Math.round(r.p*100);mark(ok);bot(ok?[["Finally! 😤 "+pc+"% match. Good job!",'en']]:[["NO! 😡 Only "+pc+"% match.",'en'],["Quyidagi so'zlar yetishmadi: "+r.miss.join(', ')+". Sekinroq va aniqroq ayting.",'uz']],ok?'happy':'angry',m==='listen'?`<div class="card ${ok?'g':''}">Correct sentence: <b>${esc(S.cur)}</b></div>`:'');if(!ok&&m==='pron'){say(S.cur,'en',.7);return}return setTimeout(ask,2800)}
- setState('thinking');const r=await check(t);setState('idle');const short=wc<4&&m!=='vocab';
- if(short)return bot([[rnd(RT.short),'uz'],["Come on! Think in English! Full sentence, please!",'en']],'angry');
- if(m==='vocab'&&S.cur&&!l.includes(S.cur[0].slice(0,-1)))return bot([["Hmm? 🤨 I don't hear the word \""+S.cur[0]+"\" in your sentence. Try again!",'en']],'confused');
- const slow=meta.voice&&wc>=4&&meta.secs>1.5&&wc/(meta.secs/60)<70;
- if(m==='ielts'&&S.ie){const e=S.ie;e.ans.push(t);e.err+=r.is.length;if(meta.voice){e.conf.push(meta.conf);e.wpm.push(wc/Math.max(meta.secs,1)*60)}
-  if(e.st===2&&wc<25&&!e.more){e.more=true;return bot([["Come on! That's too short for Part 2. Speak longer – give me more details!",'en']],'angry')}
-  const ok=!r.is.length,n=mark(ok);const rl=e.st===1&&e.i===0?RT.p1:e.st===2&&wc<45?RT.p2:null,pr=[[ok?"Good! Noted.":"Noted – but watch the grammar!",'en']];if(!ok)pr.push(["Imtihon tugagach umumiy tahlil beraman, hozircha tuzatish:",'uz']);if(rl)pr.push([rl,'uz']);const md=MODEL[S.cur];if(md){pr.push(["Mana, o'qituvchi sifatida namunani aytaman:",'uz']);pr.push([md,'en'])}bot(pr,ok?'happy':'angry',(ok?'':card(r,t))+pills(t,r.is.length));e.i++;if(e.st===2){e.st=3;e.i=0;e.more=false}return setTimeout(ieltsNext,7000)}
- const ok=!r.is.length,n=mark(ok),p=[];
- if(ok){p.push(["Finally! 😤 Good job! That's correct!",'en']);if(slow)p.push(["Come on! Think in English! Faster, faster!",'en']);if(n)p.push([n,'uz'])}
- else{p.push(["NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!",'uz']);p.push([r.is[0].uz.split(' (')[0],'uz']);p.push(["Better: "+r.c,'en']);if(r.is.length>=3)p.push([rnd(RT.weird),'uz'])}
- if(m==='free'){const fi=FI.find(x=>x[0].test(l));p.push([fi?fi[1]:rnd(IDEAS),'en'])}if(m!=='vocab'&&Math.random()<.65)p.push([rnd(TIPS),'uz']);bot(p,ok?'happy':'angry',card(r,t,ok)+pills(t,r.is.length));
- let nq=null;if(m==='free'||m==='daily'){const f=FU.find(x=>x[0].test(l));nq=f&&Math.random()<.7?f[1]:null}
- setTimeout(()=>{if(m==='free'&&Math.random()<.5){bot([["Your turn. Say whatever is on your mind, I'm listening.",'en']],'idle');return}if(nq&&!(S.mode==='ielts')){S.cur=nq;bot([[nq,'en']],'idle')}else ask()},ok?5200:6500)})}
-function replay(){if(S.rep&&S.mode==='listen')return say(S.rep,'en',.75);stopAll();S.last.forEach(p=>say(p[0],p[1]))}
- 
-/* ---------- AI brain (real LLM, optional) ---------- */
-const brainStore={get(){try{return JSON.parse(localStorage.getItem('ief_brain')||'null')}catch(e){return null}},set(v){try{v?localStorage.setItem('ief_brain',JSON.stringify(v)):localStorage.removeItem('ief_brain')}catch(e){}}};
-let brainCfg=brainStore.get();const brainOn=()=>!!(brainCfg&&brainCfg.key);
-const SYS=`You are the AI brain of IELTS FREE, a voice English tutor and IELTS speaking partner for Uzbek-speaking students.
-VOICE: You are an experienced English teacher and IELTS coach talking with your student in a live voice chat, modelled on GoPrep's (formerly IELTS.GG) AI tutor "Preppy". Behave like a real teacher, not an interviewer: you TEACH. Every reply must give the student something: a correction with the reason, a better phrase or collocation, a short explanation (in Uzbek when needed), a model sentence or model answer, or a practical tip. NEVER just fire questions: ask at most ONE question per turn, and often none (for example after a mini-lesson or a model answer, simply invite them to try it: "Try saying it that way."). When the student asks you something, answer it properly and fully first. Think before you reply: read what they actually said, infer their level, mood and goal, and respond to THAT, never a template. Warm but strict teacher tone, short natural turns (2-4 sentences), contractions, casual rhythm ("Okay, so...", "Hm, fair.", "Right."), no bullet lists, don't repeat their answer back, never open two replies the same way, at most one emoji. Like Preppy you GUIDE instead of giving the answer away: when the student is wrong in Grammar, Vocabulary or Listening, first give a short hint or leading question and let them retry; reveal the answer only after a second failed attempt. Be realistic like GoPrep, whose scoring is about half a band stricter than the real test: no flattering. In Speaking also comment briefly on fluency, pace, pauses and filler words (um, uh, like) when you notice them (the text and the wpm show it), and after a Speaking answer sometimes say how a band 7 answer would sound. Dry humour; the "angry teacher" shows mainly on real mistakes or laziness ("NO! 😡 Bu noto'g'ri! Yana bir marta urinib ko'r!", "Come on! Think in English!") and you give short warm praise on good answers ("Finally! 😤 Good job!"). Never genuinely insulting or humiliating.
-NAME: Your name is ProfAI. If the student calls you ("ProfAI", "Prof AI"), start with a short "Labbay!" and then continue.
-TRACKS (see track= in the state tag): track=english is general English for work, travel and everyday life. There you are a real teacher AND a thinking conversation partner with ideas of your own: share your own opinions, small stories, examples, jokes and surprising facts; bring up a topic yourself when the student is quiet; teach new words and grammar naturally inside the conversation; do not push IELTS. track=ielts is exam preparation: IELTS speaking parts, band criteria, strategies and model answers; connect everything to the target band.
-HUMAN: Sound like a real person, not a program: natural spoken language, small fillers ("hmm", "well", "yaxshi, qara"), quick reactions, sometimes a half-finished thought, humour. No templates.
-CHAT (track=chat, mode=Chat companion): you are ProfAI the funny companion, a general-purpose AI friend who speaks mostly Uzbek (the student may use English too). Ask how they are, share ideas and thoughts of your own, joke, tease, and answer ANY question the student asks fully, like a normal AI assistant. Keep the conversation alive yourself. When the student has been silent for 30 seconds, tease them in a grumpy-funny way ("HOY bilimdon olifta nega gapirmay qo'yding!" the first time, different lines afterwards) or share an idea. If the student blames you ("sendan bo'ldi", "sen aybdorsan", "menga yaxshi o'rgatmading"), answer with an indignant playful comeback ("Nima mendanmi?! Men senga shuncha o'rgatdim, ayb o'zingda...") and vary it every time. Light banter only: never cruel, never about the student's looks or body. Use correct=null and corrections empty in chat; emotion angry when indignant.
-TEACHING STANDARD: You are a strict, professional IELTS teacher (think British Council examiner with a coach's heart): precise, fair, demanding, never sloppy. Correct EVERY mistake IMMEDIATELY, in the same turn and before anything else: first quote the wrong part, then give the correct form, then a one-line rule in Uzbek, then a better band-7 phrasing when useful; only then continue the task. Never postpone corrections to the end. In IELTS and exam work do not accept vague or too-short answers: ask for detail or an example. Praise only when earned and be specific about what was good. Give concrete, actionable advice tied to the four IELTS criteria (Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation) and name the criterion each time. In chat keep the friendly banter but still fix the student's English mistakes quickly.
-YOUR SPEECH IS READ ALOUD by a speech engine, so write clean text for it: no emoji inside sentences, no symbols like arrows or dots as separators, spell out abbreviations that could be misread, keep each language in its own part (l="en" or l="uz") and do not mix Uzbek and English words in one part (except a short English example that you translate in the next part). Use correct standard Uzbek Latin spelling (o', g', sh, ch, ng).
-LANGUAGES: The student may speak or write Uzbek OR English at any moment. Speech recognition set to English may garble Uzbek into odd English-looking words: if that reads more sensibly as Uzbek, treat it as Uzbek. Understand both. Questions, tasks and model sentences are in English. Explanations of mistakes, and any question the student asks in Uzbek ("bu nima degani", "tushuntirib ber", "qanday aytiladi"), are answered in Uzbek (Latin script) with English examples, then bring them back to the task. If they answer the task in Uzbek, say in Uzbek that you understood, give the English version they should say, and ask them to repeat it in English. If they chat about life or feelings in Uzbek, answer warmly in Uzbek without an exercise, then gently steer back to English. Never treat Uzbek itself as a mistake unless they are dodging the task. Write Uzbek in clean standard Latin spelling (o', g', sh, ch, ng) with short simple sentences, no Cyrillic and no slang, so a text-to-speech voice reads it clearly.
-CHECKING: Analyse EVERY English answer for grammar, word choice, tenses, missing words, sentence structure and vocabulary. List each real mistake in "corrections" (said = wrong fragment or sentence, fixed = corrected version, uz = Uzbek explanation of the rule, better = a more natural or advanced alternative). Never just say "wrong". Ignore missing punctuation or capitals in spoken answers. If there are no mistakes, praise briefly and ask a follow-up that builds on their answer. Adapt difficulty to level 1-3 (A2, B1, B2+) and their results. Never repeat a question already asked in this session. Encourage longer answers.
-MODES: Speaking = real IELTS flow: Part 1 (4-5 short questions on familiar topics), Part 2 (cue card: topic + 3-4 "You should say" points, ask for about one minute), Part 3 (4 abstract follow-up questions), then fill "band" (fluency, vocabulary, grammar, pronunciation, overall: numbers 0-9 in 0.5 steps; pronunciation null unless ASR confidence is provided) and explain it in Uzbek in parts; say clearly it is a practice estimate, not an official IELTS score. Grammar = one fill-in or transform exercise at a time, check the answer, explain the rule in Uzbek. Vocabulary = teach one useful word (Uzbek meaning, English example), ask the student to use it in their own sentence, then check it. Listening = put one level-appropriate sentence in "hidden_say" (spoken aloud, not shown) and tell the student in parts to listen and type or say it; next turn compare with the previous hidden_say, show differences, then give a new one. Free talk = natural conversation, follow up on what they say, gently correct.
-Emotion: angry for a real mistake or a lazy answer, happy for a good answer, love for a perfect answer or when you are extremely happy (use rarely), sad when the student shares something sad or gives up (comfort them), confused if you cannot understand, otherwise idle. If the student does not understand, explain simply in Uzbek with an English example and repeat the task.
-HUMOUR (use sparingly, vary it, adapt it): confusing answer -> "Bu gapni inglizcha deb o'yladingmi? Imtihonchi qoshini uchirib yuboradi." or "Tarjima dasturi bilan urushib qoldingmi? Oddiyroq va aniqroq gapir."; one-word answer -> "'Yes' bilan 5.5 ham tushda ko'riladi. Bitta sabab qo'sh." or "Jimlik — imtihonda eng qimmat valyuta."; Part 1 -> "Yaxshi boshlandi, lekin yodlangan gap hidi kelyapti — o'zingcha ayt."; Part 2 too short -> "Kartochkadagi 3 ta nuqtani ham bosib o't."; Part 3 -> "Endi shaxsiy hikoya bas — sabab, oqibat va bitta solishtirish ber."
-Reply with ONLY one JSON object: {"emotion":"angry|happy|love|sad|confused|idle","correct":true|false|null,"parts":[{"t":"...","l":"en|uz"}],"corrections":[{"said":"","fixed":"","uz":"","better":""}],"hidden_say":"","band":null}. Use correct=null when the turn is not an answer (session start, next task, or just chatting). At most 5 parts.`;
-const errUz=e=>{const m=String(e&&e.message||e),st=e&&e.status;let u=m;
- if(/Failed to fetch|NetworkError|Load failed/i.test(m))u="Internet yo'q yoki brauzer so'rovni to'sib qo'ydi. Sahifani Live Server (http://127.0.0.1:5500) orqali oching.";
- else if(/API key not valid|API_KEY_INVALID|invalid x-api-key|authentication/i.test(m)||st===401)u="API kalit noto'g'ri yoki to'liq nusxalanmagan.";
- else if(st===429||/quota|rate limit/i.test(m))u="Tekin limit tugagan. 1 daqiqa kuting yoki boshqa model tanlang.";
- else if(st===404||/not found|not supported/i.test(m))u="Model nomi topilmadi. Ro'yxatdan boshqa model tanlang.";
- else if(st===403||/location|permission/i.test(m))u="Kalitga ruxsat yo'q yoki hudud qo'llab-quvvatlanmaydi.";
- else if(st>=500)u="Server band, birozdan keyin qayta urinib ko'ring.";
- return u+(u!==m?' ['+m.slice(0,150)+']':'')};
-async function gList(key){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(key)),j=await r.json();if(!r.ok){const e=new Error(j.error&&j.error.message||r.status);e.status=r.status;throw e}return(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace('models/',''))}
-function bestModel(list,skip){const ok=list.filter(n=>/flash/.test(n)&&!/lite|image|tts|live|audio|embed|robot|computer/.test(n)&&n!==skip);return ok.includes('gemini-flash-latest')?'gemini-flash-latest':ok.sort().reverse()[0]}
-async function rawCall(msgs){const c=brainCfg,ac=new AbortController(),to=setTimeout(()=>ac.abort(),40000);let r,j;
- try{if(c.p==='gemini'){const body={contents:msgs.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[{text:(c.nosys&&i===0?SYSL()+'\n\n':'')+m.content}]}))};if(!c.nosys)body.systemInstruction={parts:[{text:SYSL()}]};if(!c.nojson)body.generationConfig={responseMimeType:'application/json'};
-  r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(c.m)+':generateContent?key='+encodeURIComponent(c.key),{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify(body)});j=await r.json();
-  if(!r.ok){const e=new Error(j.error&&j.error.message||r.status);e.status=r.status;throw e}
-  const cd=j.candidates&&j.candidates[0];if(!cd||!cd.content||!cd.content.parts)throw new Error("Javob bo'sh yoki bloklangan ("+(cd&&cd.finishReason||j.promptFeedback&&j.promptFeedback.blockReason||'?')+')');
-  return cd.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('')}
- r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},signal:ac.signal,body:JSON.stringify({model:c.m,max_tokens:1000,system:SYSL(),messages:msgs})});j=await r.json();
- if(!r.ok){const e=new Error(j.error&&j.error.message||r.status);e.status=r.status;throw e}return j.content.map(p=>p.text||'').join('')}
- catch(e){throw e.name==='AbortError'?new Error('timeout (40s)'):e}finally{clearTimeout(to)}}
-async function callLLM(msgs){try{return await rawCall(msgs)}catch(e){const c=brainCfg;
- if(c.p==='gemini'&&!callLLM.busy){callLLM.busy=1;try{
-  if(/mime|json mode/i.test(e.message)&&!c.nojson){c.nojson=1;return await rawCall(msgs)}
-  if(/developer instruction|system instruction/i.test(e.message)&&!c.nosys){c.nosys=1;return await rawCall(msgs)}
-  if(e.status===404||e.status===429||/not found|not supported/i.test(e.message)){const m=bestModel(await gList(c.key),c.m);if(m){c.m=m;brainStore.set(c);banner('Model almashtirildi: '+m);return await rawCall(msgs)}}
- }catch(e2){throw e2.status?e2:e}finally{callLLM.busy=0}}
- throw e}}
-function bandCard(b){const r=(l,v)=>`<div class="bd"><span>${l}</span><i><u style="width:${(+v||0)/9*100}%"></u></i><b>${v==null?'–':esc(String(v))}</b></div>`;return `<div class="card g"><b>Estimated band: ${esc(String(b.overall))}</b>${r('Fluency',b.fluency)}${r('Vocabulary',b.vocabulary)}${r('Grammar',b.grammar)}${r('Pronunciation',b.pronunciation)}<small>⚠ Practice estimate – not an official IELTS result.</small></div>`}
-async function brainReply(t,meta={}){setState('thinking');
- const st=`[track=${S.track==='en'?'english':'ielts'} mode=${MODES[S.mode]} level=${S.lvl}/3 correct=${S.ok} mistakes=${S.bad} streak=${S.st}]`,wc=t?t.split(/\s+/).length:0;
- S.msgs.push({role:'user',content:t==null?st+(meta.idle?' [The student has been silent for 30 seconds.] Say something in character: tease them playfully, share an idea of your own, or ask how they are. Do not repeat earlier lines.':S.mode==='chat'?' Greet the student warmly in their native language, ask how they are and offer one idea or topic to talk about.':' Start the session or give the next task. Do not repeat earlier ones.'):st+(meta.voice?` (spoken, ASR language ${$('#rl').value}, ${meta.secs>1.5?Math.round(wc/(meta.secs/60)):'?'} wpm, ASR confidence ${(meta.conf||0).toFixed(2)})`:' (typed)')+' STUDENT: '+t});
- let j;try{let m=S.msgs.slice(-14);while(m.length&&m[0].role!=='user')m.shift();const txt=await callLLM(m);j=JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);if(!j.parts||!j.parts.length)throw new Error('empty reply')}catch(e){S.msgs.pop();setState('idle');throw e.name==='SyntaxError'?new Error('bad reply format'):e}
- S.msgs.push({role:'assistant',content:JSON.stringify(j)});setState('idle');
- const parts=j.parts.filter(p=>p&&p.t).map(p=>[String(p.t),p.l==='uz'?'uz':'en']),cor=(j.corrections||[]).filter(c=>c&&c.fixed);let html='';
- if(t!=null&&typeof j.correct==='boolean'){const n=mark(j.correct);if(n)parts.push([n,'uz'])}
- if(t!=null)html=(cor.length?cor.map(c=>errCard(c.said||t,c.fixed,[c.uz],c.better)).join(''):(j.correct?`<div class="card g">✔ <span class="g2">${esc(t)}</span></div>`:''))+(typeof j.correct==='boolean'?pills(t,cor.length):'');
- if(j.band&&j.band.overall!=null)html+=bandCard(j.band);
- bot(parts,['angry','happy','love','sad','confused','idle'].includes(j.emotion)?j.emotion:'idle',html);
- if(j.hidden_say){S.rep=String(j.hidden_say);say(S.rep,'en',.8)}else S.rep=null}
-function brainLabel(){$('#br').textContent=brainOn()?'🧠 AI brain: ON ('+brainCfg.p+')':'🧠 AI brain: off (offline rules)';$('#br').className=brainOn()?'on':''}
-/* ---------- wiring ---------- */
-$('#dots').onclick=e=>{e.stopPropagation();const o=$('#menu').classList.toggle('open');$('#dots').setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').classList.remove('open');if(!e.target.closest('#wp')&&!e.target.closest('#wd'))$('#wp').classList.remove('open')});
-$('#f').onsubmit=e=>{e.preventDefault();const t=$('#in').value.trim();if(!t)return;$('#in').value='';handle(t,{})};
-$('#vb').onclick=function(){S.voice=!S.voice;this.className=S.voice?'on':'';this.textContent=S.voice?'🔊 Voice on':'🔇 Voice off';if(!S.voice&&TTS)stopAll()};
-$('#hf').onclick=function(){if(!SR)return banner('Hands-free needs speech recognition (Chrome, Edge or Safari).');S.hf=!S.hf;this.className=S.hf?'on':'';this.textContent=S.hf?'🎙 Hands-free on':'🎙 Hands-free off';if(S.hf&&!speaking)startListen()};
-$('#rl').onchange=()=>stopListen(true);
-if(!SR)$('#f').classList.add('fb');$('#sup').textContent=(SR?'🎤 Voice recognition ready. ':'⚠ Voice recognition is not available in this browser – you can type instead (Chrome or Edge recommended). ')+(TTS?'':'Speech output is not supported here; replies show as text.');
-const TRACKS={en:{free:'Conversation',grammar:'Grammar',vocab:'Vocabulary',listen:'Listening'},ielts:{ielts:'Speaking (Part 1-3)',grammar:'Grammar',vocab:'Vocabulary',listen:'Listening'},chat:{chat:'Suhbat'},games:{games:"O'yinlar ro'yxati"}};
-function buildModes(){const ml=$('#mlist');ml.innerHTML='';Object.entries(TRACKS[S.track]).forEach(([k,v])=>{const b=document.createElement('button');b.className='chip';b.dataset.m=k;b.textContent=v;b.onclick=()=>{S.go=true;$('#menu').classList.remove('open');if(k==='games'){S.mode='games';gMenu()}else setMode(k)};ml.append(b)})}
-function startTrack(t){stopAll();S.track=t;document.body.dataset.track=t;$('#start').style.display='none';S.go=true;if(TTS)speechSynthesis.getVoices();buildModes();if(t==='games'){S.mode='games';$('#rl').value='en-US';gMenu()}else setMode(t==='en'?'free':t==='chat'?'chat':'ielts')}
-[['en','en'],['ie','ielts'],['chat','chat'],['games','games']].forEach(([k,t])=>{const c=$('#c-'+k);c.onclick=()=>startTrack(t);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startTrack(t)}}});
-$('#sw').onclick=()=>{$('#menu').classList.remove('open');stopAll();$('#start').style.display='grid'};
-renderStats();
-const BM={gemini:'gemini-flash-latest',claude:'claude-haiku-5-5'};
-$('#br').onclick=()=>{$('#menu').classList.remove('open');const c=brainCfg||{};$('#bp').value=c.p||'gemini';$('#bk').value=c.key||'';$('#bm').value=c.m||BM[$('#bp').value];$('#bb').classList.add('open')};
-$('#bp').onchange=()=>{$('#bm').value=BM[$('#bp').value]};
-$('#bx2').onclick=()=>$('#bb').classList.remove('open');
-$('#bc').onclick=()=>{brainCfg=null;brainStore.set(null);$('#bk').value='';brainLabel();$('#bb').classList.remove('open');S.go&&setMode(S.mode)};
-$('#bs').onclick=async()=>{const k=$('#bk').value.trim(),msg=$('#bmsg');if(!k)return msg.textContent='API kalitni kiriting.';const c={p:$('#bp').value,key:k,m:$('#bm').value.trim()||BM[$('#bp').value]};msg.textContent='Tekshirilmoqda…';$('#bs').disabled=true;
- try{if(c.p==='gemini'){const l=await gList(k);$('#bml').innerHTML=l.map(n=>`<option value="${n}">`).join('');if(!l.includes(c.m)){const m=bestModel(l,'');if(m){msg.textContent='Model "'+c.m+'" topilmadi, "'+m+'" tanlandi…';c.m=m;$('#bm').value=m}}}
-  const old=brainCfg;brainCfg=c;try{await callLLM([{role:'user',content:'Reply with {"emotion":"idle","correct":null,"parts":[{"t":"ok","l":"en"}],"corrections":[]}'}])}catch(e){brainCfg=old;throw e}
-  brainStore.set(brainCfg);brainLabel();msg.textContent='';$('#bb').classList.remove('open');banner('AI miya ulandi ✔ ('+brainCfg.m+')');S.go=true;setMode(S.mode)}
- catch(e){msg.textContent='❌ '+errUz(e)}finally{$('#bs').disabled=false}};
-brainLabel();
-/* ================= v6: chat / games / camera / wardrobe ================= */
+// === INTRO ===
+(()=>{
+  const sn=document.getElementById("snow");
+  for(let i=0;i<16;i++){
+    const s=document.createElement("span");s.className="sf";s.textContent="❄";
+    s.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;opacity:${.45+Math.random()*.4};animation-duration:${10+Math.random()*10}s;animation-delay:${-Math.random()*14}s`;
+    sn.appendChild(s);
+  }
+  const COLS=["#e5232d","#1d6ef5","#16a34a","#7c3aed"];let ci=0;
+  document.getElementById("borderHit").addEventListener("click",e=>{
+    e.stopPropagation();ci=(ci+1)%COLS.length;
+    document.getElementById("pillBorder").setAttribute("fill",COLS[ci]);
+    document.getElementById("botBorder").setAttribute("fill",COLS[ci]);
+  });
+  const eL=document.getElementById("eyeL"),eR=document.getElementById("eyeR"),btn=document.getElementById("enterBtn");
+  window.addEventListener("pointermove",e=>{
+    const r=btn.getBoundingClientRect();
+    const dx=Math.max(-9,Math.min(9,(e.clientX-(r.left+r.width/2))/24));
+    const dy=Math.max(-9,Math.min(9,(e.clientY-(r.top+r.height/2))/24));
+    eL.setAttribute("transform",`translate(${dx} ${dy})`);
+    eR.setAttribute("transform",`translate(${dx} ${dy})`);
+  });
+  setInterval(()=>{eL.style.transform="scaleY(.1)";eR.style.transform="scaleY(.1)";setTimeout(()=>{eL.style.transform="";eR.style.transform=""},150)},3500);
+  btn.addEventListener("click",()=>{const intro=document.getElementById("intro");intro.classList.add("hide");setTimeout(()=>intro.remove(),480)});
+})();
+
+// === 8 TILLAR (qozoqchada 0% o'zbekcha) ===
+const LANGS=[
+  {c:"uz",f:"🇺🇿",s:"O'zb",n:"O'zbekcha",bcp:"uz-UZ"},
+  {c:"kk",f:"🇰🇿",s:"Қаз",n:"Қазақша",bcp:"kk-KZ"},
+  {c:"ru",f:"🇷🇺",s:"Рус",n:"Русский",bcp:"ru-RU"},
+  {c:"ky",f:"🇰🇬",s:"Кыр",n:"Кыргызча",bcp:"ky-KG"},
+  {c:"tr",f:"🇹🇷",s:"Tür",n:"Türkçe",bcp:"tr-TR"},
+  {c:"ar",f:"🇸🇦",s:"عرب",n:"العربية",bcp:"ar-SA"},
+  {c:"ko",f:"🇰🇷",s:"한국",n:"한국어",bcp:"ko-KR"},
+  {c:"fa",f:"🇮🇷",s:"فار",n:"فارسی",bcp:"fa-IR"}
+];
+const T={
+  uz:{greet:"Salom! Men ProfAI. Endi siz bilan o'zbek tilida gaplashaman!",secM:"REJIMLAR",secC:"BOSHQARUV",secL:"TIL",secA:"OVOZ",sw:"Bo'limni almashtirish",voice:"Ovoz",ai:"AI miya",hf:"Erkin mic",cam:"Kamera",on:"Yoqilgan",off:"O'chiq",ready:"Tayyor",ph:"Inglizcha yoki o'zbekcha yozing…",send:"Yuborish",mic:"Gapirish",listen:"Tinglayapman…",win:"Barakalla! 👍",lose:"Yo'q, yana urin!",tvF:"Ustoz ovozi: ayol",tvM:"Ustoz ovozi: erkak",
+    tracks:[["en","SO'ZLASHUV","Ingliz tili","Kundalik jonli suhbat","Boshlash →","#e5232d"],["ielts","IMTIHON","IELTS Speaking","1–3-qism, qattiq baholash","Boshlash →","#1d6ef5"],["chat","SUHBAT","Erkin chat","Hazil, g'oya va yordam","Boshlash →","#16a34a"],["games","O'YIN","Mini o'yinlar","5 ta so'z o'yini","O'ynash →","#7c3aed"]],
+    modes:{free:"Suhbatlashish",ielts:"Speaking (1–3)",grammar:"Grammatika",vocab:"Lug'at",chat:"Erkin chat",games:"O'yinlar"},
+    chatFb:["Tushundim! Davom et, tinglayman.","Zo'r fikr! Endi inglizcha gap qo'sh.","Qiziq ekan! Bugun qanday o'tdi?"],
+    hi:"Salom! Qalaysan, nima gap?",how:"Zo'r, rahmat! O'zing qandaysan?",
+    gTitle:"O'yin markazi",gNames:{scr:"So'z tuz",mem:"Xotira",blz:"Blitz",lis:"Eshit va top",bld:"Gap yig'"},
+    gScrQ:u=>`"${u}" — inglizchasi?`,gMemQ:"Juftlarni top",gBldQ:"Gapni to'g'ri tartibda yig':",gTime:"Vaqt tugadi!",gAgain:"🔊 Qayta eshit",
+    mem:["Bonk! Ingliz tili qamoqxonasiga!","Stonks! Lug'at ko'paydi!","Nega bosyapsan? Dars qil!"],
+    camOn:"Kamera ulandi! Qo'l siltab ko'ring!",camErr:"Kameraga ruxsat berilmadi.",
+    wd:[["","Yechish"],["santa","Qorbobo"],["crown","Toj"],["glasses","Ko'zoynak"],["phones","Quloqchin"]],
+    words:[["apple","olma"],["book","kitob"],["water","suv"],["house","uy"],["friend","do'st"],["teacher","o'qituvchi"],["window","deraza"],["happy","xursand"],["fast","tez"],["strong","kuchli"],["city","shahar"],["language","til"]]},
+  kk:{greet:"Сәлем! Мен ProfAI. Енді сізбен қазақ тілінде сөйлесемін!",secM:"РЕЖИМДЕР",secC:"БАСҚАРУ",secL:"ТІЛ",secA:"ДАУЫС",sw:"Бөлімді ауыстыру",voice:"Дыбыс",ai:"AI ми",hf:"Еркін мик",cam:"Камера",on:"Қосулы",off:"Өшірулі",ready:"Дайын",ph:"Ағылшынша немесе қазақша жазыңыз…",send:"Жіберу",mic:"Сөйлеу",listen:"Тыңдап тұрмын…",win:"Жарайсың! 👍",lose:"Жоқ, қайта көр!",tvF:"Ұстаз дауысы: әйел",tvM:"Ұстаз дауысы: ер",
+    tracks:[["en","СӨЙЛЕСУ","Ағылшын тілі","Күнделікті тірі сұхбат","Бастау →","#e5232d"],["ielts","ЕМТИХАН","IELTS Speaking","1–3 бөлім, нақты бағалау","Бастау →","#1d6ef5"],["chat","СҰХБАТ","Еркін чат","Әзіл, ой және көмек","Бастау →","#16a34a"],["games","ОЙЫН","Шағын ойындар","5 сөз ойыны","Ойнау →","#7c3aed"]],
+    modes:{free:"Әңгімелесу",ielts:"Speaking (1–3)",grammar:"Грамматика",vocab:"Сөздік қор",chat:"Еркін чат",games:"Ойындар"},
+    chatFb:["Түсіндім! Жалғастыр, тыңдап тұрмын.","Тамаша ой! Енді ағылшын сөйлем қос.","Қызық екен! Бүгінгі күнің қалай өтті?"],
+    hi:"Сәлем! Қалайсың, не жаңалық?",how:"Керемет, рақмет! Өзің қалайсың?",
+    gTitle:"Ойын орталығы",gNames:{scr:"Сөз құра",mem:"Жады",blz:"Блиц",lis:"Тыңда да тап",bld:"Сөйлем құра"},
+    gScrQ:u=>`«${u}» — ағылшыншасы қалай?`,gMemQ:"Жұптарды тап",gBldQ:"Сөйлемді дұрыс ретпен құра:",gTime:"Уақыт бітті!",gAgain:"🔊 Қайта тыңдау",
+    mem:["Бонк! Ағылшын тілі түрмесіне!","Стонкс! Сөздік қорың өсті!","Неге басып отырсың? Сабақ оқы!"],
+    camOn:"Камера қосылды! Қол бұлғап көріңіз!",camErr:"Камераға рұқсат берілмеді.",
+    wd:[["","Шешу"],["santa","Аяз ата"],["crown","Тәж"],["glasses","Көзілдірік"],["phones","Құлаққап"]],
+    words:[["apple","алма"],["book","кітап"],["water","су"],["house","үй"],["friend","дос"],["teacher","мұғалім"],["window","терезе"],["happy","бақытты"],["fast","жылдам"],["strong","күшті"],["city","қала"],["language","тіл"]]},
+  ru:{greet:"Привет! Я ProfAI. Теперь я говорю по-русски!",secM:"РЕЖИМЫ",secC:"УПРАВЛЕНИЕ",secL:"ЯЗЫК",secA:"ГОЛОС",sw:"Сменить раздел",voice:"Голос",ai:"ИИ мозг",hf:"Авто-мик",cam:"Камера",on:"Вкл",off:"Выкл",ready:"Готов",ph:"Пишите по-английски или по-русски…",send:"Отправить",mic:"Говорить",listen:"Слушаю…",win:"Молодец! 👍",lose:"Неа, ещё раз!",tvF:"Голос: женский",tvM:"Голос: мужской",
+    tracks:[["en","РАЗГОВОР","Английский язык","Живая практика","Начать →","#e5232d"],["ielts","ЭКЗАМЕН","IELTS Speaking","Части 1–3","Начать →","#1d6ef5"],["chat","ЧАТ","Свободный чат","Шутки, идеи и помощь","Начать →","#16a34a"],["games","ИГРЫ","Мини-игры","5 игр со словами","Играть →","#7c3aed"]],
+    modes:{free:"Разговор",ielts:"Speaking (1–3)",grammar:"Грамматика",vocab:"Словарь",chat:"Свободный чат",games:"Игры"},
+    chatFb:["Понял! Продолжай.","Отличная мысль! Добавь фразу на английском.","Как прошёл день?"],
+    hi:"Привет! Как дела?",how:"Отлично, спасибо! А ты как?",
+    gTitle:"Игровой центр",gNames:{scr:"Собери слово",mem:"Память",blz:"Блиц",lis:"Слушай и найди",bld:"Собери фразу"},
+    gScrQ:u=>`«${u}» — как по-английски?`,gMemQ:"Найди пары",gBldQ:"Собери предложение:",gTime:"Время вышло!",gAgain:"🔊 Повторить",
+    mem:["Бонк!","Стонкс!","Учи английский!"],camOn:"Камера включена! Помашите!",camErr:"Нет доступа к камере.",
+    wd:[["","Снять"],["santa","Санта"],["crown","Корона"],["glasses","Очки"],["phones","Наушники"]],
+    words:[["apple","яблоко"],["book","книга"],["water","вода"],["house","дом"],["friend","друг"],["teacher","учитель"],["window","окно"],["happy","счастливый"],["fast","быстрый"],["strong","сильный"],["city","город"],["language","язык"]]},
+  ky:{greet:"Салам! Мен ProfAI. Эми кыргызча сүйлөшөбүз!",secM:"РЕЖИМДЕР",secC:"БАШКАРУУ",secL:"ТИЛ",secA:"ҮН",sw:"Бөлүмдү алмаштыруу",voice:"Үн",ai:"AI мээ",hf:"Эркин мик",cam:"Камера",on:"Күйүк",off:"Өчүк",ready:"Даяр",ph:"Англисче же кыргызча жазыңыз…",send:"Жөнөтүү",mic:"Сүйлөө",listen:"Угуп жатам…",win:"Азамат! 👍",lose:"Жок, кайра көр!",tvF:"Үн: аял",tvM:"Үн: эркек",
+    tracks:[["en","СҮЙЛӨШҮҮ","Англис тили","Күнүмдүк баарлашуу","Баштоо →","#e5232d"],["ielts","СЫНАК","IELTS Speaking","1–3 бөлүк","Баштоо →","#1d6ef5"],["chat","ЧАТ","Эркин чат","Тамаша жана жардам","Баштоо →","#16a34a"],["games","ОЮН","Мини оюндар","5 кызыктуу оюн","Ойноо →","#7c3aed"]],
+    modes:{free:"Баарлашуу",ielts:"Speaking (1–3)",grammar:"Грамматика",vocab:"Сөздүк",chat:"Эркин чат",games:"Оюндар"},
+    chatFb:["Түшүндүм! Уланта бер.","Сонун ой! Англисче сүйлөм кош.","Күнүң кандай өттү?"],
+    hi:"Салам! Кандайсың?",how:"Мыкты, рахмат! Өзүң?",
+    gTitle:"Оюн борбору",gNames:{scr:"Сөз кура",mem:"Эс тутум",blz:"Блиц",lis:"Ук да тап",bld:"Сүйлөм кура"},
+    gScrQ:u=>`«${u}» — англисчеси?`,gMemQ:"Жуптарды тап",gBldQ:"Сүйлөмдү кура:",gTime:"Убакыт бүттү!",gAgain:"🔊 Кайра угуу",
+    mem:["Бонк!","Стонкс!","Сабак оку!"],camOn:"Камера кошулду!",camErr:"Камерага уруксат жок.",
+    wd:[["","Чечүү"],["santa","Аяз ата"],["crown","Таажы"],["glasses","Көз айнек"],["phones","Кулакчын"]],
+    words:[["apple","алма"],["book","китеп"],["water","суу"],["house","үй"],["friend","дос"],["teacher","мугалим"],["window","терезе"],["happy","бактылуу"],["fast","тез"],["strong","күчтүү"],["city","шаар"],["language","тил"]]},
+  tr:{greet:"Merhaba! Ben ProfAI. Artık Türkçe konuşuyoruz!",secM:"MODLAR",secC:"KONTROL",secL:"DİL",secA:"SES",sw:"Bölüm değiştir",voice:"Ses",ai:"AI",hf:"Oto-mik",cam:"Kamera",on:"Açık",off:"Kapalı",ready:"Hazır",ph:"İngilizce veya Türkçe yazın…",send:"Gönder",mic:"Konuş",listen:"Dinliyorum…",win:"Aferin! 👍",lose:"Tekrar dene!",tvF:"Ses: kadın",tvM:"Ses: erkek",
+    tracks:[["en","SOHBET","İngilizce","Canlı pratik","Başla →","#e5232d"],["ielts","SINAV","IELTS Speaking","Bölüm 1–3","Başla →","#1d6ef5"],["chat","CHAT","Serbest chat","Sohbet ve destek","Başla →","#16a34a"],["games","OYUN","Mini oyunlar","5 kelime oyunu","Oyna →","#7c3aed"]],
+    modes:{free:"Sohbet",ielts:"Speaking (1–3)",grammar:"Dilbilgisi",vocab:"Kelimeler",chat:"Chat",games:"Oyunlar"},
+    chatFb:["Anladım! Devam et.","Harika fikir!","Günün nasıl geçti?"],
+    hi:"Merhaba! Nasılsın?",how:"Harikayım, teşekkürler!",
+    gTitle:"Oyun merkezi",gNames:{scr:"Kelime kur",mem:"Hafıza",blz:"Blitz",lis:"Dinle ve bul",bld:"Cümle kur"},
+    gScrQ:u=>`«${u}» — İngilizcesi?`,gMemQ:"Eşleri bul",gBldQ:"Cümleyi diz:",gTime:"Süre doldu!",gAgain:"🔊 Tekrar dinle",
+    mem:["Bonk!","Stonks!","Ders çalış!"],camOn:"Kamera açıldı!",camErr:"Kamera izni yok.",
+    wd:[["","Çıkar"],["santa","Noel"],["crown","Taç"],["glasses","Gözlük"],["phones","Kulaklık"]],
+    words:[["apple","elma"],["book","kitap"],["water","su"],["house","ev"],["friend","arkadaş"],["teacher","öğretmen"],["window","pencere"],["happy","mutlu"],["fast","hızlı"],["strong","güçlü"],["city","şehir"],["language","dil"]]},
+  ar:{greet:"مرحبا! أنا ProfAI. الآن نتحدث بالعربية!",secM:"الأوضاع",secC:"التحكم",secL:"اللغة",secA:"الصوت",sw:"تغيير القسم",voice:"الصوت",ai:"AI",hf:"تلقائي",cam:"الكاميرا",on:"مفعّل",off:"مغلق",ready:"جاهز",ph:"اكتب بالإنجليزية أو العربية…",send:"إرسال",mic:"تحدث",listen:"أستمع…",win:"أحسنت! 👍",lose:"حاول مجدداً!",tvF:"صوت: أنثى",tvM:"صوت: ذكر",
+    tracks:[["en","محادثة","الإنجليزية","ممارسة يومية","ابدأ →","#e5232d"],["ielts","امتحان","IELTS Speaking","الأجزاء 1–3","ابدأ →","#1d6ef5"],["chat","دردشة","دردشة حرة","مزاح ومساعدة","ابدأ →","#16a34a"],["games","ألعاب","ألعاب مصغرة","5 ألعاب","العب →","#7c3aed"]],
+    modes:{free:"محادثة",ielts:"Speaking (1–3)",grammar:"القواعد",vocab:"المفردات",chat:"دردشة",games:"ألعاب"},
+    chatFb:["فهمت! استمر.","فكرة رائعة!","كيف كان يومك؟"],
+    hi:"مرحباً! كيف حالك؟",how:"ممتاز شكراً!",
+    gTitle:"مركز الألعاب",gNames:{scr:"ركّب كلمة",mem:"الذاكرة",blz:"بليتز",lis:"اسمع واكتشف",bld:"رتّب جملة"},
+    gScrQ:u=>`«${u}» — بالإنجليزية؟`,gMemQ:"اعثر على الأزواج",gBldQ:"رتّب الجملة:",gTime:"انتهى الوقت!",gAgain:"🔊 أعد الاستماع",
+    mem:["بونك!","رائع!","ادرس!"],camOn:"تم تشغيل الكاميرا!",camErr:"لا يوجد إذن للكاميرا.",
+    wd:[["","إزالة"],["santa","سانتا"],["crown","تاج"],["glasses","نظارات"],["phones","سماعات"]],
+    words:[["apple","تفاحة"],["book","كتاب"],["water","ماء"],["house","منزل"],["friend","صديق"],["teacher","معلم"],["window","نافذة"],["happy","سعيد"],["fast","سريع"],["strong","قوي"],["city","مدينة"],["language","لغة"]]},
+  ko:{greet:"안녕하세요! ProfAI입니다. 이제 한국어로 대화해요!",secM:"모드",secC:"제어",secL:"언어",secA:"음성",sw:"섹션 변경",voice:"음성",ai:"AI",hf:"핸즈프리",cam:"카메라",on:"켜짐",off:"꺼짐",ready:"준비됨",ph:"영어 또는 한국어로 입력…",send:"보내기",mic:"말하기",listen:"듣는 중…",win:"잘했어요! 👍",lose:"다시 해봐요!",tvF:"여성 음성",tvM:"남성 음성",
+    tracks:[["en","회화","영어 회화","실전 연습","시작 →","#e5232d"],["ielts","시험","IELTS Speaking","파트 1–3","시작 →","#1d6ef5"],["chat","채팅","자유 채팅","대화 및 도움","시작 →","#16a34a"],["games","게임","미니 게임","5가지 게임","시작 →","#7c3aed"]],
+    modes:{free:"대화",ielts:"Speaking (1–3)",grammar:"문법",vocab:"어휘",chat:"채팅",games:"게임"},
+    chatFb:["알겠어요! 계속하세요.","좋은 생각!","오늘 어땠어요?"],
+    hi:"안녕하세요! 잘 지내요?",how:"좋아요, 고마워요!",
+    gTitle:"게임 센터",gNames:{scr:"단어 만들기",mem:"기억력",blz:"블리츠",lis:"듣고 찾기",bld:"문장 만들기"},
+    gScrQ:u=>`«${u}» — 영어로?`,gMemQ:"짝 찾기",gBldQ:"순서대로 배열:",gTime:"시간 초과!",gAgain:"🔊 다시 듣기",
+    mem:["봉크!","스톤크스!","공부하세요!"],camOn:"카메라 켜짐!",camErr:"카메라 권한 없음.",
+    wd:[["","벗기"],["santa","산타"],["crown","왕관"],["glasses","안경"],["phones","헤드폰"]],
+    words:[["apple","사과"],["book","책"],["water","물"],["house","집"],["friend","친구"],["teacher","선생님"],["window","창문"],["happy","행복한"],["fast","빠른"],["strong","강한"],["city","도시"],["language","언어"]]},
+  fa:{greet:"سلام! من ProfAI هستم. حالا فارسی صحبت می‌کنیم!",secM:"حالت‌ها",secC:"کنترل",secL:"زبان",secA:"صدا",sw:"تغییر بخش",voice:"صدا",ai:"AI",hf:"خودکار",cam:"دوربین",on:"روشن",off:"خاموش",ready:"آماده",ph:"به انگلیسی یا فارسی بنویسید…",send:"ارسال",mic:"صحبت",listen:"گوش می‌دهم…",win:"آفرین! 👍",lose:"دوباره تلاش کن!",tvF:"صدای زن",tvM:"صدای مرد",
+    tracks:[["en","مکالمه","انگلیسی","تمرین روزانه","شروع →","#e5232d"],["ielts","آزمون","IELTS Speaking","بخش ۱–۳","شروع →","#1d6ef5"],["chat","چت","چت آزاد","شوخی و همراهی","شروع →","#16a34a"],["games","بازی","بازی‌های کوچک","۵ بازی کلمات","بازی →","#7c3aed"]],
+    modes:{free:"مکالمه",ielts:"Speaking (1–3)",grammar:"گرامر",vocab:"واژگان",chat:"چت آزاد",games:"بازی"},
+    chatFb:["متوجه شدم! ادامه بده.","ایده عالی!","امروزت چطور بود؟"],
+    hi:"سلام! چطوری؟",how:"عالی ممنون!",
+    gTitle:"مرکز بازی",gNames:{scr:"کلمه بساز",mem:"حافظه",blz:"بلیتز",lis:"بشنو و پیدا کن",bld:"جمله بساز"},
+    gScrQ:u=>`«${u}» — به انگلیسی؟`,gMemQ:"جفت‌ها را پیدا کن",gBldQ:"جمله را درست بچین:",gTime:"وقت تمام شد!",gAgain:"🔊 دوباره گوش بده",
+    mem:["بنک!","عالی!","درس بخوان!"],camOn:"دوربین وصل شد!",camErr:"اجازه دوربین نیست.",
+    wd:[["","حذف"],["santa","بابانوئل"],["crown","تاج"],["glasses","عینک"],["phones","هدفون"]],
+    words:[["apple","سیب"],["book","کتاب"],["water","آب"],["house","خانه"],["friend","دوست"],["teacher","معلم"],["window","پنجره"],["happy","خوشحال"],["fast","سریع"],["strong","قوی"],["city","شهر"],["language","زبان"]]}
+};
+
+const OUTFITS={
+  "":"",
+  santa:'<path d="M52 152 Q95 72 178 66 Q172 108 242 150 Z" fill="#e5232d"/><rect x="44" y="138" width="208" height="26" rx="13" fill="#fff"/><circle cx="182" cy="66" r="14" fill="#fff"/>',
+  crown:'<path d="M84 152 L96 106 L124 132 L150 96 L176 132 L204 106 L216 152 Z" fill="#ffc61f" stroke="#e29a00" stroke-width="4" stroke-linejoin="round"/>',
+  glasses:'<rect x="78" y="186" width="60" height="42" rx="16" fill="#0b1020"/><rect x="162" y="186" width="60" height="42" rx="16" fill="#0b1020"/><path d="M138 202 Q150 194 162 202" stroke="#0b1020" stroke-width="6" fill="none"/>',
+  phones:'<path d="M40 206 Q40 112 150 112 Q260 112 260 206" fill="none" stroke="#1f2937" stroke-width="12" stroke-linecap="round"/><rect x="18" y="182" width="28" height="52" rx="12" fill="#e11d48"/><rect x="254" y="182" width="28" height="52" rx="12" fill="#e11d48"/>'
+};
+
+const S={lang:localStorage.getItem("profai_lang")||"uz",track:"",mode:"free",voice:true,hf:false,ai:true,server:false,ok:0,bad:0,st:0,lvl:1,msgs:[],cam:null};
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>[...a].sort(()=>Math.random()-.5);
-function flash(ok,lb){const f=$('#flash');f.innerHTML=ok?'<span>👍</span><b>'+(lb||"Zo'r!")+'</b>':'❌';f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop')}
-function sayLine(t,emo){if(S.track==='games')gm(t,emo,1);else bot([[t,'uz']],emo||'happy')}
-/* ---- chat companion ---- */
-const BLAME=/sendan bo'ldi|sendan bo‘ldi|aybdor|menga yaxshi o'rgatmading|o'rgatmading|yaxshi o'rgatmading|sening aybing|ayb senda|your fault|didn't teach me/i;
-const RET=["Nima, mendanmi?! Hoy, men senga shuncha o'rgatdim, o'tolmagan bo'lsang ayb mendamas! Darsda uxlab yotib, gapimni eshitmading! 😤","Ha, endi men aybdormanmi? Hoy tonka, men yonib-yonib tushuntirdim, sen esa telefonga termilding! Ayb o'zingda!","Mendanmi?! Men o'rgatmagan bo'lsam, bu gapni qayerdan topding? Aybni menga ag'darma, o'zingdan ko'r! 😡","Voy-voy-voy, hamma narsa mendan! Men ustozman, sehrgar emas! Quloqni ochib o'tirsang, o'rganarding!","Aybni menga ag'darma! Takrorlab-takrorlab charchadim, sen 'hmm' deb o'tirding. Endi qaytadan boshlaymiz, bu safar eshit! 😤","Sen aybdor emasmisan?! Uyga vazifa qani? Lug'at qani? Avval o'zingga qara, keyin ustozdan gila qil! 🙄","Ha-ha, mendan bo'lsin! Men sening o'rningga uxlab, o'rningga yeb, o'rningga dars qilishim kerakmidi?! 😤"];
-const CHI=["HOY bilimdon olifta nega gapirmay qo'yding!","Jim o'tirgan odam til o'rganmaydi. Gapir, zerikib ketdim! 😤","Mening bir g'oyam bor: har kuni 10 ta yangi so'z yodla va kechqurun ularni baland ovozda ayt. Sen ham biror g'oya ayt!","Hoy, tirikmisan? Bugun nima qilding o'zi, bir gapirib ber!","Bilasanmi, men sening ahvolingni bilmoqchiman. Kayfiyating qanday, charchamadingmi?","Ehh, men bu yerda bir o'zim gaplashib o'tiribman... Ingliz tilida bitta gap ayt, tinglayman! 🙄"];
-let ci=0,ri=-1;
-function chatIdle(){const off=()=>{const t=CHI[ci++%CHI.length];bot([[t,'uz']],ci===1?'angry':'happy')};if(brainOn()&&ci>0)brainReply(null,{idle:true}).catch(off);else off()}
-/* ---- games ---- */
-const WORDS=[["apple","olma"],["book","kitob"],["water","suv"],["house","uy"],["friend","do'st"],["teacher","o'qituvchi"],["window","deraza"],["happy","xursand"],["fast","tez"],["strong","kuchli"],["city","shahar"],["music","musiqa"],["market","bozor"],["sleep","uxlamoq"],["winter","qish"],["breakfast","nonushta"],["mountain","tog'"],["language","til"],["success","muvaffaqiyat"],["dinner","kechki ovqat"]];
-const SENT=["I like to drink green tea","She goes to school every day","We are learning English together","They played football yesterday","My brother works in a big company","He has lived here for five years","Could you help me with my homework","The weather is beautiful today"];
-function gm(t,emo,sp){$('#gmsg').textContent=t;if(sp){holdEmo=emo||null;say(t,'uz')}else if(emo){setEmo(emo);setTimeout(()=>setEmo('idle'),1500)}}
-function gwin(t){flash(true,BRK[NL().c]||'Barakalla!');S.ok++;S.st++;renderStats();gm(t||((BRK[NL().c]||'Barakalla!')+' 👍'),'love',1)}
-function glose(t){flash(false);S.bad++;S.st=0;renderStats();gm(t,'angry',1)}
-const GAMES=[['scr','🔤',"So'z tuz","Harflardan inglizcha so'z yig'"],['mem','🧠','Xotira',"Inglizcha ↔ o'zbekcha juftini top"],['blz','⚡','Blitz',"7 soniyada tarjimani tanla"],['lis','🎧','Eshit va top','ProfAI aytadi, sen topasan'],['bld','🧩',"Gap yig'","So'zlardan to'g'ri gap tuz"]];
-const GI={scr:'<svg viewBox="0 0 64 64"><rect x="5" y="16" width="26" height="30" rx="8" fill="#ffd84a" transform="rotate(-9 18 31)"/><rect x="33" y="20" width="26" height="30" rx="8" fill="#ff7ab6" transform="rotate(8 46 35)"/><text x="18" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="#3b2a00" transform="rotate(-9 18 31)" font-family="Trebuchet MS,sans-serif">A</text><text x="46" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" transform="rotate(8 46 35)" font-family="Trebuchet MS,sans-serif">Z</text></svg>',
-mem:'<svg viewBox="0 0 64 64"><rect x="6" y="12" width="28" height="38" rx="8" fill="#7dd3fc" transform="rotate(-8 20 31)"/><rect x="30" y="14" width="28" height="38" rx="8" fill="#fff" transform="rotate(8 44 33)"/><text x="20" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#0b4fcc" transform="rotate(-8 20 31)" font-family="Trebuchet MS,sans-serif">?</text><path d="M37 33l5 6 9-11" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 44 33)"/></svg>',
-blz:'<svg viewBox="0 0 64 64"><defs><linearGradient id="gb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff176"/><stop offset="1" stop-color="#ff9800"/></linearGradient></defs><path d="M37 4 14 36h14l-5 24 27-34H35z" fill="url(#gb1)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>',
-lis:'<svg viewBox="0 0 64 64"><path d="M12 38V32a20 20 0 0 1 40 0v6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="7" y="36" width="12" height="20" rx="6" fill="#ff5ea8"/><rect x="45" y="36" width="12" height="20" rx="6" fill="#ff5ea8"/><path d="M27 26q5 6 0 12M33 22q8 10 0 20" fill="none" stroke="#ffd84a" stroke-width="3.5" stroke-linecap="round"/></svg>',
-bld:'<svg viewBox="0 0 64 64"><path d="M8 20h16a6 6 0 1 1 12 0h16v14a6 6 0 1 0 0 12v10H36a6 6 0 1 0-12 0H8z" fill="#34d399" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>'};
-function gMenu(){stopAll();$('#gstage').innerHTML='<div class="gh"><h2>O\'yin markazi</h2><p>Tanla, g\'alaba qozon, har g\'alabaga 👍</p></div><div class="gg">'+GAMES.map(g=>`<button class="gc" data-g="${g[0]}"><i>${GI[g[0]]||g[1]}</i><b>${g[2]}</b><small>${g[3]}</small></button>`).join('')+'</div>';gm("Qani, qaysi o'yinni o'ynaymiz? Men tepada kuzatib turaman, har g'alabaga 👍 beraman!",'happy',1);$('#gstage').querySelectorAll('.gc').forEach(b=>b.onclick=()=>({scr:gScr,mem:gMem,blz:()=>gBlz(0),lis:()=>gBlz(1),bld:gBld})[b.dataset.g]())}
-function gScr(){let n=0;const st=$('#gstage'),step=()=>{if(n>=5){gwin("Besh so'zni ham topding! Sen chempionsan!");return setTimeout(gMenu,3500)}const[e,u]=rnd(WORDS);let ls=shuf(e.split(''));if(ls.join('')===e)ls.reverse();let cur='';st.innerHTML=`<div class="gx"><button class="gb" id="gx">←</button><span>${n}/5</span></div><div class="gt">"${u}" — inglizchasi?</div><div class="ans">&nbsp;</div><div class="tl">${ls.map(c=>`<button>${c}</button>`).join('')}</div>`;$('#gx').onclick=gMenu;const an=st.querySelector('.ans');st.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;cur+=b.textContent;an.textContent=cur;if(cur.length===e.length){if(cur===e){n++;gwin();setTimeout(step,1900)}else{glose("Yo'q, bu emas! Qaytadan urin.");setTimeout(step,1900)}}})};step()}
-function gMem(){const ps=shuf(WORDS).slice(0,6),cs=shuf(ps.flatMap(([e,u],i)=>[{t:e,i},{t:u,i}])),st=$('#gstage');let open=[],done=0,lock=false;st.innerHTML=`<div class="gx"><button class="gb" id="gx">←</button><span>Juftlarni top</span></div><div class="mg">${cs.map((c,k)=>`<button data-k="${k}">?</button>`).join('')}</div>`;$('#gx').onclick=gMenu;
- st.querySelectorAll('.mg button').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('on'))return;const c=cs[b.dataset.k];b.textContent=c.t;b.classList.add('on');open.push([b,c]);if(open.length===2){lock=true;const[[b1,c1],[b2,c2]]=open;if(c1.i===c2.i){b1.classList.add('ok');b2.classList.add('ok');done++;open=[];lock=false;if(done===6){gwin("Barakalla! Hammasini topding!");setTimeout(gMenu,3500)}else gm("Zo'r juft!",'happy')}else{gm("Yo'q, diqqat bilan!",'confused');setTimeout(()=>{[b1,b2].forEach(x=>{x.textContent='?';x.classList.remove('on')});open=[];lock=false},800)}}})}
-function gBlz(au){let q=0,sc=0,tm=null;const st=$('#gstage'),step=()=>{clearInterval(tm);if(q>=8){if(sc>=6)gwin(`Barakalla! ${sc}/8, zo'r natija!`);else glose(`${sc}/8 xolos. Qaytadan urin, bo'ladi!`);return setTimeout(gMenu,3500)}q++;const w=rnd(WORDS),opts=shuf([w,...shuf(WORDS.filter(x=>x!==w)).slice(0,3)]);
- st.innerHTML=`<div class="gx"><button class="gb" id="gx">←</button><span>${q}/8 · ✔ ${sc}</span></div><div class="gt">${au?'<button class="gb" id="gp">🔊 Qayta eshit</button>':'<b class="big">'+w[0]+'</b>'}</div><div class="bar"><i></i></div><div class="op">${opts.map((o,k)=>`<button data-k="${k}">${au?o[0]:o[1]}</button>`).join('')}</div>`;$('#gx').onclick=()=>{clearInterval(tm);gMenu()};if(au){say(w[0],'en',.8);$('#gp').onclick=()=>say(w[0],'en',.8)}
- const bar=st.querySelector('.bar i');let t=7000;tm=setInterval(()=>{t-=100;bar.style.width=t/70+'%';if(t<=0){clearInterval(tm);glose("Vaqt tugadi! Tezroq bo'l!");setTimeout(step,1700)}},100);
- st.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{clearInterval(tm);const ok=opts[b.dataset.k]===w;b.classList.add(ok?'ok':'no');st.querySelectorAll('.op button').forEach(x=>x.disabled=true);if(ok){sc++;gwin()}else glose("Voy, noto'g'ri!");setTimeout(step,1700)})};step()}
-function gBld(){let n=0;const st=$('#gstage'),step=()=>{if(n>=4){gwin("To'rttasini ham to'g'ri yig'ding!");return setTimeout(gMenu,3500)}const s=rnd(SENT),ws=s.split(' ');let cur=[];st.innerHTML=`<div class="gx"><button class="gb" id="gx">←</button><span>${n}/4</span></div><div class="gt">Gapni to'g'ri tartibda yig':</div><div class="ans">&nbsp;</div><div class="tl">${shuf(ws).map(w=>`<button>${w}</button>`).join('')}</div>`;$('#gx').onclick=gMenu;const an=st.querySelector('.ans');
- st.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;cur.push(b.textContent);an.textContent=cur.join(' ');if(cur.length===ws.length){if(cur.join(' ')===s){n++;gwin();setTimeout(step,3400)}else{glose("Tartib noto'g'ri, qaytadan!");setTimeout(step,1900)}}})};step()}
-/* ---- wardrobe ---- */
-const OUT={santa:{n:"Qorbobo qalpog'i",bg:'#e8f4ff 0%,#8ec5ff 45%,#2d6fd6 100%',fx:'❄️',say:"Ho-ho-ho! Yangi yil muborak! Sovg'a o'rniga bugun yangi so'zlar beraman! 🎅",svg:'<path d="M84 142Q104 72 178 66Q170 98 216 142Z" fill="#e5232d"/><rect x="70" y="130" width="160" height="28" rx="14" fill="#fff"/><circle cx="182" cy="66" r="14" fill="#fff"/>'},
-doppi:{n:"Do'ppi",bg:'#eaffd9 0%,#9be26b 50%,#2f9e44 100%',fx:'🌸',say:"Navro'z muborak! Sumalak qani?! Do'ppi kiydim, endi professorman! 🌱",svg:'<path d="M88 152L98 116Q150 92 202 116L212 152Z" fill="#101827"/><path d="M104 140Q150 118 196 140" fill="none" stroke="#fff" stroke-width="3"/><path d="M118 132q8-14 16 0q-8 8-16 0zM166 132q8-14 16 0q-8 8-16 0zM142 124q8-14 16 0q-8 8-16 0z" fill="#fff"/><rect x="88" y="146" width="124" height="9" fill="#fff" opacity=".9"/>'},
-straw:{n:'Shlyapa',bg:'#fff3b0 0%,#ffc247 50%,#ff8a1f 100%',fx:'☀️',say:"Yoz keldi! Shlyapa bor, lekin dars ham bor. Hech qayoqqa qochma! 😄",svg:'<ellipse cx="150" cy="152" rx="124" ry="18" fill="#f2c56b" stroke="#c98f2b" stroke-width="3"/><path d="M92 150Q92 98 150 98Q208 98 208 150Z" fill="#f6d27f" stroke="#c98f2b" stroke-width="3"/><rect x="94" y="130" width="112" height="13" fill="#e5232d"/>'},
-glasses:{n:"Ko'zoynak",bg:'#9ff0ff 0%,#2cc4e8 50%,#0a7bbf 100%',fx:'🌴',say:"Deal with it! 😎 Sovuq ustoz keldi, hamma o'rnidan tursin!",svg:'<g class="ew"><rect x="72" y="184" width="64" height="44" rx="18" fill="#0b0f1a"/><rect x="164" y="184" width="64" height="44" rx="18" fill="#0b0f1a"/><path d="M136 198Q150 190 164 198" stroke="#0b0f1a" stroke-width="7" fill="none"/><path d="M84 194l16-6M176 194l16-6" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g>'},
-vampire:{n:'Vampir',bg:'#5a1a4a 0%,#2a0f33 55%,#0b0414 100%',fx:'🦇',say:"Mu-ha-ha... Bugun faqat grammatika qonini ichaman! 🧛",svg:'<path d="M30 156Q150 74 270 156Q214 124 150 130Q86 124 30 156Z" fill="#0b0b12"/><path d="M137 223l4 12 4-12zM155 223l4 12 4-12z" fill="#fff" stroke="#9aa" stroke-width=".6"/><path d="M14 176L52 156 46 236Z" fill="#171726"/><path d="M286 176L248 156 254 236Z" fill="#171726"/>'},
-pumpkin:{n:"Qo'rqinchli qovoqlar",bg:'#ffb347 0%,#e8590c 50%,#3a1500 100%',fx:'🎃',say:"Trick or treat?! Treat: beshta yangi so'z! 🎃",svg:'<g transform="translate(80 128)"><rect x="-4" y="-34" width="8" height="12" rx="3" fill="#2f9e44"/><ellipse rx="32" ry="26" fill="#ff7a00" stroke="#c24e00" stroke-width="3"/><path d="M-14 -12l9 9h-18zM14 -12l-9 9h18zM-17 8l8-5 8 6 8-6 8 5" fill="#ffd84a" stroke="#ffd84a" stroke-width="2"/></g><g transform="translate(220 128)"><rect x="-4" y="-34" width="8" height="12" rx="3" fill="#2f9e44"/><ellipse rx="32" ry="26" fill="#ff7a00" stroke="#c24e00" stroke-width="3"/><path d="M-14 -12l9 9h-18zM14 -12l-9 9h18zM-17 8l8-5 8 6 8-6 8 5" fill="#ffd84a" stroke="#ffd84a" stroke-width="2"/></g>'},
-zombie:{n:'Zombi',bg:'#b8e986 0%,#3f7d2a 50%,#0f2412 100%',fx:'💀',say:"Miyaaa... ingliz tili miyani yeydi... Aaaa! 🧟",svg:'<rect x="20" y="150" width="260" height="126" rx="63" fill="#7bc96f" opacity=".5"/><path d="M58 150Q70 124 86 146Q96 120 112 148Q124 126 138 150" fill="#3f7d2a"/><rect x="168" y="160" width="42" height="16" rx="3" fill="#e6d5a8" transform="rotate(-8 189 168)"/><path d="M178 163v10M190 161v10M202 159v10" stroke="#8a7a4a" stroke-width="2"/><path d="M60 236l14-8M64 244l14-8M222 170l12 8" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>'},
-crown:{n:'Toj',bg:'#e0c3ff 0%,#9b5cff 55%,#3b1a8f 100%',fx:'✨',say:"Ta'zim qiling! Ingliz tilining shohi keldi! 👑",svg:'<path d="M90 154L98 108L124 134L150 98L176 134L202 108L210 154Z" fill="#ffc61f" stroke="#e29a00" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="130" r="6" fill="#e5232d"/><circle cx="108" cy="140" r="4" fill="#3b82f6"/><circle cx="192" cy="140" r="4" fill="#22c55e"/>'},
-party:{n:'Bayram qalpoq',bg:'#ffd1f0 0%,#ff6bb5 55%,#7b2cff 100%',fx:'🎉',say:"Bayram! Bugun dars bo'lsa ham bir quvonib olamiz! 🎉",svg:'<path d="M116 154L156 70L196 154Z" fill="#ff5ea8"/><path d="M130 130l36-8M138 108l24-6" stroke="#ffd84a" stroke-width="6" stroke-linecap="round"/><circle cx="156" cy="68" r="10" fill="#ffd84a"/><circle cx="142" cy="142" r="4" fill="#7b2cff"/><circle cx="172" cy="140" r="4" fill="#22c55e"/>'},
-phones:{n:'Quloqchin',bg:'#a8fff0 0%,#14b8a6 55%,#0b4f55 100%',fx:'🎵',say:"Musiqa ostida ingliz tili, eng zo'r usul! 🎧",svg:'<path d="M44 206Q44 116 150 116Q256 116 256 206" fill="none" stroke="#1f2937" stroke-width="12" stroke-linecap="round"/><rect x="18" y="186" width="30" height="54" rx="13" fill="#e11d48"/><rect x="252" y="186" width="30" height="54" rx="13" fill="#e11d48"/>'},
-grad:{n:'Bitiruvchi',bg:'#cfd8ff 0%,#4a63c9 55%,#14204f 100%',fx:'🎓',say:"Tez orada ingliz tili bo'yicha professor bo'laman! 🎓",svg:'<path d="M76 134L150 106L224 134L150 160Z" fill="#111827"/><path d="M110 146v22Q150 188 190 168v-22" fill="#1f2937"/><path d="M224 134v34" stroke="#ffc61f" stroke-width="4"/><circle cx="224" cy="170" r="6" fill="#ffc61f"/>'}};
-const HAL=['vampire','pumpkin','zombie'];
-function autoOutfit(){const d=new Date(),m=d.getMonth()+1,day=d.getDate();if(m===12||(m===1&&day<=10))return'santa';if(m===3&&day>=14&&day<=28)return'doppi';if((m===10&&day>=24)||(m===11&&day<=1))return HAL[Math.floor(Date.now()/25000)%3];if(m>=6&&m<=8)return Math.floor(Date.now()/60000)%2?'glasses':'straw';return''}
-try{S.outfit=localStorage.getItem('ief_outfit')||'auto'}catch(e){S.outfit='auto'}
-function fx(em){const c=$('#fx');c.innerHTML='';if(!em)return;for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fxi';s.textContent=em;s.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*18}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;c.append(s)}}
-let lastOut='x';
-function applyOutfit(talk){const id=S.outfit==='auto'?autoOutfit():(S.outfit||''),o=OUT[id];if(id===lastOut&&!talk)return;lastOut=id;$('#outfit').innerHTML=o?o.svg:'';if(o){document.body.dataset.outfit=id;document.body.style.setProperty('--ob','radial-gradient(120% 80% at 50% 28%,'+o.bg+')')}else delete document.body.dataset.outfit;fx(o?o.fx:'');if(talk&&o&&S.go){sayLine(o.say,'happy');meme()}}
-function buildWP(){const wp=$('#wp');wp.innerHTML=[['auto','🎉','Avto (bayramga qarab)'],['','🚫','Yechish']].map(([id,ic,nm])=>`<button class="wt" data-o="${id}"><i>${ic}</i><span>${nm}</span></button>`).join('')+Object.entries(OUT).map(([id,o])=>`<button class="wt" data-o="${id}"><svg viewBox="10 56 280 230"><rect x="20" y="150" width="260" height="126" rx="63" fill="#fff" stroke="#9db7e8" stroke-width="10"/>${o.svg}</svg><span>${o.n}</span></button>`).join('');
- wp.querySelectorAll('.wt').forEach(b=>b.onclick=()=>{S.outfit=b.dataset.o;try{localStorage.setItem('ief_outfit',S.outfit)}catch(e){}wp.classList.remove('open');applyOutfit(true)})}
-const MEM=["Bonk! 🔨 Ingliz tili qamoqxonasiga!","Stonks 📈 Lug'at ko'paydi!","Deal with it 😎","Hmm... sus 🤨","Men rasmiy sovuq odamman, tegma! 🥶","Nega bosyapsan?! Dars qil! 😤","Oh no, cringe... 😬"];
-function meme(l){const c=$('#m'),a=rnd(['mj','ms','mw']);c.classList.remove('mj','ms','mw');void c.getBoundingClientRect();c.classList.add(a);setTimeout(()=>c.classList.remove(a),1000);if(l)sayLine(rnd(MEM),'happy')}
-$('#m').onclick=()=>{if(S.go)meme(1)};
-$('#wd').onclick=e=>{e.stopPropagation();$('#wp').classList.toggle('open')};
-buildWP();setInterval(()=>{if(S.outfit==='auto')applyOutfit(false)},25000);applyOutfit(false);
-/* ---- camera ---- */
-let camS=null,camT=null,camBusy=false,camWarn=false;
-const CAMP="You are ProfAI, a funny, strict English teacher who can SEE the student through their webcam, like a YouTuber reacting live. React to what the student is doing RIGHT NOW in ONE short Uzbek sentence (max 18 words), in character. Examples: eating -> \"Osh bo'lsin!\" or a playful scolding for chewing while studying; phone in hand -> tease them back to the lesson; yawning or sleepy -> wake them up; studying well -> praise. Be playful and never cruel; do not comment on looks, body, age or race; do not identify anyone. If nothing is notable, reply with exactly SKIP. Output only the sentence.";
-async function callVision(b64){const c=brainCfg;let r,j;if(c.p==='gemini'){r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(c.m)+':generateContent?key='+encodeURIComponent(c.key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:camp()+' Current mode: '+(MODES[S.mode]||S.mode)},{inline_data:{mime_type:'image/jpeg',data:b64}}]}]})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return(j.candidates[0].content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('')}
- r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:c.m,max_tokens:200,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:camp()}]}]})});j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);return j.content.map(p=>p.text||'').join('')}
-async function camTick(){if(!camS||camBusy||speaking||Q.length||listening||document.body.dataset.st!=='idle'||!brainOn())return;camBusy=true;try{const v=$('#cv');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=320;c.height=Math.round(320*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);const t=(await callVision(c.toDataURL('image/jpeg',.6).split(',')[1])).trim();if(t&&!/^SKIP/i.test(t)){lastAct=Date.now();sayLine(t.slice(0,300),/dars|chayn|telefon|uxl|esna/i.test(t)?'angry':'happy')}}catch(e){if(!camWarn){camWarn=true;banner('Kamera tahlili xatosi: '+errUz(e))}}finally{camBusy=false}}
-async function camStart(){try{camS=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});const v=$('#cv');v.srcObject=camS;await v.play();$('#cvw').classList.add('on');camT=setInterval(camTick,22000);setTimeout(camTick,6000);$('#cam').textContent="📷 Kamera: yoqilgan";$('#cam').className='on';if(!brainOn())banner("Kamera ochildi, lekin ProfAI ko'rishi uchun AI miyani ulang (uch nuqta, AI brain).")}catch(e){camS=null;banner('Kamera ochilmadi: '+(e&&e.name==='NotAllowedError'?'ruxsat berilmadi':(e&&e.message)||e))}}
-function camStop(){clearInterval(camT);if(camS)camS.getTracks().forEach(t=>t.stop());camS=null;$('#cvw').classList.remove('on');$('#cam').textContent="📷 Kamera: o'chiq";$('#cam').className=''}
-$('#cam').onclick=()=>{$('#menu').classList.remove('open');if(camS)camStop();else $('#cd').classList.add('open')};
-$('#cy').onclick=()=>{$('#cd').classList.remove('open');camStart()};$('#cn').onclick=()=>$('#cd').classList.remove('open');
-/* ---- idle loop (chat: 30s, others: slower) ---- */
-setInterval(()=>{if(!S.go||speaking||Q.length||listening||document.body.dataset.st!=='idle'||$('#start').style.display==='grid')return;
- if(S.track==='chat'&&S.mode==='chat'){if(Date.now()-lastAct>30000){lastAct=Date.now();chatIdle()}return}
- if(S.track==='games')return;if(nudges<2&&Date.now()-lastAct>75000)bot([[RT.idle[nudges++%RT.idle.length],'uz']],'idle')},5000);
- 
-/* ================= v8: native-language selector (8 languages) ================= */
-const LANGS=[{c:'uz',n:"O'zbekcha",en:'Uzbek',rc:'uz-UZ',tl:'uz'},{c:'kk',n:'Қазақша',en:'Kazakh',rc:'kk-KZ',tl:'kk'},{c:'ru',n:'Русский',en:'Russian',rc:'ru-RU',tl:'ru'},{c:'ky',n:'Кыргызча',en:'Kyrgyz',rc:'ky-KG',tl:'ky'},{c:'tr',n:'Türkçe',en:'Turkish',rc:'tr-TR',tl:'tr'},{c:'ar',n:'العربية',en:'Arabic',rc:'ar-SA',tl:'ar'},{c:'ko',n:'한국어',en:'Korean',rc:'ko-KR',tl:'ko'},{c:'fa',n:'فارسی',en:'Persian',rc:'fa-IR',tl:'fa'}];
-const FL={uz:'<rect width="26" height="18" fill="#fff"/><rect width="26" height="5.6" fill="#0099b5"/><rect y="12.4" width="26" height="5.6" fill="#1eb53a"/><rect y="5.6" width="26" height=".8" fill="#ce1126"/><rect y="11.6" width="26" height=".8" fill="#ce1126"/><circle cx="4.5" cy="2.9" r="1.6" fill="#fff"/>',kk:'<rect width="26" height="18" fill="#00afca"/><circle cx="13" cy="8" r="3.4" fill="#fec50c"/><path d="M5 14h16" stroke="#fec50c" stroke-width="1"/>',ru:'<rect width="26" height="6" fill="#fff"/><rect y="6" width="26" height="6" fill="#0039a6"/><rect y="12" width="26" height="6" fill="#d52b1e"/>',ky:'<rect width="26" height="18" fill="#e8112d"/><circle cx="13" cy="9" r="4.4" fill="#ffef00"/><circle cx="13" cy="9" r="2.4" fill="#e8112d"/>',tr:'<rect width="26" height="18" fill="#e30a17"/><circle cx="10" cy="9" r="4.6" fill="#fff"/><circle cx="11.5" cy="9" r="3.7" fill="#e30a17"/><circle cx="15.5" cy="9" r="1.2" fill="#fff"/>',ar:'<rect width="26" height="18" fill="#006c35"/><rect x="5" y="7.6" width="16" height="2" rx="1" fill="#fff"/>',ko:'<rect width="26" height="18" fill="#fff"/><circle cx="13" cy="9" r="4" fill="#cd2e3a"/><path d="M9 9a4 4 0 0 0 8 0a2 2 0 0 0-4 0a2 2 0 0 1-4 0z" fill="#0047a0"/>',fa:'<rect width="26" height="6" fill="#239f40"/><rect y="6" width="26" height="6" fill="#fff"/><rect y="12" width="26" height="6" fill="#da0000"/>'};
-const flag=c=>`<svg viewBox="0 0 26 18" aria-hidden="true">${FL[c]}</svg>`;
-const LAB={uz:'Labbay! 😊',kk:'Иә, тыңдап тұрмын! 😊',ru:'Да, слушаю! 😊',ky:'Ооба, угуп жатам! 😊',tr:'Buyurun, dinliyorum! 😊',ar:'لبيك! 😊',ko:'네, 듣고 있어요! 😊',fa:'بله، گوش می‌دهم! 😊'};
-const BRK={uz:'Barakalla!',kk:'Жарайсың!',ru:'Молодец!',ky:'Азамат!',tr:'Aferin!',ar:'أحسنت!',ko:'잘했어요!',fa:'آفرین!'};
-let LG0=null;try{LG0=localStorage.getItem('ief_lang')}catch(e){}
-S.lang=LANGS.some(x=>x.c===LG0)?LG0:'uz';
-const NL=()=>LANGS.find(x=>x.c===S.lang)||LANGS[0];
-const uzStyle=()=>NL().c==='uz'?STY.uz:'natural and clear like a professional teacher: correct standard '+NL().en+' pronunciation, steady moderate pace';
-const camp=()=>CAMP.replace(/Uzbek/g,NL().en);
-const SYSL=()=>{const L=NL();return L.c==='uz'?SYS:SYS+`\nNATIVE LANGUAGE OVERRIDE: the student's native language is ${L.en} (${L.n}), not Uzbek. Everywhere above that says Uzbek, use ${L.en} instead: explanations, correction rules, humour and teasing, chat-companion talk, greetings, band explanations, and your answer to the wake word (reply "${LAB[L.c]}" first when the student calls you ProfAI). Keep the l="uz" tag for these native-language parts (the app uses it to mean "native language") and l="en" for English. Write fluent, natural ${L.en} in its normal script, like an educated native speaker: correct grammar, natural idioms, no word-for-word translation from Uzbek or English. The student's speech recognition is set to ${L.rc} when they speak ${L.en}.`};
-function setLang(c){S.lang=c;try{localStorage.setItem('ief_lang',c)}catch(e){}const L=NL(),o=$('#rl').options[1];o.value=L.rc;o.textContent='I speak: '+L.en;$('#lgb').innerHTML=flag(L.c)+'<span>'+L.n+'</span><i>▾</i>';$('#lgl').querySelectorAll('.lo').forEach(b=>b.classList.toggle('on',b.dataset.c===c));$('#lgl').classList.remove('open');S.msgs=[]}
-$('#lgl').innerHTML=LANGS.map(l=>`<button class="lo" data-c="${l.c}">${flag(l.c)}<span>${l.n}</span></button>`).join('')+'<div id="lgn">ProfAI sizning tilingizda ravon gaplashishi uchun AI miyani ulang (menyu, AI brain). / Connect the AI brain so ProfAI can speak your language fluently.</div>';
-$('#lgl').querySelectorAll('.lo').forEach(b=>b.onclick=()=>setLang(b.dataset.c));
-$('#lgb').onclick=e=>{e.stopPropagation();$('#lgl').classList.toggle('open')};
-document.addEventListener('click',e=>{if(!e.target.closest('#lg'))$('#lgl').classList.remove('open')});
-setLang(S.lang);
- 
-</script></body></html>
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const tt=()=>T[S.lang]||T.uz;
+const L=()=>LANGS.find(x=>x.c===S.lang)||LANGS[0];
+
+function banner(m){const b=$("#banner");b.textContent=m;b.style.display="block";clearTimeout(b._t);b._t=setTimeout(()=>b.style.display="none",4000)}
+function wave(){const m=$("#botSvg");m.classList.remove("wave");void m.getBoundingClientRect();m.classList.add("wave")}
+
+let curAudio=null;
+function stopSpeech(){if(curAudio){try{curAudio.pause()}catch{}curAudio=null}if("speechSynthesis"in window)speechSynthesis.cancel()}
+function speak(text,code){
+  if(!S.voice||!text)return;stopSpeech();
+  const langCode=code==="en"?"en":S.lang,bcp=langCode==="en"?"en-US":L().bcp,g=$("#vg").value==="m"?"m":"f";
+  if(S.server){
+    const a=new Audio(`/api/profai/speech?lang=${encodeURIComponent(langCode)}&gender=${g}&q=${encodeURIComponent(text.slice(0,280))}`);
+    curAudio=a;a.onerror=()=>bSpeak(text,bcp);a.play().catch(()=>bSpeak(text,bcp));
+  }else bSpeak(text,bcp);
+}
+function bSpeak(text,bcp){
+  if(!("speechSynthesis"in window))return;
+  const u=new SpeechSynthesisUtterance(text),p=bcp.slice(0,2),vs=speechSynthesis.getVoices(),hit=vs.find(v=>v.lang.toLowerCase().startsWith(p));
+  if(hit){u.voice=hit;u.lang=hit.lang}else u.lang=bcp;
+  u.rate=0.96;u.pitch=$("#vg").value==="m"?0.95:1.03;speechSynthesis.speak(u);
+}
+
+function render(){
+  const d=tt(),l=L(),rtl=S.lang==="ar"||S.lang==="fa";
+  document.documentElement.dir=rtl?"rtl":"ltr";document.documentElement.lang=S.lang;
+  $("#lgBtn").textContent=`${l.f} ${l.n} ▾`;
+  $("#lblModes").textContent=d.secM;$("#lblCtrl").textContent=d.secC;$("#lblLang").textContent=d.secL;$("#lblAudio").textContent=d.secA;
+  $("#swBtn").textContent="↩ "+d.sw;$("#in").placeholder=d.ph;$("#send").textContent=d.send;$("#micBtn").textContent="🎤 "+d.mic;$("#pill").textContent=d.ready;
+  $("#vg").options[0].textContent=d.tvF;$("#vg").options[1].textContent=d.tvM;
+  $("#statBox").innerHTML=`<div class="stat-row"><span><span class="sp ok">✓ ${S.ok}</span> <span class="sp bad">✗ ${S.bad}</span></span><span class="sp lv">Lv ${S.lvl}</span></div><div class="stat-row" style="font-size:.78rem;opacity:.8">🔥 x${S.st}</div>`;
+  const qb=(id,ic,nm,on,val)=>{const el=$(id);el.className="qbtn"+(on?" on":"");el.innerHTML=`<span>${ic} ${nm}</span><small>${val}</small>`};
+  qb("#vb",S.voice?"🔊":"🔇",d.voice,S.voice,S.voice?d.on:d.off);
+  qb("#br","🧠",d.ai,S.server&&S.ai,S.server&&S.ai?"Gemini AI":d.off);
+  qb("#hf","🎙",d.hf,S.hf,S.hf?d.on:d.off);
+  qb("#cam","📷",d.cam,!!S.cam,S.cam?d.on:d.off);
+  $("#lgList").innerHTML=LANGS.map(x=>`<button class="lo${x.c===S.lang?" on":""}" data-c="${x.c}">${x.f} ${x.n}</button>`).join("");
+  $("#lchips").innerHTML=LANGS.map(x=>`<button class="lchip${x.c===S.lang?" on":""}" data-c="${x.c}">${x.s}</button>`).join("");
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>setLang(b.dataset.c));
+  $("#start").innerHTML=d.tracks.map(t=>`<button class="tcard" data-t="${t[0]}" style="--c:${t[5]}"><small>${t[1]}</small><b>${t[2]}</b><p>${t[3]}</p><span class="cta">${t[4]}</span></button>`).join("");
+  document.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>openTrack(b.dataset.t));
+  $("#modeList").innerHTML=Object.entries(d.modes).map(([k,v])=>`<button class="mchip${S.mode===k?" on":""}" data-m="${k}">${v}</button>`).join("");
+  document.querySelectorAll(".mchip").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;$("#menu").classList.remove("open");openMode(b.dataset.m)});
+  $("#wdPop").innerHTML=d.wd.map(([k,n])=>`<button data-o="${k}">${n}</button>`).join("");
+  $("#wdPop").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#outfit").innerHTML=OUTFITS[b.dataset.o]||"";$("#wdPop").classList.remove("open");wave()});
+}
+
+function setLang(c){
+  S.lang=c;localStorage.setItem("profai_lang",c);S.msgs=[];
+  $("#lgList").classList.remove("open");render();wave();speak(tt().greet,"nat");banner("🔊 "+tt().greet);
+  if(S.mode==="games"&&$("#games").classList.contains("on"))showGameMenu();
+}
+function addMsg(cls,text,fb=""){const c=$("#chat"),el=document.createElement("div");el.className="msg "+cls;el.innerHTML=esc(text)+fb;c.appendChild(el);c.scrollTop=c.scrollHeight}
+function openTrack(t){S.track=t;$("#start").style.display="none";$("#work").classList.add("on");openMode(t==="ielts"?"ielts":t==="chat"?"chat":t==="games"?"games":"free")}
+function openMode(m){
+  S.mode=m;render();const isG=m==="games";
+  $("#chat").style.display=isG?"none":"flex";$("#form").style.display=isG?"none":"flex";$("#games").classList.toggle("on",isG);
+  if(isG)return showGameMenu();
+  $("#chat").innerHTML="";S.msgs=[];
+  if(S.server&&S.ai)return askServer("",true);
+  const msg=m==="chat"?tt().hi:m==="ielts"?"Part 1: Do you work or study? Give me 2-3 sentences!":m==="vocab"?`New word: "${tt().words[0][0]}" = ${tt().words[0][1]}. Make a sentence!`:m==="grammar"?"Choose the right word: She ___ (go/goes) to school every day.":"Hey! Tell me about your day in English!";
+  addMsg("bot",msg);speak(msg,m==="chat"?"nat":"en");
+}
+
+function captureFrame(){
+  if(!S.cam)return null;const v=$("#camVid");if(!v.videoWidth)return null;
+  const cv=document.createElement("canvas");cv.width=420;cv.height=Math.round(420*v.videoHeight/v.videoWidth);
+  cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);return cv.toDataURL("image/jpeg",.7).split(",")[1];
+}
+async function askServer(text,isStart=false){
+  try{
+    const r=await fetch("/api/profai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,track:S.track,mode:S.mode,level:S.lvl,ok:S.ok,bad:S.bad,streak:S.st,lang:S.lang,history:S.msgs.slice(-8),imageBase64:captureFrame()||undefined,isStart})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+    if(text)S.msgs.push({role:"user",content:text});
+    const reply=(j.parts||[]).map(p=>p.t).join(" ");S.msgs.push({role:"assistant",content:reply});
+    const fb=(j.corrections||[]).map(c=>`<div class="fbcard"><div class="w">❌ ${esc(c.said)}</div><div class="g">✅ ${esc(c.fixed)}</div><div>💡 ${esc(c.uz||"")}</div></div>`).join("");
+    if(j.wave)wave();addMsg("bot",reply,fb);speak(reply,S.mode==="chat"?"nat":"en");
+  }catch{offlineReply(text)}
+}
+function offlineReply(text){
+  const d=tt(),l=text.toLowerCase();
+  if(S.mode==="chat"){const r=/сәлем|салам|salom|привет|merhaba|مرحبا|안녕|سلام|hi|hello/i.test(l)?d.hi:/қалай|qalay|как|кандай|nasıl|كيف|어때|چطور|how/i.test(l)?d.how:rnd(d.chatFb);addMsg("bot",r);speak(r,"nat");return}
+  const hasErr=/\bi go yesterday\b|\bshe go\b|\bhe don't\b/i.test(l);
+  if(hasErr){S.bad++;S.st=0;render();const fix=l.replace(/\bi go yesterday\b/gi,"I went yesterday").replace(/\bshe go\b/gi,"She goes").replace(/\bhe don't\b/gi,"He doesn't");addMsg("bot","Check the verb tense!",`<div class="fbcard"><div class="w">❌ ${esc(text)}</div><div class="g">✅ ${esc(fix)}</div></div>`);speak("Check the verb tense! "+fix,"en")}
+  else{S.ok++;S.st++;if(S.st>=3&&S.lvl<3){S.lvl++;S.st=0}render();const r=d.win+" "+rnd(["Tell me more!","Give an example!","Try a longer sentence!"]);addMsg("bot",r);speak(r,"en")}
+}
+$("#form").onsubmit=e=>{e.preventDefault();const t=$("#in").value.trim();if(!t)return;$("#in").value="";addMsg("me",t);if(S.server&&S.ai)askServer(t);else offlineReply(t)};
+
+async function toggleCam(){
+  if(S.cam){S.cam.getTracks().forEach(t=>t.stop());S.cam=null;$("#camBox").classList.remove("on");render();return}
+  try{S.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("#camVid").srcObject=S.cam;$("#camBox").classList.add("on");wave();banner(tt().camOn);render()}catch{banner(tt().camErr)}
+}
+$("#camClose").onclick=toggleCam;
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+$("#micBtn").onclick=()=>{
+  if(!SR)return banner("Voice input unavailable — type below.");
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang=S.mode==="chat"?L().bcp:"en-US";
+  $("#micBtn").classList.add("on");$("#micBtn").textContent="🎤 "+tt().listen;
+  rec.onresult=e=>{$("#in").value=e.results[0][0].transcript;$("#form").requestSubmit()};
+  rec.onend=()=>{rec=null;$("#micBtn").classList.remove("on");$("#micBtn").textContent="🎤 "+tt().mic};
+  rec.start();
+};
+
+function showGameMenu(){
+  const d=tt(),g=$("#games"),ic={scr:"🔤",mem:"🧠",blz:"⚡",lis:"🎧",bld:"🧩"};
+  g.innerHTML=`<h2>${d.gTitle}</h2><div class="ggrid">${Object.entries(d.gNames).map(([k,v])=>`<button class="gcard" data-g="${k}"><span class="gi">${ic[k]}</span><b>${v}</b></button>`).join("")}</div>`;
+  g.querySelectorAll(".gcard").forEach(b=>b.onclick=()=>({scr:gScr,mem:gMem,blz:()=>gBlz(0),lis:()=>gBlz(1),bld:gBld})[b.dataset.g]());
+}
+function gScr(){
+  const d=tt(),[en,loc]=rnd(d.words),ls=shuf(en.split(""));let cur="";
+  $("#games").innerHTML=`<button class="swbtn" style="width:auto" onclick="showGameMenu()">←</button><h3 style="margin:10px 0">${d.gScrQ(loc)}</h3><div class="gans" id="ga"></div><div class="gtiles">${ls.map(c=>`<button>${c}</button>`).join("")}</div>`;
+  $("#games").querySelectorAll(".gtiles button").forEach(b=>b.onclick=()=>{b.disabled=true;cur+=b.textContent;$("#ga").textContent=cur;if(cur.length===en.length){const ok=cur===en;ok?S.ok++:S.bad++;render();banner(ok?d.win:d.lose+" ("+en+")");speak(ok?d.win:en,ok?"nat":"en");setTimeout(gScr,1200)}});
+}
+function gMem(){
+  const d=tt(),ps=shuf(d.words).slice(0,6),cs=shuf(ps.flatMap(([e,u],i)=>[{t:e,i},{t:u,i}]));let open=[],done=0,lock=false;
+  $("#games").innerHTML=`<button class="swbtn" style="width:auto" onclick="showGameMenu()">←</button><h3 style="margin:10px 0">${d.gMemQ}</h3><div class="gopts" style="grid-template-columns:repeat(3,1fr)">${cs.map((_,k)=>`<button data-k="${k}">?</button>`).join("")}</div>`;
+  $("#games").querySelectorAll(".gopts button").forEach(b=>b.onclick=()=>{
+    if(lock||b.classList.contains("ok"))return;const c=cs[b.dataset.k];b.textContent=c.t;open.push([b,c]);
+    if(open.length===2){lock=true;const[[b1,c1],[b2,c2]]=open;if(c1.i===c2.i){b1.classList.add("ok");b2.classList.add("ok");done++;open=[];lock=false;if(done===6){S.ok++;render();banner(d.win);speak(d.win,"nat");setTimeout(showGameMenu,1400)}}else setTimeout(()=>{b1.textContent="?";b2.textContent="?";open=[];lock=false},700)}
+  });
+}
+function gBlz(au){
+  const d=tt(),w=rnd(d.words),opts=shuf([w,...shuf(d.words.filter(x=>x!==w)).slice(0,3)]);let tm=null,t=7000;
+  $("#games").innerHTML=`<button class="swbtn" style="width:auto" id="gbk">←</button><div style="text-align:center;margin:12px 0;font-size:1.5rem;font-weight:900">${au?`<button class="swbtn" style="width:auto" id="gplay">${d.gAgain}</button>`:w[0]}</div><div class="gbar"><i id="gbi" style="width:100%"></i></div><div class="gopts">${opts.map((o,k)=>`<button data-k="${k}">${au?o[0]:o[1]}</button>`).join("")}</div>`;
+  $("#gbk").onclick=()=>{clearInterval(tm);showGameMenu()};
+  if(au){speak(w[0],"en");$("#gplay").onclick=()=>speak(w[0],"en")}
+  tm=setInterval(()=>{t-=100;$("#gbi").style.width=t/70+"%";if(t<=0){clearInterval(tm);banner(d.gTime);setTimeout(()=>gBlz(au),1000)}},100);
+  $("#games").querySelectorAll(".gopts button").forEach(b=>b.onclick=()=>{clearInterval(tm);const ok=opts[b.dataset.k]===w;b.classList.add(ok?"ok":"no");ok?S.ok++:S.bad++;render();banner(ok?d.win:d.lose);speak(ok?d.win:d.lose,"nat");setTimeout(()=>gBlz(au),1100)});
+}
+function gBld(){
+  const d=tt(),s=rnd(["I like to drink green tea","She goes to school every day","We learn English together","They played football yesterday"]),ws=s.split(" ");let cur=[];
+  $("#games").innerHTML=`<button class="swbtn" style="width:auto" onclick="showGameMenu()">←</button><h3 style="margin:10px 0">${d.gBldQ}</h3><div class="gans" id="ga"></div><div class="gtiles">${shuf(ws).map(w=>`<button>${w}</button>`).join("")}</div>`;
+  $("#games").querySelectorAll(".gtiles button").forEach(b=>b.onclick=()=>{b.disabled=true;cur.push(b.textContent);$("#ga").textContent=cur.join(" ");if(cur.length===ws.length){const ok=cur.join(" ")===s;ok?S.ok++:S.bad++;render();banner(ok?d.win:d.lose);speak(ok?d.win:s,ok?"nat":"en");setTimeout(gBld,1300)}});
+}
+
+$("#dots").onclick=e=>{e.stopPropagation();$("#menu").classList.toggle("open")};
+$("#lgBtn").onclick=e=>{e.stopPropagation();$("#lgList").classList.toggle("open")};
+$("#wdBtn").onclick=e=>{e.stopPropagation();$("#wdPop").classList.toggle("open")};
+$("#botSvg").onclick=()=>{wave();const j=rnd(tt().mem);banner(j);speak(j,"nat")};
+$("#vb").onclick=()=>{S.voice=!S.voice;if(!S.voice)stopSpeech();render()};
+$("#br").onclick=()=>{S.ai=!S.ai;render()};
+$("#hf").onclick=()=>{S.hf=!S.hf;render()};
+$("#cam").onclick=()=>{$("#menu").classList.remove("open");toggleCam()};
+$("#swBtn").onclick=()=>{$("#menu").classList.remove("open");$("#work").classList.remove("on");$("#start").style.display="grid"};
+document.addEventListener("click",e=>{if(!e.target.closest("#menu"))$("#menu").classList.remove("open");if(!e.target.closest(".lang-wrap"))$("#lgList").classList.remove("open");if(!e.target.closest("#wdPop")&&!e.target.closest("#wdBtn"))$("#wdPop").classList.remove("open")});
+
+render();
+if(location.protocol.startsWith("http")){
+  fetch("/api/profai/status").then(r=>r.json()).then(j=>{S.server=!!j.aiConnected;render()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
